@@ -1,0 +1,15 @@
+{
+  "name": "trilora-server",
+  "private": true,
+  "version": "1.0.0",
+  "description": "TRILORA independent API server (accounts, media, community, messaging, admin).",
+  "type": "module",
+  "scripts": {
+    "start": "node index.mjs",
+    "dev": "node --watch index.mjs",
+    "test": "node test-api.mjs"
+  },
+  "engines": {
+    "node": ">=22.5"
+  }
+}

@@ -1,0 +1,1400 @@
+{
+  "version": 1,
+  "users": [
+    {
+      "id": "u1",
+      "username": "andrei",
+      "name": "Andrei Popescu",
+      "email": "andrei@trilora.demo",
+      "passwordHash": "9d698fb03eadb0647feaf2ed9028c7c50595ecc47239f0d575e577b7cba69975",
+      "color": "#d3006d",
+      "vip": true,
+      "bio": {
+        "en": "Video maker, folk-rock listener and part-time mountain wanderer. On TRILORA since the old white-sheet days.",
+        "ro": "Făcător de video, ascult folk-rock și hoinăresc prin munți când am timp. Pe TRILORA din vremea vechii foi albe."
+      },
+      "location": "Bucharest",
+      "joined": "2008-03-14",
+      "following": [
+        "u2",
+        "u5",
+        "u6"
+      ],
+      "followers": [
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u9"
+      ]
+    },
+    {
+      "id": "u2",
+      "username": "maria",
+      "name": "Maria Ionescu",
+      "color": "#7da51c",
+      "vip": true,
+      "bio": {
+        "en": "Cat photographer, acoustic guitar noodler, keeper of the coolest cat on TRILORA.",
+        "ro": "Fotograf de pisici, mânuiesc chitara acustică și am cea mai cool pisică de pe TRILORA."
+      },
+      "location": "Cluj-Napoca",
+      "joined": "2007-11-02",
+      "following": [
+        "u1",
+        "u3",
+        "u5"
+      ],
+      "followers": [
+        "u1",
+        "u3",
+        "u4",
+        "u6",
+        "u7",
+        "u8",
+        "u9",
+        "u10"
+      ]
+    },
+    {
+      "id": "u3",
+      "username": "razvan",
+      "name": "Răzvan Dinu",
+      "color": "#1468a3",
+      "bio": {
+        "en": "Garage bands, skate parks and anything with a distorted guitar. I still burn mix CDs.",
+        "ro": "Formații de garaj, skate park și orice are chitară distorsionată. Încă fac CD-uri mix."
+      },
+      "location": "Bucharest",
+      "joined": "2008-06-21",
+      "following": [
+        "u1",
+        "u2",
+        "u5"
+      ],
+      "followers": [
+        "u2",
+        "u4",
+        "u6"
+      ]
+    },
+    {
+      "id": "u4",
+      "username": "ana",
+      "name": "Ana Moldovan",
+      "color": "#d66b00",
+      "bio": {
+        "en": "I walk around with a camera and come home with colours. Architecture, parks and accidental portraits.",
+        "ro": "Merg cu aparatul foto după mine și mă întorc cu culori. Arhitectură, parcuri și portrete întâmplătoare."
+      },
+      "location": "Oradea",
+      "joined": "2009-01-19",
+      "following": [
+        "u2",
+        "u6"
+      ],
+      "followers": [
+        "u1",
+        "u2",
+        "u5",
+        "u7",
+        "u8",
+        "u10"
+      ]
+    },
+    {
+      "id": "u5",
+      "username": "vlad",
+      "name": "Vlad Constantin",
+      "color": "#5b3f99",
+      "vip": true,
+      "bio": {
+        "en": "DJ by night, software tester by day. I believe every good story starts with a bassline.",
+        "ro": "DJ noaptea, tester de software ziua. Cred că orice poveste bună începe cu o linie de bas."
+      },
+      "location": "Iași",
+      "joined": "2007-08-30",
+      "following": [
+        "u1",
+        "u2",
+        "u4"
+      ],
+      "followers": [
+        "u1",
+        "u3",
+        "u6",
+        "u7",
+        "u8",
+        "u9",
+        "u10"
+      ]
+    },
+    {
+      "id": "u6",
+      "username": "elena",
+      "name": "Elena Dumitrescu",
+      "color": "#b02a37",
+      "vip": true,
+      "bio": {
+        "en": "Kitchen table philosopher. Sarmale, cozonac and the occasional song at the stove.",
+        "ro": "Filozof de la masa din bucătărie. Sarmale, cozonac și câte un cântec la aragaz."
+      },
+      "location": "Sibiu",
+      "joined": "2008-09-09",
+      "following": [
+        "u1",
+        "u4"
+      ],
+      "followers": [
+        "u1",
+        "u2",
+        "u3",
+        "u7",
+        "u8",
+        "u9",
+        "u10"
+      ]
+    },
+    {
+      "id": "u7",
+      "username": "cristi",
+      "name": "Cristian Marin",
+      "color": "#2b8a78",
+      "bio": {
+        "en": "Folk ensemble, second row, guitar. I know three chords and I am not afraid to use them.",
+        "ro": "Ansamblu de folk, rândul doi, chitară. Știu trei acorduri și nu mi-e frică să le folosesc."
+      },
+      "location": "Brașov",
+      "joined": "2009-03-28",
+      "following": [
+        "u2",
+        "u5"
+      ],
+      "followers": [
+        "u4",
+        "u5",
+        "u6"
+      ]
+    },
+    {
+      "id": "u8",
+      "username": "ioana",
+      "name": "Ioana Pavel",
+      "color": "#c2417a",
+      "bio": {
+        "en": "Radio lover, concert goer, collector of songs my grandmother used to hum.",
+        "ro": "Iubitoare de radio, mers la concerte, colecționară de cântece pe care le fredona bunica."
+      },
+      "location": "Timișoara",
+      "joined": "2010-02-11",
+      "following": [
+        "u2",
+        "u6"
+      ],
+      "followers": [
+        "u4",
+        "u5",
+        "u6",
+        "u9"
+      ]
+    },
+    {
+      "id": "u9",
+      "username": "george",
+      "name": "George Stan",
+      "color": "#3d6fb5",
+      "bio": {
+        "en": "Sea breeze, old rock records and a camera that has seen better days.",
+        "ro": "Briză de mare, discuri rock vechi și un aparat foto care a văzut zile mai bune."
+      },
+      "location": "Constanța",
+      "joined": "2008-12-05",
+      "following": [
+        "u1",
+        "u5"
+      ],
+      "followers": [
+        "u5",
+        "u6",
+        "u8"
+      ]
+    },
+    {
+      "id": "u10",
+      "username": "dana",
+      "name": "Dana Cristea",
+      "color": "#8a6d1f",
+      "bio": {
+        "en": "Baking on Sundays, photography on Saturdays, browsing TRILORA in between.",
+        "ro": "Cojocuri duminica, fotografie sâmbăta, între timp navighez pe TRILORA."
+      },
+      "location": "Cluj-Napoca",
+      "joined": "2010-04-22",
+      "following": [
+        "u2",
+        "u4"
+      ],
+      "followers": [
+        "u2",
+        "u4",
+        "u5",
+        "u6"
+      ]
+    }
+  ],
+  "media": [
+    {
+      "id": "m1",
+      "type": "video",
+      "title": {
+        "en": "The furry rocker",
+        "ro": "Rockerul cu blană"
+      },
+      "description": {
+        "en": "Nick found the sunglasses in a drawer, put them on, and immediately became the coolest cat on our street. Thirty seconds later he was asleep in the sun. Some rock stars never change.",
+        "ro": "Nick a găsit ochelarii de soare într-un sertar, i-a pus și a devenit instant cea mai cool pisică de pe strada noastră. Treizeci de secunde mai târziu dormea la soare. Unii rockeri nu se schimbă niciodată."
+      },
+      "userId": "u2",
+      "category": "animals",
+      "thumb": "/images/cat-rocker.jpg",
+      "duration": 47,
+      "views": 27028,
+      "likes": [
+        "u1",
+        "u3",
+        "u4",
+        "u5",
+        "u6",
+        "u7"
+      ],
+      "createdAt": "2026-12-20T22:47:42.307Z",
+      "tags": [
+        "pisici",
+        "cats",
+        "rock",
+        "funny"
+      ],
+      "featured": true
+    },
+    {
+      "id": "m2",
+      "type": "video",
+      "title": {
+        "en": "The great skateboard wipeout",
+        "ro": "Marele trânt al skateboardului"
+      },
+      "description": {
+        "en": "Răzvan promised a clean jump over the ramp. Gravity had other plans. Nobody was hurt, except perhaps a small amount of pride.",
+        "ro": "Răzvan a promis o săritură curată peste rampă. Gravitația a avut alte planuri. Nimeni nu a pățit nimic, în afară de puțină mândrie."
+      },
+      "userId": "u3",
+      "category": "funny",
+      "thumb": "/images/skate-fail.jpg",
+      "duration": 18,
+      "views": 15340,
+      "likes": [
+        "u2",
+        "u3",
+        "u4",
+        "u5"
+      ],
+      "createdAt": "2026-12-20T14:27:42.310Z",
+      "tags": [
+        "skate",
+        "fail",
+        "funny",
+        "sport"
+      ],
+      "featured": true
+    },
+    {
+      "id": "m3",
+      "type": "video",
+      "title": {
+        "en": "Bigăr waterfall in July",
+        "ro": "Cascada Bigăr în iulie"
+      },
+      "description": {
+        "en": "A short walk, a lot of moss and one impossible green curtain. Filmed on a compact camera with a very optimistic battery.",
+        "ro": "O plimbare scurtă, mult mușchi și o cortină verde de necrezut. Filmat cu un aparat compact și o baterie foarte optimistă."
+      },
+      "userId": "u1",
+      "category": "travel",
+      "thumb": "/images/bigar-waterfall.jpg",
+      "duration": 99,
+      "views": 12890,
+      "likes": [
+        "u2",
+        "u4",
+        "u5",
+        "u6",
+        "u7"
+      ],
+      "createdAt": "2026-12-20T01:07:42.310Z",
+      "tags": [
+        "natura",
+        "nature",
+        "travel",
+        "waterfall"
+      ],
+      "featured": true
+    },
+    {
+      "id": "m4",
+      "type": "video",
+      "title": {
+        "en": "Bucharest in all colours",
+        "ro": "Bucureștiul în toate culorile"
+      },
+      "description": {
+        "en": "A slow pan across Piața Eroii Revoluției. The blocks look like a paint sample card and the trams still run on time. Mostly.",
+        "ro": "O panoramare lentă prin Piața Eroii Revoluției. Blocurile arată ca un set de mostre de vopsea, iar tramvaiele circulă încă la timp. Aproape."
+      },
+      "userId": "u4",
+      "category": "city",
+      "thumb": "/images/blocuri.jpg",
+      "duration": 132,
+      "views": 8321,
+      "likes": [
+        "u1",
+        "u2",
+        "u4",
+        "u5",
+        "u6"
+      ],
+      "createdAt": "2026-12-19T00:07:42.310Z",
+      "tags": [
+        "bucuresti",
+        "bucharest",
+        "city",
+        "architecture"
+      ]
+    },
+    {
+      "id": "m5",
+      "type": "video",
+      "title": {
+        "en": "Weekend in the Bucegi Mountains",
+        "ro": "Weekend în Munții Bucegi"
+      },
+      "description": {
+        "en": "Two days, one rucksack and far too many photographs. We started before sunrise and reached the ridge just as the clouds below us turned pink.",
+        "ro": "Două zile, un rucsac și mult prea multe fotografii. Am pornit înainte de răsărit și am ajuns pe creastă exact când norii de sub noi s-au făcut roz."
+      },
+      "userId": "u1",
+      "category": "travel",
+      "thumb": "/images/bucegi.jpg",
+      "duration": 248,
+      "views": 12480,
+      "likes": [
+        "u2",
+        "u4",
+        "u5",
+        "u6",
+        "u7",
+        "u9"
+      ],
+      "createdAt": "2026-12-18T05:47:42.310Z",
+      "tags": [
+        "bucegi",
+        "munte",
+        "mountain",
+        "travel"
+      ],
+      "featured": true
+    },
+    {
+      "id": "m6",
+      "type": "video",
+      "title": {
+        "en": "Backstage with the folk ensemble",
+        "ro": "În culise cu ansamblul de folk"
+      },
+      "description": {
+        "en": "Before the lights went on, the ensemble warmed up in the courtyard. Traditional shirts, a yellow wooden bench and a lot of last-minute tuning.",
+        "ro": "Înainte să se aprindă luminile, ansamblul s-a încălzit în curte. Cămăși tradiționale, o bancă galbenă de lemn și multă acordare de ultim moment."
+      },
+      "userId": "u7",
+      "category": "music",
+      "thumb": "/images/folk-ensemble.jpg",
+      "duration": 206,
+      "views": 6240,
+      "likes": [
+        "u1",
+        "u2",
+        "u4",
+        "u5",
+        "u6"
+      ],
+      "createdAt": "2026-12-17T13:07:42.310Z",
+      "tags": [
+        "folk",
+        "muzica",
+        "concert",
+        "culture"
+      ]
+    },
+    {
+      "id": "m7",
+      "type": "video",
+      "title": {
+        "en": "Grandma’s sarmale, step by step",
+        "ro": "Sarmalele bunicii, pas cu pas"
+      },
+      "description": {
+        "en": "Cabbage leaves, rice, a little smoked meat and a clay pot that has fed four generations. The secret is patience and a spoon of sour cream at the end.",
+        "ro": "Foi de varză, orez, puțină carne afumată și o oală de lut care a hrănit patru generații. Secretul e răbdarea și o lingură de smântână la final."
+      },
+      "userId": "u6",
+      "category": "food",
+      "thumb": "/images/sarmale.jpg",
+      "duration": 344,
+      "views": 9870,
+      "likes": [
+        "u1",
+        "u2",
+        "u3",
+        "u5",
+        "u7",
+        "u10"
+      ],
+      "createdAt": "2026-12-16T23:47:42.310Z",
+      "tags": [
+        "sarmale",
+        "mancare",
+        "recipe",
+        "traditional"
+      ]
+    },
+    {
+      "id": "m8",
+      "type": "video",
+      "title": {
+        "en": "Cozonac like in ’89",
+        "ro": "Cozonac ca în ’89"
+      },
+      "description": {
+        "en": "The walnut cozonac recipe written on the back of an old calendar. It takes all afternoon, the whole house smells like vanilla, and not a single slice survives the evening.",
+        "ro": "Rețeta de cozonac cu nucă scrisă pe spatele unui calendar vechi. Durează toată după-amiaza, toată casa miroase a vanilie și nicio felie nu supraviețuiește până seara."
+      },
+      "userId": "u6",
+      "category": "food",
+      "thumb": "/images/cozonac.jpg",
+      "duration": 375,
+      "views": 5480,
+      "likes": [
+        "u2",
+        "u4",
+        "u6",
+        "u10"
+      ],
+      "createdAt": "2026-12-16T00:27:42.310Z",
+      "tags": [
+        "cozonac",
+        "desert",
+        "baking",
+        "traditional"
+      ]
+    },
+    {
+      "id": "m9",
+      "type": "music",
+      "title": {
+        "en": "Midnight set at the student club",
+        "ro": "Set de miezul nopții la clubul studențesc"
+      },
+      "description": {
+        "en": "A 3-minute excerpt from a 3-hour set. Big room drums, one stubborn synth line and a crowd that refused to go home.",
+        "ro": "Un fragment de 3 minute dintr-un set de 3 ore. Tobe mari, o linie de sintetizator încăpățânată și un public care a refuzat să plece acasă."
+      },
+      "userId": "u5",
+      "category": "dance",
+      "thumb": "/images/dj-console.jpg",
+      "duration": 192,
+      "views": 18560,
+      "likes": [
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u6",
+        "u8"
+      ],
+      "createdAt": "2026-12-21T04:37:42.310Z",
+      "tags": [
+        "dance",
+        "dj",
+        "club",
+        "electronic"
+      ],
+      "featured": true,
+      "collectionId": "c1"
+    },
+    {
+      "id": "m10",
+      "type": "music",
+      "title": {
+        "en": "Garage session — take three",
+        "ro": "Sesiune în garaj — a treia luare"
+      },
+      "description": {
+        "en": "Four microphones, one leaking roof and a riff that finally clicked on the third take. Turn it up until the neighbours knock.",
+        "ro": "Patru microfoane, un acoperiș care picură și un riff care a funcționat din a treia luare. Dă-l mai tare până bate vecinul în perete."
+      },
+      "userId": "u3",
+      "category": "rock",
+      "thumb": "/images/mixer.jpg",
+      "duration": 245,
+      "views": 11320,
+      "likes": [
+        "u1",
+        "u2",
+        "u3",
+        "u5",
+        "u7",
+        "u9"
+      ],
+      "createdAt": "2026-12-20T07:47:42.310Z",
+      "tags": [
+        "rock",
+        "garage",
+        "guitar",
+        "band"
+      ],
+      "collectionId": "c1"
+    },
+    {
+      "id": "m11",
+      "type": "music",
+      "title": {
+        "en": "Autumn in the park (acoustic)",
+        "ro": "Toamna în parc (acustic)"
+      },
+      "description": {
+        "en": "Recorded on a phone at the end of October, with leaves underfoot and a bench that creaked in time with the chords.",
+        "ro": "Înregistrat cu telefonul la sfârșitul lui octombrie, cu frunze sub picioare și o bancă ce scârțâia în ritmul acordurilor."
+      },
+      "userId": "u2",
+      "category": "folk",
+      "thumb": "/images/park-autumn.jpg",
+      "duration": 178,
+      "views": 7420,
+      "likes": [
+        "u1",
+        "u2",
+        "u4",
+        "u6",
+        "u8"
+      ],
+      "createdAt": "2026-12-19T13:27:42.310Z",
+      "tags": [
+        "folk",
+        "acoustic",
+        "toamna",
+        "autumn"
+      ],
+      "collectionId": "c3"
+    },
+    {
+      "id": "m12",
+      "type": "music",
+      "title": {
+        "en": "Doina de dimineață",
+        "ro": "Doina de dimineață"
+      },
+      "description": {
+        "en": "A quiet folk melody for the first coffee of the day. Guitar, a little whistling and the sound of the window being opened.",
+        "ro": "O melodie folk liniștită pentru prima cafea a zilei. Chitară, puțin fluierat și sunetul ferestrei care se deschide."
+      },
+      "userId": "u7",
+      "category": "folk",
+      "thumb": "/images/bigar-waterfall.jpg",
+      "duration": 220,
+      "views": 4890,
+      "likes": [
+        "u2",
+        "u5",
+        "u6"
+      ],
+      "createdAt": "2026-12-18T14:07:42.310Z",
+      "tags": [
+        "folk",
+        "dimineata",
+        "morning",
+        "acoustic"
+      ],
+      "collectionId": "c3"
+    },
+    {
+      "id": "m13",
+      "type": "music",
+      "title": {
+        "en": "Songs from the old street",
+        "ro": "Cântece de pe uliță"
+      },
+      "description": {
+        "en": "Ioana brought her grandmother’s songbook to the studio. These are the first two verses, sung without accompaniment except a table tapped by hand.",
+        "ro": "Ioana a adus la studio caietul de cântece al bunicii. Acestea sunt primele două strofe, cântate fără acompaniament, doar cu o masă bătută din palmă."
+      },
+      "userId": "u8",
+      "category": "folk",
+      "thumb": "/images/folk-ensemble.jpg",
+      "duration": 203,
+      "views": 8810,
+      "likes": [
+        "u1",
+        "u2",
+        "u4",
+        "u5",
+        "u6"
+      ],
+      "createdAt": "2026-12-17T23:07:42.310Z",
+      "tags": [
+        "folk",
+        "traditional",
+        "romanesc",
+        "song"
+      ],
+      "collectionId": "c2"
+    },
+    {
+      "id": "m14",
+      "type": "image",
+      "title": {
+        "en": "The last bench in the park",
+        "ro": "Ultima bancă din parc"
+      },
+      "description": {
+        "en": "Half past five in the afternoon, the park almost empty, and one bench still holding the last warm light of the day.",
+        "ro": "Cinci și jumătate după-amiaza, parcul aproape gol și o bancă ce mai păstrează ultima lumină caldă a zilei."
+      },
+      "userId": "u4",
+      "category": "autumn",
+      "thumb": "/images/park-autumn.jpg",
+      "duration": 0,
+      "views": 4310,
+      "likes": [
+        "u1",
+        "u2",
+        "u5",
+        "u6"
+      ],
+      "createdAt": "2026-12-20T19:27:42.310Z",
+      "tags": [
+        "toamna",
+        "autumn",
+        "park",
+        "photo"
+      ],
+      "featured": true
+    },
+    {
+      "id": "m15",
+      "type": "image",
+      "title": {
+        "en": "Block 14 says good morning",
+        "ro": "Blocul 14 zice bună dimineața"
+      },
+      "description": {
+        "en": "The repainted blocks near Piața Eroii Revoluției. On a clear day the whole street looks like a box of coloured chalk.",
+        "ro": "Blocurile revopsite de lângă Piața Eroii Revoluției. Într-o zi senină, toată strada arată ca o cutie de cretă colorată."
+      },
+      "userId": "u4",
+      "category": "city",
+      "thumb": "/images/blocuri.jpg",
+      "duration": 0,
+      "views": 3620,
+      "likes": [
+        "u1",
+        "u4",
+        "u5",
+        "u7"
+      ],
+      "createdAt": "2026-12-20T02:47:42.310Z",
+      "tags": [
+        "bucuresti",
+        "city",
+        "colour",
+        "photo"
+      ],
+      "collectionId": "c4"
+    },
+    {
+      "id": "m16",
+      "type": "image",
+      "title": {
+        "en": "The green curtain",
+        "ro": "Cortina verde"
+      },
+      "description": {
+        "en": "Cascada Bigăr from the lower path. The water falls over moss in thin threads, which is why locals call it the green curtain.",
+        "ro": "Cascada Bigăr de pe poteca de jos. Apa cade peste mușchi în fire subțiri, de aceea localnicii îi spun cortina verde."
+      },
+      "userId": "u1",
+      "category": "nature",
+      "thumb": "/images/bigar-waterfall.jpg",
+      "duration": 0,
+      "views": 5940,
+      "likes": [
+        "u1",
+        "u2",
+        "u4",
+        "u6",
+        "u7"
+      ],
+      "createdAt": "2026-12-19T06:47:42.310Z",
+      "tags": [
+        "nature",
+        "natura",
+        "waterfall",
+        "photo"
+      ],
+      "collectionId": "c4"
+    },
+    {
+      "id": "m17",
+      "type": "image",
+      "title": {
+        "en": "Sunday lunch, 13:00",
+        "ro": "Masa de duminică, ora 13:00"
+      },
+      "description": {
+        "en": "Sarmale, mămăligă and sour cream in the same clay pot we have used since I was a child. The table is already cleared; this is the only photograph.",
+        "ro": "Sarmale, mămăligă și smântână în aceeași oală de lut pe care o folosim de când eram copil. Masa e deja strânsă; aceasta e singura fotografie."
+      },
+      "userId": "u6",
+      "category": "food",
+      "thumb": "/images/sarmale.jpg",
+      "duration": 0,
+      "views": 2870,
+      "likes": [
+        "u2",
+        "u4",
+        "u6",
+        "u8",
+        "u10"
+      ],
+      "createdAt": "2026-12-18T17:27:42.310Z",
+      "tags": [
+        "sarmale",
+        "food",
+        "lunch",
+        "traditional"
+      ]
+    },
+    {
+      "id": "m18",
+      "type": "image",
+      "title": {
+        "en": "First slice of cozonac",
+        "ro": "Prima felie de cozonac"
+      },
+      "description": {
+        "en": "Dana’s walnut cozonac, still warm. The first slice always disappears before it reaches the plate.",
+        "ro": "Cozonacul cu nucă al Danei, încă cald. Prima felie dispare mereu înainte să ajungă pe farfurie."
+      },
+      "userId": "u10",
+      "category": "food",
+      "thumb": "/images/cozonac.jpg",
+      "duration": 0,
+      "views": 3180,
+      "likes": [
+        "u1",
+        "u2",
+        "u6",
+        "u10"
+      ],
+      "createdAt": "2026-12-17T18:07:42.310Z",
+      "tags": [
+        "cozonac",
+        "food",
+        "baking",
+        "photo"
+      ]
+    },
+    {
+      "id": "m19",
+      "type": "image",
+      "title": {
+        "en": "Portrait of a very cool cat",
+        "ro": "Portretul unei pisici foarte cool"
+      },
+      "description": {
+        "en": "Nick again, this time taking the sunglasses seriously. He refused to look at the camera unless there was a treat involved.",
+        "ro": "Iar Nick, de data asta luând ochelarii în serios. A refuzat să se uite la aparat fără o recompensă."
+      },
+      "userId": "u2",
+      "category": "animals",
+      "thumb": "/images/cat-rocker.jpg",
+      "duration": 0,
+      "views": 7650,
+      "likes": [
+        "u1",
+        "u2",
+        "u3",
+        "u4",
+        "u5",
+        "u6"
+      ],
+      "createdAt": "2026-12-20T12:47:42.310Z",
+      "tags": [
+        "cats",
+        "pisici",
+        "portrait",
+        "photo"
+      ],
+      "featured": true
+    },
+    {
+      "id": "m20",
+      "type": "image",
+      "title": {
+        "en": "Above the clouds",
+        "ro": "Deasupra norilor"
+      },
+      "description": {
+        "en": "The ridge at 2,000 metres, ten minutes before the fog rolled in from the valley. Worth every stair step.",
+        "ro": "Creasta la 2.000 de metri, cu zece minute înainte să urce ceața din vale. Merită fiecare scară urcată."
+      },
+      "userId": "u1",
+      "category": "nature",
+      "thumb": "/images/bucegi.jpg",
+      "duration": 0,
+      "views": 5210,
+      "likes": [
+        "u1",
+        "u5",
+        "u6",
+        "u7",
+        "u9"
+      ],
+      "createdAt": "2026-12-18T07:27:42.310Z",
+      "tags": [
+        "bucegi",
+        "mountain",
+        "nature",
+        "photo"
+      ],
+      "collectionId": "c4"
+    }
+  ],
+  "posts": [
+    {
+      "id": "p1",
+      "userId": "u2",
+      "text": {
+        "en": "Racked up 27,000 views on the cat clip. The internet has taste.",
+        "ro": "Pisica a strâns 27.000 de vizionări. Internetul are gust."
+      },
+      "createdAt": "2026-12-21T19:52:42.311Z",
+      "likes": [
+        "u1",
+        "u4",
+        "u5"
+      ]
+    },
+    {
+      "id": "p2",
+      "userId": "u5",
+      "text": {
+        "en": "New midnight set is up. Press play on the quick list and tell me which track deserves a remix.",
+        "ro": "Setul de miezul nopții e sus. Apasă Redă în lista rapidă și spune-mi ce piesă merită un remix."
+      },
+      "createdAt": "2026-12-21T18:37:42.311Z",
+      "likes": [
+        "u1",
+        "u3",
+        "u6",
+        "u8"
+      ]
+    },
+    {
+      "id": "p3",
+      "userId": "u4",
+      "text": {
+        "en": "Walked through Piața Eroii Revoluției with a camera and came home with a rainbow.",
+        "ro": "Am trecut prin Piața Eroii Revoluției cu aparatul foto și m-am întors cu un curcubeu."
+      },
+      "createdAt": "2026-12-21T16:27:42.311Z",
+      "likes": [
+        "u1",
+        "u2",
+        "u5",
+        "u6"
+      ]
+    },
+    {
+      "id": "p4",
+      "userId": "u7",
+      "text": {
+        "en": "Folk ensemble rehearsal ran late again. Nobody complained.",
+        "ro": "Repetiția ansamblului de folk s-a terminat din nou târziu. Nimeni nu s-a plâns."
+      },
+      "createdAt": "2026-12-21T13:27:42.311Z",
+      "likes": [
+        "u2",
+        "u4",
+        "u5"
+      ]
+    },
+    {
+      "id": "p5",
+      "userId": "u6",
+      "text": {
+        "en": "Sarmale on Sunday, cozonac on Monday. A balanced diet.",
+        "ro": "Sarmale duminică, cozonac luni. O dietă echilibrată."
+      },
+      "createdAt": "2026-12-21T08:47:42.311Z",
+      "likes": [
+        "u1",
+        "u2",
+        "u4",
+        "u10"
+      ]
+    },
+    {
+      "id": "p6",
+      "userId": "u1",
+      "text": {
+        "en": "Testing the new TRILORA profile. Looks like 2009 in here — I love it.",
+        "ro": "Îmi testez noul profil TRILORA. Arată ca 2009 aici — îmi place."
+      },
+      "createdAt": "2026-12-21T20:12:42.311Z",
+      "likes": [
+        "u2",
+        "u5"
+      ]
+    }
+  ],
+  "comments": [
+    {
+      "id": "cm1",
+      "mediaId": "m1",
+      "userId": "u4",
+      "text": {
+        "en": "The sunglasses make the cat. Without them he is just a normal cat.",
+        "ro": "Ochelarii fac pisica. Fără ei e doar o pisică normală."
+      },
+      "createdAt": "2026-12-21T10:07:42.311Z"
+    },
+    {
+      "id": "cm2",
+      "mediaId": "m1",
+      "userId": "u5",
+      "text": {
+        "en": "Rockerul cu blană. Legend.",
+        "ro": "Rockerul cu blană. Legendă."
+      },
+      "createdAt": "2026-12-21T11:57:42.311Z"
+    },
+    {
+      "id": "cm3",
+      "mediaId": "m5",
+      "userId": "u2",
+      "text": {
+        "en": "Bucegi looks amazing in that light. Which trail did you take?",
+        "ro": "Bucegiul arată incredibil în lumina aceea. Pe ce traseu ai mers?"
+      },
+      "createdAt": "2026-12-21T15:17:42.311Z"
+    },
+    {
+      "id": "cm4",
+      "mediaId": "m5",
+      "userId": "u4",
+      "text": {
+        "en": "I need to go there next weekend.",
+        "ro": "Trebuie să ajung acolo weekendul viitor."
+      },
+      "createdAt": "2026-12-21T16:07:42.311Z"
+    },
+    {
+      "id": "cm5",
+      "mediaId": "m9",
+      "userId": "u1",
+      "text": {
+        "en": "Track three is pure 2009. Added to my quick list.",
+        "ro": "Piesa a treia e 2009 curat. Am adăugat-o în lista rapidă."
+      },
+      "createdAt": "2026-12-21T18:52:42.311Z"
+    },
+    {
+      "id": "cm6",
+      "mediaId": "m9",
+      "userId": "u3",
+      "text": {
+        "en": "Bassline is huge.",
+        "ro": "Linia de bas e uriașă."
+      },
+      "createdAt": "2026-12-21T19:07:42.311Z"
+    },
+    {
+      "id": "cm7",
+      "mediaId": "m3",
+      "userId": "u6",
+      "text": {
+        "en": "Looks like a green curtain. Beautiful.",
+        "ro": "Arată ca o cortină verde. Frumos."
+      },
+      "createdAt": "2026-12-20T21:07:42.311Z"
+    },
+    {
+      "id": "cm8",
+      "mediaId": "m14",
+      "userId": "u1",
+      "text": {
+        "en": "Autumn in one photo.",
+        "ro": "Toamna într-o singură fotografie."
+      },
+      "createdAt": "2026-12-21T05:27:42.311Z"
+    },
+    {
+      "id": "cm9",
+      "mediaId": "m7",
+      "userId": "u10",
+      "text": {
+        "en": "I am trying this on Sunday. Wish me luck.",
+        "ro": "Încerc rețeta duminică. Ține-mi pumnii."
+      },
+      "createdAt": "2026-12-20T09:27:42.311Z"
+    },
+    {
+      "id": "cm10",
+      "mediaId": "m2",
+      "userId": "u4",
+      "text": {
+        "en": "The slow-motion replay makes it ten times funnier.",
+        "ro": "Reluarea în slow-motion îl face de zece ori mai amuzant."
+      },
+      "createdAt": "2026-12-20T16:07:42.311Z"
+    },
+    {
+      "id": "cm11",
+      "mediaId": "m16",
+      "userId": "u6",
+      "text": {
+        "en": "Frame it and put it on a wall.",
+        "ro": "Pune-l în ramă și atârnă-l pe perete."
+      },
+      "createdAt": "2026-12-21T02:57:42.311Z"
+    },
+    {
+      "id": "cm12",
+      "mediaId": "m18",
+      "userId": "u1",
+      "text": {
+        "en": "Save me a slice!",
+        "ro": "Păstrează-mi o felie!"
+      },
+      "createdAt": "2026-12-20T17:47:42.311Z"
+    },
+    {
+      "id": "cm13",
+      "mediaId": "m10",
+      "userId": "u5",
+      "text": {
+        "en": "Garage sessions always sound better when it rains.",
+        "ro": "Sesiunile din garaj sună mereu mai bine când plouă."
+      },
+      "createdAt": "2026-12-20T22:47:42.311Z"
+    },
+    {
+      "id": "cm14",
+      "mediaId": "m1",
+      "userId": "u7",
+      "text": {
+        "en": "That cat has more attitude than my whole street.",
+        "ro": "Pisica aceea are mai multă atitudine decât toată strada mea."
+      },
+      "createdAt": "2026-12-21T13:27:42.311Z"
+    }
+  ],
+  "messages": [
+    {
+      "id": "msg1",
+      "from": "u2",
+      "to": "u1",
+      "text": {
+        "en": "Have you seen the new Bucharest collage? It looks like a rainbow fell on the blocks.",
+        "ro": "Ai văzut noul colaj cu Bucureștiul? Arată ca un curcubeu căzut peste blocuri."
+      },
+      "createdAt": "2026-12-21T19:39:42.311Z",
+      "read": false
+    },
+    {
+      "id": "msg2",
+      "from": "u1",
+      "to": "u2",
+      "text": {
+        "en": "Yes! Ana outdid herself. I am putting it in my recommendations.",
+        "ro": "Da! Ana s-a întrecut pe sine. O pun la recomandările mele."
+      },
+      "createdAt": "2026-12-21T19:45:42.311Z",
+      "read": true
+    },
+    {
+      "id": "msg3",
+      "from": "u5",
+      "to": "u1",
+      "text": {
+        "en": "New midnight set is up. Tell me which track deserves a remix.",
+        "ro": "Setul de miezul nopții e sus. Spune-mi ce piesă merită un remix."
+      },
+      "createdAt": "2026-12-21T18:22:42.311Z",
+      "read": false
+    },
+    {
+      "id": "msg4",
+      "from": "u6",
+      "to": "u1",
+      "text": {
+        "en": "Sunday lunch at my place. Bring an appetite, I made sarmale.",
+        "ro": "Masa de duminică e la mine. Vino cu poftă, am făcut sarmale."
+      },
+      "createdAt": "2026-12-21T15:27:42.311Z",
+      "read": false
+    },
+    {
+      "id": "msg5",
+      "from": "u1",
+      "to": "u6",
+      "text": {
+        "en": "I’ll bring the cozonac. See you at 13:00.",
+        "ro": "Aduc eu cozonacul. Ne vedem la 13:00."
+      },
+      "createdAt": "2026-12-21T15:37:42.311Z",
+      "read": true
+    },
+    {
+      "id": "msg6",
+      "from": "u4",
+      "to": "u1",
+      "text": {
+        "en": "Fancy a photo walk on Saturday? I found three new angles near the station.",
+        "ro": "Hai la o plimbare foto sâmbătă? Am găsit trei unghiuri noi lângă gară."
+      },
+      "createdAt": "2026-12-21T08:27:42.311Z",
+      "read": false
+    },
+    {
+      "id": "msg7",
+      "from": "u1",
+      "to": "u4",
+      "text": {
+        "en": "Count me in. I’ll bring the old camera.",
+        "ro": "Mă bag. Aduc aparatul vechi."
+      },
+      "createdAt": "2026-12-21T08:47:42.311Z",
+      "read": true
+    }
+  ],
+  "groups": [
+    {
+      "id": "g1",
+      "name": {
+        "en": "Proper rock",
+        "ro": "Rock pe bune"
+      },
+      "description": {
+        "en": "For people who still argue about the best guitar solo of 1973.",
+        "ro": "Pentru cei care încă se ceartă care e cel mai bun solo de chitară din 1973."
+      },
+      "thumb": "/images/mixer.jpg",
+      "members": [
+        "u3",
+        "u5",
+        "u9"
+      ],
+      "memberCount": 12480,
+      "category": {
+        "en": "Music",
+        "ro": "Muzică"
+      }
+    },
+    {
+      "id": "g2",
+      "name": {
+        "en": "Old and new Bucharest",
+        "ro": "Bucureștiul vechi și nou"
+      },
+      "description": {
+        "en": "Photos, stories and long walks through the city. Trams welcome.",
+        "ro": "Fotografii, povești și plimbări lungi prin oraș. Tramvaiele sunt binevenite."
+      },
+      "thumb": "/images/blocuri.jpg",
+      "members": [
+        "u1",
+        "u4",
+        "u5"
+      ],
+      "memberCount": 8402,
+      "category": {
+        "en": "City",
+        "ro": "Oraș"
+      }
+    },
+    {
+      "id": "g3",
+      "name": {
+        "en": "The ’90s generation",
+        "ro": "Generația ’90"
+      },
+      "description": {
+        "en": "Cassettes, cartoons, first computers and the music that played on the radio.",
+        "ro": "Casete, desene, primele calculatoare și muzica ce rula la radio."
+      },
+      "thumb": "/images/park-autumn.jpg",
+      "members": [
+        "u2",
+        "u5",
+        "u8"
+      ],
+      "memberCount": 21300,
+      "category": {
+        "en": "Retro",
+        "ro": "Retro"
+      }
+    },
+    {
+      "id": "g4",
+      "name": {
+        "en": "Home kitchen",
+        "ro": "Bucătăria de acasă"
+      },
+      "description": {
+        "en": "Recipes from grandmothers, mothers and anyone brave enough to cook for a crowd.",
+        "ro": "Rețete de la bunici, mame și de la oricine e destul de curajos să gătească pentru mulți."
+      },
+      "thumb": "/images/sarmale.jpg",
+      "members": [
+        "u1",
+        "u6",
+        "u10"
+      ],
+      "memberCount": 5620,
+      "category": {
+        "en": "Food",
+        "ro": "Mâncare"
+      }
+    },
+    {
+      "id": "g5",
+      "name": {
+        "en": "Nature and hiking",
+        "ro": "Natură și drumeții"
+      },
+      "description": {
+        "en": "Trail notes, mountain photos and strong opinions about boots.",
+        "ro": "Note de traseu, poze de munte și păreri ferme despre bocanci."
+      },
+      "thumb": "/images/bucegi.jpg",
+      "members": [
+        "u1",
+        "u4",
+        "u6",
+        "u7"
+      ],
+      "memberCount": 7310,
+      "category": {
+        "en": "Travel",
+        "ro": "Călătorii"
+      }
+    }
+  ],
+  "collections": [
+    {
+      "id": "c1",
+      "title": {
+        "en": "Rock for the road",
+        "ro": "Rock pentru drum"
+      },
+      "cover": "/images/dj-console.jpg",
+      "kind": "audio",
+      "minutes": 200,
+      "userId": "u5"
+    },
+    {
+      "id": "c2",
+      "title": {
+        "en": "Sounds of ’90s Romania",
+        "ro": "Sunetele României ’90"
+      },
+      "cover": "/images/mixer.jpg",
+      "kind": "audio",
+      "minutes": 480,
+      "userId": "u3"
+    },
+    {
+      "id": "c3",
+      "title": {
+        "en": "Autumn acoustic",
+        "ro": "Toamna acustică"
+      },
+      "cover": "/images/park-autumn.jpg",
+      "kind": "audio",
+      "minutes": 62,
+      "userId": "u2"
+    },
+    {
+      "id": "c4",
+      "title": {
+        "en": "Bucharest in pictures",
+        "ro": "Bucureștiul în imagini"
+      },
+      "cover": "/images/blocuri.jpg",
+      "kind": "video",
+      "minutes": 240,
+      "userId": "u4"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "n1",
+      "icon": "heart",
+      "text": {
+        "en": "Maria liked “Weekend in the Bucegi Mountains”.",
+        "ro": "Maria a apreciat „Weekend în Munții Bucegi”."
+      },
+      "href": "/media/m5",
+      "createdAt": "2026-12-21T20:15:42.311Z",
+      "read": false
+    },
+    {
+      "id": "n2",
+      "icon": "user",
+      "text": {
+        "en": "Vlad started following you.",
+        "ro": "Vlad a început să te urmărească."
+      },
+      "href": "/profile/vlad",
+      "createdAt": "2026-12-21T19:22:42.311Z",
+      "read": false
+    },
+    {
+      "id": "n3",
+      "icon": "comment",
+      "text": {
+        "en": "Ana commented on “The furry rocker”.",
+        "ro": "Ana a comentat la „Rockerul cu blană”."
+      },
+      "href": "/media/m1",
+      "createdAt": "2026-12-21T18:17:42.311Z",
+      "read": false
+    },
+    {
+      "id": "n4",
+      "icon": "message",
+      "text": {
+        "en": "New message from Elena.",
+        "ro": "Mesaj nou de la Elena."
+      },
+      "href": "/messages/elena",
+      "createdAt": "2026-12-21T15:27:42.311Z",
+      "read": true
+    }
+  ],
+  "currentUserId": null,
+  "locale": "en",
+  "theme": "light"
+}

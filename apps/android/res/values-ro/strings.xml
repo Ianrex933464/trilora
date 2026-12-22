@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TRILORA</string>
+    <string name="default_server_url">https://api.trilora.example/api/v1</string>
+
+    <string name="splash_tagline">Video · Muzică · Imagini</string>
+    <string name="splash_mobile">TRILORA MOBILE</string>
+    <string name="splash_powered">Susținut de TRILORA</string>
+    <string name="splash_developed">O comunitate clasică, refăcută pentru azi</string>
+
+    <string name="auth_title">Intră în cont / Creează cont</string>
+    <string name="auth_subtitle">Un singur cont TRILORA funcționează în această aplicație, pe site și pe orice server TRILORA.</string>
+    <string name="auth_login_tab">Intră în cont</string>
+    <string name="auth_register_tab">Creează cont</string>
+    <string name="auth_identifier">Nume de utilizator sau email</string>
+    <string name="auth_username">Nume de utilizator</string>
+    <string name="auth_name">Nume afișat</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Parolă</string>
+    <string name="auth_confirm">Confirmă parola</string>
+    <string name="auth_login_button">Intră în cont</string>
+    <string name="auth_register_button">Creează cont</string>
+    <string name="auth_demo">Folosește contul demo (andrei)</string>
+    <string name="auth_demo_hint">Cont demo: andrei / trilora2009</string>
+    <string name="auth_register_hint">Conturile noi pot naviga și încărca imediat. Verificarea emailului se poate finaliza pe pagina de cont a site-ului.</string>
+    <string name="auth_fill_fields">Completează toate câmpurile obligatorii.</string>
+    <string name="auth_pass_mismatch">Parolele nu coincid.</string>
+    <string name="auth_short_password">Parola trebuie să aibă cel puțin 6 caractere.</string>
+    <string name="auth_working">Te rugăm să aștepți…</string>
+    <string name="auth_server_label">Server: %1$s</string>
+    <string name="auth_change_server">Schimbă serverul</string>
+    <string name="auth_more">Mai mult:</string>
+
+    <string name="link_faq">ÎNTREBĂRI</string>
+    <string name="link_downloads">DESCĂRCĂRI</string>
+    <string name="link_rules">REGULI</string>
+
+    <string name="tab_feed">Feed</string>
+    <string name="tab_friends">Prieteni</string>
+    <string name="tab_account">Cont</string>
+    <string name="filter_all">Toate</string>
+    <string name="filter_video">Video</string>
+    <string name="filter_music">Muzică</string>
+    <string name="filter_image">Imagini</string>
+    <string name="menu_desc">Meniu</string>
+    <string name="search_desc">Caută</string>
+    <string name="fab_upload">Încarcă</string>
+
+    <string name="menu_home">ACASĂ</string>
+    <string name="menu_refresh">Reîncarcă</string>
+    <string name="menu_search">Caută</string>
+    <string name="menu_faq">ÎNTREBĂRI FRECVENTE</string>
+    <string name="menu_downloads">DESCĂRCĂRI</string>
+    <string name="menu_rules">REGULI</string>
+    <string name="menu_account">ÎNREGISTRARE / INTRĂ ÎN CONT</string>
+    <string name="menu_my_account">Contul meu</string>
+    <string name="menu_settings">Setări server</string>
+    <string name="menu_language">Limbă: Română / English</string>
+    <string name="menu_signout">Ieși din cont</string>
+    <string name="menu_cancel">Anulează</string>
+    <string name="menu_not_signed_in">Intră în cont pentru această acțiune.</string>
+
+    <string name="gate_friends">Intră în cont ca să vezi prietenii.</string>
+    <string name="gate_profile">Intră în cont ca să vezi profilul tău.</string>
+    <string name="gate_comments">Intră în cont pentru a comenta.</string>
+    <string name="gate_empty_feed">Încă nu sunt clipuri aici.</string>
+    <string name="gate_no_results">Niciun clip nu corespunde căutării.</string>
+    <string name="gate_offline_hint">Atinge aici pentru setările serverului sau deschide MENIU pentru adresa serverului.</string>
+
+    <string name="server_offline">Serverul TRILORA nu răspunde. Verifică conexiunea și adresa serverului din MENIU → Setări server.</string>
+    <string name="server_bad_url">Introdu o adresă API TRILORA validă http:// sau https://, de exemplu https://api.trilora.example/api/v1.</string>
+    <string name="server_original_blocked">Folosește propriul server API TRILORA. Serverele Trilulilu originale nu sunt permise.</string>
+    <string name="server_saved">Adresa serverului a fost salvată.</string>
+    <string name="server_dialog_title">Server API TRILORA</string>
+    <string name="server_dialog_hint">https://api.trilora.example/api/v1</string>
+    <string name="server_reset">Resetează</string>
+
+    <string name="feed_loading">Se încarcă TRILORA…</string>
+    <string name="feed_searching">Căutare: %1$s</string>
+
+    <string name="profile_recent">Încărcate recent</string>
+    <string name="profile_uploads">ÎNCĂRCĂRI</string>
+    <string name="profile_followers">URMĂRITORI</string>
+    <string name="profile_follow">Urmărește</string>
+    <string name="profile_following">Urmărești</string>
+    <string name="profile_follow_error">Nu am putut actualiza urmărirea. Încearcă din nou.</string>
+
+    <string name="detail_back">Înapoi</string>
+    <string name="detail_like">Apreciază</string>
+    <string name="detail_liked">Apreciat</string>
+    <string name="detail_views">vizualizări</string>
+    <string name="detail_similar">SIMILARE</string>
+    <string name="detail_comments">Comentarii</string>
+    <string name="detail_no_comments">Încă nu sunt comentarii.</string>
+    <string name="detail_comment_hint">Scrie un comentariu…</string>
+    <string name="detail_post">Trimite</string>
+    <string name="detail_comment_added">Comentariu trimis.</string>
+    <string name="detail_comment_empty">Scrie mai întâi un comentariu.</string>
+    <string name="detail_not_found">Acest clip nu mai este disponibil.</string>
+    <string name="detail_login_required">Intră în cont pentru a continua.</string>
+    <string name="detail_error">Nu am putut actualiza. Încearcă din nou.</string>
+    <string name="detail_loading">Se încarcă…</string>
+    <string name="detail_like_error">Nu am putut actualiza aprecierea. Încearcă din nou.</string>
+
+    <string name="upload_title">Încarcă pe TRILORA</string>
+    <string name="upload_intro">Postează clipuri video, muzică sau imagini din:</string>
+    <string name="upload_gallery">Galerie</string>
+    <string name="upload_camera">Cameră</string>
+    <string name="upload_audio">Audio</string>
+    <string name="upload_video">Video</string>
+    <string name="upload_limit">Mărime maximă: 6 MB. Fișierele sunt salvate pe serverul tău TRILORA.</string>
+    <string name="upload_pick">Alege mai întâi o fotografie, un video sau un fișier audio.</string>
+    <string name="upload_selected">Selectat: %1$s (%2$s)</string>
+    <string name="upload_title_hint">Titlu</string>
+    <string name="upload_desc_hint">Descriere</string>
+    <string name="upload_category">Categorie</string>
+    <string name="upload_duration">Durată (secunde)</string>
+    <string name="upload_publish">Publică pe TRILORA</string>
+    <string name="upload_publishing">Se publică…</string>
+    <string name="upload_required">Titlul, descrierea și durata sunt obligatorii.</string>
+    <string name="upload_invalid_duration">Introdu durata în secunde (de exemplu 60).</string>
+    <string name="upload_too_large">Fișierul depășește 6 MB.</string>
+    <string name="upload_failed">Încărcarea a eșuat. Încearcă din nou.</string>
+    <string name="upload_success">Publicat pe TRILORA.</string>
+    <string name="upload_camera_missing">Nu există o aplicație de cameră pe acest dispozitiv.</string>
+    <string name="upload_no_picker">Nu există un selector de fișiere pe acest dispozitiv.</string>
+    <string name="upload_read_error">Nu am putut citi fișierul selectat.</string>
+    <string name="upload_bad_type">Acest tip de fișier nu este acceptat. Folosește JPEG, PNG, WebP, GIF, MP3, M4A, OGG, WAV, MP4 sau WebM.</string>
+    <string name="upload_file_unnamed">fișier media</string>
+    <string name="upload_pick_new">Alege alt fișier</string>
+    <string name="upload_preview_missing">Fără previzualizare pentru acest tip de fișier.</string>
+
+    <string name="cat_funny">Amuzant</string>
+    <string name="cat_animals">Animale</string>
+    <string name="cat_travel">Călătorii</string>
+    <string name="cat_city">Oraș</string>
+    <string name="cat_music">Muzică</string>
+    <string name="cat_food">Mâncare</string>
+    <string name="cat_folk">Folk</string>
+    <string name="cat_rock">Rock</string>
+    <string name="cat_dance">Dance</string>
+    <string name="cat_pop">Pop</string>
+    <string name="cat_autumn">Toamnă</string>
+    <string name="cat_nature">Natură</string>
+    <string name="cat_sports">Sport</string>
+    <string name="cat_retro">Retro</string>
+    <string name="cat_culture">Cultură</string>
+
+    <string name="info_loading">Se încarcă…</string>
+    <string name="info_back">Înapoi</string>
+    <string name="info_faq_title">Întrebări frecvente</string>
+    <string name="info_rules_title">Regulile comunității</string>
+    <string name="info_downloads_title">Descarcă TRILORA</string>
+    <string name="info_account_title">Contul meu TRILORA</string>
+
+    <string name="download_android">TRILORA pentru Android</string>
+    <string name="download_ios">TRILORA pentru iOS</string>
+    <string name="download_version">Versiune: %1$s</string>
+    <string name="download_size">Mărime: %1$s</string>
+    <string name="download_date">Data lansării: %1$s</string>
+    <string name="download_minos">Sisteme acceptate: %1$s</string>
+    <string name="download_instructions">Instalare</string>
+    <string name="download_history">Istoricul versiunilor</string>
+    <string name="download_apk">Descarcă APK-ul TRILORA</string>
+    <string name="download_no_build">Nu este publicată încă o versiune de descărcat.</string>
+    <string name="download_unavailable">Nu există un IPA semnat. Compilarea și semnarea unei aplicații iOS necesită macOS cu Xcode și un certificat sau profil de provisionare Apple. Codul sursă Objective-C pentru iOS 5+ este inclus în proiect.</string>
+    <string name="download_open_failed">Nicio aplicație nu poate deschide acest link.</string>
+    <string name="download_android_min">Android 4.0 (API 14) și mai nou</string>
+    <string name="download_ios_min">iOS 5.0 și mai nou (doar sursă)</string>
+    <string name="download_android_steps">1. Deschide acest ecran pe telefonul Android.\n2. Atinge butonul de descărcare și permite instalarea din această sursă când Android întreabă.\n3. Deschide APK-ul descărcat și instalează-l.\n4. Pornește TRILORA, deschide MENIU → Setări server și introdu adresa API TRILORA.\n5. Intră în cont cu contul tău TRILORA.</string>
+    <string name="download_ios_steps">1. Deschide proiectul iOS din apps/ios pe un Mac cu Xcode.\n2. Setează identificatorul aplicației și echipa de semnare.\n3. Compilează și instalează pe un dispozitiv sau simulator cu iOS 5 sau mai nou.\n4. În aplicație, deschide Setări și introdu adresa API TRILORA.\n5. Intră în cont cu contul tău TRILORA.</string>
+    <string name="download_size_unknown">Necunoscută</string>
+    <string name="download_not_released">Nu este publicată încă</string>
+    <string name="download_notes">Note de lansare</string>
+
+    <string name="account_logged_in_as">Conectat ca</string>
+    <string name="account_server">Server API</string>
+    <string name="account_status">Stare</string>
+    <string name="account_verified">Email verificat</string>
+    <string name="account_unverified">Emailul nu este verificat. Finalizează verificarea pe pagina de cont a site-ului.</string>
+    <string name="account_role">Rol: %1$s</string>
+    <string name="account_manage_web">Deschide pagina de cont pe site</string>
+    <string name="account_signout">Ieși din cont</string>
+    <string name="account_guest">Nu ești conectat.</string>
+    <string name="account_signin">Intră în cont / Creează cont</string>
+    <string name="account_no_web">Nu există un browser disponibil.</string>
+    <string name="yes">Da</string>
+    <string name="no">Nu</string>
+</resources>

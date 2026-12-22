@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# Website and app build output (not needed in git; see dist/android for the built APK, added explicitly below)
+dist/*
+!dist/android/
+dist/android/*.idsig
+apps/android/build/
+apps/ios/build/
+
+# TypeScript and logs
+*.tsbuildinfo
+*.log
+
+# Server runtime data (SQLite database, sessions, uploads)
+server/data/
+server/.env
+
+# Mobile signing material: never commit keystores or provisioning profiles
+*.keystore
+*.jks
+*.p12
+*.mobileprovision
+*.pfx
+
+# Local reference downloads and intermediate archive files (raw archived pages and original
+# assets are kept locally for analysis only and are not redistributed in the repository)
+research/raw/
+research/android-reference/*.html
+research/android-reference/*.tmp
+research/android-reference/*.bin
+research/android-reference/*.out
+research/android-reference/headers.txt
+research/android-reference/screenshot_urls.txt
+research/android-reference/*.jpg
+!research/android-reference/app-*.jpg
+*.idsig
+
+# OS files
+.DS_Store
+Thumbs.db

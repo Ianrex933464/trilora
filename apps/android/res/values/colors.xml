@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="trilora_green">#8dbf00</color>
+    <color name="trilora_green_dark">#6f9614</color>
+    <color name="trilora_green_light">#a9d53d</color>
+    <color name="trilora_pink">#e2298a</color>
+    <color name="trilora_pink_dark">#b80f64</color>
+    <color name="trilora_red">#e02b20</color>
+    <color name="feed_bg">#ececec</color>
+    <color name="friends_bg">#e5e5e5</color>
+    <color name="card_bg">#ffffff</color>
+    <color name="card_line">#d2d2d2</color>
+    <color name="text_dark">#2e2e2e</color>
+    <color name="text_mid">#555555</color>
+    <color name="text_muted">#7d7d7d</color>
+    <color name="dark_bg">#111111</color>
+    <color name="dark_panel">#1c1c1c</color>
+    <color name="dark_line">#333333</color>
+    <color name="dark_text">#f1f1f1</color>
+    <color name="dark_muted">#a4a4a4</color>
+    <color name="bar_bg">#f7f7f7</color>
+    <color name="field_bg">#ffffff</color>
+    <color name="field_line">#aeb4b8</color>
+    <color name="choose_bg">#fafafa</color>
+</resources>

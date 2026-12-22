@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TRILORA</string>
+    <string name="default_server_url">https://api.trilora.example/api/v1</string>
+
+    <string name="splash_tagline">Video · Music · Images</string>
+    <string name="splash_mobile">TRILORA MOBILE</string>
+    <string name="splash_powered">Powered by TRILORA</string>
+    <string name="splash_developed">A classic community, rebuilt for today</string>
+
+    <string name="auth_title">Sign in / Sign up</string>
+    <string name="auth_subtitle">One TRILORA account works on this app, on the website and on every TRILORA server.</string>
+    <string name="auth_login_tab">Sign in</string>
+    <string name="auth_register_tab">Create account</string>
+    <string name="auth_identifier">Username or email</string>
+    <string name="auth_username">Username</string>
+    <string name="auth_name">Display name</string>
+    <string name="auth_email">Email</string>
+    <string name="auth_password">Password</string>
+    <string name="auth_confirm">Confirm password</string>
+    <string name="auth_login_button">Sign in</string>
+    <string name="auth_register_button">Create account</string>
+    <string name="auth_demo">Use the demo account (andrei)</string>
+    <string name="auth_demo_hint">Demo account: andrei / trilora2009</string>
+    <string name="auth_register_hint">New accounts can browse and upload at once. Email verification can be finished on the website account page.</string>
+    <string name="auth_fill_fields">Fill in all required fields.</string>
+    <string name="auth_pass_mismatch">Passwords do not match.</string>
+    <string name="auth_short_password">Password must have at least 6 characters.</string>
+    <string name="auth_working">Please wait…</string>
+    <string name="auth_server_label">Server: %1$s</string>
+    <string name="auth_change_server">Change server</string>
+    <string name="auth_more">More:</string>
+
+    <string name="link_faq">FAQ</string>
+    <string name="link_downloads">DOWNLOADS</string>
+    <string name="link_rules">RULES</string>
+
+    <string name="tab_feed">Feed</string>
+    <string name="tab_friends">Friends</string>
+    <string name="tab_account">Account</string>
+    <string name="filter_all">All</string>
+    <string name="filter_video">Video</string>
+    <string name="filter_music">Music</string>
+    <string name="filter_image">Images</string>
+    <string name="menu_desc">Menu</string>
+    <string name="search_desc">Search</string>
+    <string name="fab_upload">Upload</string>
+
+    <string name="menu_home">HOME</string>
+    <string name="menu_refresh">Refresh</string>
+    <string name="menu_search">Search</string>
+    <string name="menu_faq">FAQ</string>
+    <string name="menu_downloads">DOWNLOADS</string>
+    <string name="menu_rules">RULES</string>
+    <string name="menu_account">SIGN UP / LOG IN</string>
+    <string name="menu_my_account">My account</string>
+    <string name="menu_settings">Server settings</string>
+    <string name="menu_language">Language: English / Română</string>
+    <string name="menu_signout">Sign out</string>
+    <string name="menu_cancel">Cancel</string>
+    <string name="menu_not_signed_in">Sign in to use this action.</string>
+
+    <string name="gate_friends">Sign in to see your friends.</string>
+    <string name="gate_profile">Sign in to see your profile.</string>
+    <string name="gate_comments">Sign in to comment.</string>
+    <string name="gate_empty_feed">No clips here yet.</string>
+    <string name="gate_no_results">No clips match your search.</string>
+    <string name="gate_offline_hint">Tap here for server settings, or open MENU for the server URL.</string>
+
+    <string name="server_offline">Cannot reach the TRILORA server. Check your connection and the server URL in MENU → Server settings.</string>
+    <string name="server_bad_url">Enter a valid http:// or https:// TRILORA API URL, for example https://api.trilora.example/api/v1.</string>
+    <string name="server_original_blocked">Use your own TRILORA API server. The original Trilulilu servers are not allowed.</string>
+    <string name="server_saved">Server URL saved.</string>
+    <string name="server_dialog_title">TRILORA API server</string>
+    <string name="server_dialog_hint">https://api.trilora.example/api/v1</string>
+    <string name="server_reset">Reset</string>
+
+    <string name="feed_loading">Loading TRILORA…</string>
+    <string name="feed_searching">Search: %1$s</string>
+
+    <string name="profile_recent">Recent uploads</string>
+    <string name="profile_uploads">UPLOADS</string>
+    <string name="profile_followers">FOLLOWERS</string>
+    <string name="profile_follow">Follow</string>
+    <string name="profile_following">Following</string>
+    <string name="profile_follow_error">Could not update follow. Try again.</string>
+
+    <string name="detail_back">Back</string>
+    <string name="detail_like">Like</string>
+    <string name="detail_liked">Liked</string>
+    <string name="detail_views">views</string>
+    <string name="detail_similar">SIMILAR</string>
+    <string name="detail_comments">Comments</string>
+    <string name="detail_no_comments">No comments yet.</string>
+    <string name="detail_comment_hint">Write a comment…</string>
+    <string name="detail_post">Post</string>
+    <string name="detail_comment_added">Comment posted.</string>
+    <string name="detail_comment_empty">Write a comment first.</string>
+    <string name="detail_not_found">This clip is no longer available.</string>
+    <string name="detail_login_required">Sign in to continue.</string>
+    <string name="detail_error">Could not update. Try again.</string>
+    <string name="detail_loading">Loading…</string>
+    <string name="detail_like_error">Could not update the like. Try again.</string>
+
+    <string name="upload_title">Upload to TRILORA</string>
+    <string name="upload_intro">Post videos, music or images from:</string>
+    <string name="upload_gallery">Gallery</string>
+    <string name="upload_camera">Camera</string>
+    <string name="upload_audio">Audio</string>
+    <string name="upload_video">Video</string>
+    <string name="upload_limit">Maximum file size: 6 MB. Files are stored on your TRILORA server.</string>
+    <string name="upload_pick">Choose a photo, video or audio file first.</string>
+    <string name="upload_selected">Selected: %1$s (%2$s)</string>
+    <string name="upload_title_hint">Title</string>
+    <string name="upload_desc_hint">Description</string>
+    <string name="upload_category">Category</string>
+    <string name="upload_duration">Duration (seconds)</string>
+    <string name="upload_publish">Publish on TRILORA</string>
+    <string name="upload_publishing">Publishing…</string>
+    <string name="upload_required">Title, description and duration are required.</string>
+    <string name="upload_invalid_duration">Enter the duration in seconds (for example 60).</string>
+    <string name="upload_too_large">The file is larger than 6 MB.</string>
+    <string name="upload_failed">Upload failed. Try again.</string>
+    <string name="upload_success">Published on TRILORA.</string>
+    <string name="upload_camera_missing">No camera app is available on this device.</string>
+    <string name="upload_no_picker">No file picker is available on this device.</string>
+    <string name="upload_read_error">Could not read the selected file.</string>
+    <string name="upload_bad_type">This file type is not supported. Use JPEG, PNG, WebP, GIF, MP3, M4A, OGG, WAV, MP4 or WebM.</string>
+    <string name="upload_file_unnamed">media file</string>
+    <string name="upload_pick_new">Choose another file</string>
+    <string name="upload_preview_missing">No preview for this file type.</string>
+
+    <string name="cat_funny">Funny</string>
+    <string name="cat_animals">Animals</string>
+    <string name="cat_travel">Travel</string>
+    <string name="cat_city">City</string>
+    <string name="cat_music">Music</string>
+    <string name="cat_food">Food</string>
+    <string name="cat_folk">Folk</string>
+    <string name="cat_rock">Rock</string>
+    <string name="cat_dance">Dance</string>
+    <string name="cat_pop">Pop</string>
+    <string name="cat_autumn">Autumn</string>
+    <string name="cat_nature">Nature</string>
+    <string name="cat_sports">Sports</string>
+    <string name="cat_retro">Retro</string>
+    <string name="cat_culture">Culture</string>
+
+    <string name="info_loading">Loading…</string>
+    <string name="info_back">Back</string>
+    <string name="info_faq_title">Frequently asked questions</string>
+    <string name="info_rules_title">Community rules</string>
+    <string name="info_downloads_title">Download TRILORA</string>
+    <string name="info_account_title">My TRILORA account</string>
+
+    <string name="download_android">TRILORA for Android</string>
+    <string name="download_ios">TRILORA for iOS</string>
+    <string name="download_version">Version: %1$s</string>
+    <string name="download_size">File size: %1$s</string>
+    <string name="download_date">Release date: %1$s</string>
+    <string name="download_minos">Supported systems: %1$s</string>
+    <string name="download_instructions">Installation</string>
+    <string name="download_history">Version history</string>
+    <string name="download_apk">Download TRILORA APK</string>
+    <string name="download_no_build">No downloadable build is published yet.</string>
+    <string name="download_unavailable">No signed IPA is available. Building and signing an iOS app needs macOS with Xcode and an Apple signing certificate or provisioning profile. The Objective-C source for iOS 5+ is included with the project.</string>
+    <string name="download_open_failed">No app can open this link.</string>
+    <string name="download_android_min">Android 4.0 (API 14) and newer</string>
+    <string name="download_ios_min">iOS 5.0 and newer (source only)</string>
+    <string name="download_android_steps">1. Open this screen on your Android phone.\n2. Tap the download button and allow installation from this source when Android asks.\n3. Open the downloaded APK and install it.\n4. Start TRILORA, open MENU → Server settings and enter your TRILORA API URL.\n5. Sign in with your TRILORA account.</string>
+    <string name="download_ios_steps">1. Open the iOS project in apps/ios on a Mac with Xcode.\n2. Set your bundle identifier and signing team.\n3. Build and install on a device or simulator with iOS 5 or newer.\n4. In the app, open Settings and enter your TRILORA API URL.\n5. Sign in with your TRILORA account.</string>
+    <string name="download_size_unknown">Unknown</string>
+    <string name="download_not_released">Not published yet</string>
+    <string name="download_notes">Release notes</string>
+
+    <string name="account_logged_in_as">Signed in as</string>
+    <string name="account_server">API server</string>
+    <string name="account_status">Status</string>
+    <string name="account_verified">Email verified</string>
+    <string name="account_unverified">Email not verified. Finish verification on the website account page.</string>
+    <string name="account_role">Role: %1$s</string>
+    <string name="account_manage_web">Open account page on website</string>
+    <string name="account_signout">Sign out</string>
+    <string name="account_guest">You are not signed in.</string>
+    <string name="account_signin">Sign in / Create account</string>
+    <string name="account_no_web">No web browser is available.</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+</resources>
