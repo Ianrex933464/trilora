@@ -21,13 +21,13 @@
     <string name="auth_login_button">Sign in</string>
     <string name="auth_register_button">Create account</string>
     <string name="auth_demo">Use the demo account (andrei)</string>
-    <string name="auth_demo_hint">Demo account: andrei / trilora2009</string>
+    <string name="auth_demo_hint">One TRILORA account works on the website and in the mobile apps.</string>
     <string name="auth_register_hint">New accounts can browse and upload at once. Email verification can be finished on the website account page.</string>
     <string name="auth_fill_fields">Fill in all required fields.</string>
     <string name="auth_pass_mismatch">Passwords do not match.</string>
     <string name="auth_short_password">Password must have at least 6 characters.</string>
     <string name="auth_working">Please wait…</string>
-    <string name="auth_server_label">Server: %1$s</string>
+    <string name="auth_server_label">Supabase project: %1$s</string>
     <string name="auth_change_server">Change server</string>
     <string name="auth_more">More:</string>
 
@@ -67,7 +67,7 @@
     <string name="gate_no_results">No clips match your search.</string>
     <string name="gate_offline_hint">Tap here for server settings, or open MENU for the server URL.</string>
 
-    <string name="server_offline">Cannot reach the TRILORA server. Check your connection and the server URL in MENU → Server settings.</string>
+    <string name="server_offline">Cannot reach the TRILORA Supabase backend. Check your connection and the project URL in MENU → Server settings.</string>
     <string name="server_bad_url">Enter a valid http:// or https:// TRILORA API URL, for example https://api.trilora.example/api/v1.</string>
     <string name="server_original_blocked">Use your own TRILORA API server. The original Trilulilu servers are not allowed.</string>
     <string name="server_saved">Server URL saved.</string>
@@ -167,14 +167,14 @@
     <string name="download_open_failed">No app can open this link.</string>
     <string name="download_android_min">Android 4.0 (API 14) and newer</string>
     <string name="download_ios_min">iOS 5.0 and newer (source only)</string>
-    <string name="download_android_steps">1. Open this screen on your Android phone.\n2. Tap the download button and allow installation from this source when Android asks.\n3. Open the downloaded APK and install it.\n4. Start TRILORA, open MENU → Server settings and enter your TRILORA API URL.\n5. Sign in with your TRILORA account.</string>
-    <string name="download_ios_steps">1. Open the iOS project in apps/ios on a Mac with Xcode.\n2. Set your bundle identifier and signing team.\n3. Build and install on a device or simulator with iOS 5 or newer.\n4. In the app, open Settings and enter your TRILORA API URL.\n5. Sign in with your TRILORA account.</string>
+    <string name="download_android_steps">1. Open this screen on your Android phone.\n2. Tap the download button and allow installation from this source when Android asks.\n3. Open the downloaded APK and install it.\n4. Start TRILORA and check the Supabase project URL in MENU → Server settings.\n5. Sign in with your TRILORA account.</string>
+    <string name="download_ios_steps">1. Open the iOS project in apps/ios on a Mac with Xcode.\n2. Set your bundle identifier and signing team.\n3. Build and install on a device or simulator with iOS 5 or newer.\n4. In the app, open Settings and check the Supabase project URL.\n5. Sign in with your TRILORA account.</string>
     <string name="download_size_unknown">Unknown</string>
     <string name="download_not_released">Not published yet</string>
     <string name="download_notes">Release notes</string>
 
     <string name="account_logged_in_as">Signed in as</string>
-    <string name="account_server">API server</string>
+    <string name="account_server">Supabase project</string>
     <string name="account_status">Status</string>
     <string name="account_verified">Email verified</string>
     <string name="account_unverified">Email not verified. Finish verification on the website account page.</string>

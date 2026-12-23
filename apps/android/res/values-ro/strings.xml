@@ -21,13 +21,13 @@
     <string name="auth_login_button">Intră în cont</string>
     <string name="auth_register_button">Creează cont</string>
     <string name="auth_demo">Folosește contul demo (andrei)</string>
-    <string name="auth_demo_hint">Cont demo: andrei / trilora2009</string>
+    <string name="auth_demo_hint">Un cont TRILORA funcționează pe site și în aplicațiile mobile.</string>
     <string name="auth_register_hint">Conturile noi pot naviga și încărca imediat. Verificarea emailului se poate finaliza pe pagina de cont a site-ului.</string>
     <string name="auth_fill_fields">Completează toate câmpurile obligatorii.</string>
     <string name="auth_pass_mismatch">Parolele nu coincid.</string>
     <string name="auth_short_password">Parola trebuie să aibă cel puțin 6 caractere.</string>
     <string name="auth_working">Te rugăm să aștepți…</string>
-    <string name="auth_server_label">Server: %1$s</string>
+    <string name="auth_server_label">Proiect Supabase: %1$s</string>
     <string name="auth_change_server">Schimbă serverul</string>
     <string name="auth_more">Mai mult:</string>
 
@@ -67,7 +67,7 @@
     <string name="gate_no_results">Niciun clip nu corespunde căutării.</string>
     <string name="gate_offline_hint">Atinge aici pentru setările serverului sau deschide MENIU pentru adresa serverului.</string>
 
-    <string name="server_offline">Serverul TRILORA nu răspunde. Verifică conexiunea și adresa serverului din MENIU → Setări server.</string>
+    <string name="server_offline">Backendul Supabase TRILORA nu răspunde. Verifică conexiunea și adresa proiectului din MENIU → Setări server.</string>
     <string name="server_bad_url">Introdu o adresă API TRILORA validă http:// sau https://, de exemplu https://api.trilora.example/api/v1.</string>
     <string name="server_original_blocked">Folosește propriul server API TRILORA. Serverele Trilulilu originale nu sunt permise.</string>
     <string name="server_saved">Adresa serverului a fost salvată.</string>
@@ -167,14 +167,14 @@
     <string name="download_open_failed">Nicio aplicație nu poate deschide acest link.</string>
     <string name="download_android_min">Android 4.0 (API 14) și mai nou</string>
     <string name="download_ios_min">iOS 5.0 și mai nou (doar sursă)</string>
-    <string name="download_android_steps">1. Deschide acest ecran pe telefonul Android.\n2. Atinge butonul de descărcare și permite instalarea din această sursă când Android întreabă.\n3. Deschide APK-ul descărcat și instalează-l.\n4. Pornește TRILORA, deschide MENIU → Setări server și introdu adresa API TRILORA.\n5. Intră în cont cu contul tău TRILORA.</string>
-    <string name="download_ios_steps">1. Deschide proiectul iOS din apps/ios pe un Mac cu Xcode.\n2. Setează identificatorul aplicației și echipa de semnare.\n3. Compilează și instalează pe un dispozitiv sau simulator cu iOS 5 sau mai nou.\n4. În aplicație, deschide Setări și introdu adresa API TRILORA.\n5. Intră în cont cu contul tău TRILORA.</string>
+    <string name="download_android_steps">1. Deschide acest ecran pe telefonul Android.\n2. Atinge butonul de descărcare și permite instalarea din această sursă când Android întreabă.\n3. Deschide APK-ul descărcat și instalează-l.\n4. Pornește TRILORA și verifică adresa proiectului Supabase în MENIU → Setări server.\n5. Intră în cont cu contul tău TRILORA.</string>
+    <string name="download_ios_steps">1. Deschide proiectul iOS din apps/ios pe un Mac cu Xcode.\n2. Setează identificatorul aplicației și echipa de semnare.\n3. Compilează și instalează pe un dispozitiv sau simulator cu iOS 5 sau mai nou.\n4. În aplicație, deschide Setări și verifică adresa proiectului Supabase.\n5. Intră în cont cu contul tău TRILORA.</string>
     <string name="download_size_unknown">Necunoscută</string>
     <string name="download_not_released">Nu este publicată încă</string>
     <string name="download_notes">Note de lansare</string>
 
     <string name="account_logged_in_as">Conectat ca</string>
-    <string name="account_server">Server API</string>
+    <string name="account_server">Proiect Supabase</string>
     <string name="account_status">Stare</string>
     <string name="account_verified">Email verificat</string>
     <string name="account_unverified">Emailul nu este verificat. Finalizează verificarea pe pagina de cont a site-ului.</string>

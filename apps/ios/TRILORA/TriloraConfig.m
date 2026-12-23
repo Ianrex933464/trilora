@@ -3,7 +3,10 @@
 static NSString * const kServerKey = @"trilora_server_url";
 static NSString * const kTokenKey = @"trilora_token";
 static NSString * const kLangKey = @"trilora_lang";
-static NSString * const kDefaultServer = @"https://api.trilora.example/api/v1";
+// TRILORA Supabase project URL. Auth, REST and Storage live under this URL.
+static NSString * const kDefaultServer = @"https://gsgtjmlaaegvapowklgz.supabase.co";
+// Public client key only. Row Level Security protects every row.
+static NSString * const kPublishableKey = @"sb_publishable_IEWiOrrPh44vCDyKGwZpIg_QUir0CT0";
 static const NSInteger kServerAlertTag = 900;
 
 UIColor *TRRGB(CGFloat r, CGFloat g, CGFloat b) {
@@ -191,6 +194,8 @@ void TRAlert(NSString *title, NSString *message) {
 
 NSString *TRDefaultServerURL(void) { return kDefaultServer; }
 
+NSString *TRPublishableKey(void) { return kPublishableKey; }
+
 NSString *TRServerURL(void) {
     NSString *value = [[NSUserDefaults standardUserDefaults] stringForKey:kServerKey];
     if (![value isKindOfClass:[NSString class]] || value.length == 0) value = kDefaultServer;
@@ -207,8 +212,15 @@ void TRSetServerURL(NSString *url) {
 
 NSString *TRServerOrigin(void) {
     NSString *base = TRServerURL();
-    NSRange r = [base rangeOfString:@"/api/"];
-    if (r.location != NSNotFound && r.location > 0) return [base substringToIndex:r.location];
+    while ([base hasSuffix:@"/"]) base = [base substringToIndex:base.length - 1];
+    NSArray *marks = [NSArray arrayWithObjects:@"/rest/v1", @"/auth/v1", @"/api/v1", @"/api/", nil];
+    for (NSString *mark in marks) {
+        NSRange r = [base rangeOfString:mark];
+        if (r.location != NSNotFound && r.location > 0) {
+            base = [base substringToIndex:r.location];
+            break;
+        }
+    }
     return base;
 }
 
@@ -216,6 +228,9 @@ NSString *TRResolveURL(NSString *path) {
     if (![path isKindOfClass:[NSString class]] || path.length == 0) return @"";
     NSString *lower = [path lowercaseString];
     if ([lower hasPrefix:@"http://"] || [lower hasPrefix:@"https://"]) return path;
+    if ([path hasPrefix:@"/images/"]) {
+        return [@"https://raw.githubusercontent.com/Ianrex933464/trilora-social/main/public" stringByAppendingString:path];
+    }
     if ([path hasPrefix:@"/"]) return [TRServerOrigin() stringByAppendingString:path];
     return [NSString stringWithFormat:@"%@/%@", TRServerOrigin(), path];
 }
@@ -237,8 +252,8 @@ void TRClearSessionDefaults(void) {
 }
 
 UIAlertView *TRShowServerAlert(id<UIAlertViewDelegate> delegate) {
-    UIAlertView *a = [[UIAlertView alloc] initWithTitle:TR(@"TRILORA API server", @"Server API TRILORA")
-                                                message:TR(@"Base URL, for example https://api.trilora.example/api/v1", @"Adresa de bază, de exemplu https://api.trilora.example/api/v1")
+    UIAlertView *a = [[UIAlertView alloc] initWithTitle:TR(@"TRILORA Supabase project", @"Proiect Supabase TRILORA")
+                                                message:TR(@"Project URL, for example https://your-project-ref.supabase.co", @"Adresa proiectului, de exemplu https://your-project-ref.supabase.co")
                                                delegate:delegate
                                       cancelButtonTitle:TR(@"Cancel", @"Anulează")
                                       otherButtonTitles:TR(@"Save", @"Salvează"), nil];
@@ -265,7 +280,7 @@ BOOL TRHandleServerAlert(UIAlertView *alert) {
         return NO;
     }
     if (!valid) {
-        TRAlert(TR(@"Invalid server URL", @"Adresă de server invalidă"), TR(@"Enter a valid http:// or https:// TRILORA API URL, for example https://api.trilora.example/api/v1.", @"Introdu o adresă API TRILORA validă http:// sau https://, de exemplu https://api.trilora.example/api/v1."));
+        TRAlert(TR(@"Invalid server URL", @"Adresă de server invalidă"), TR(@"Enter a valid https:// Supabase project URL, for example https://your-project-ref.supabase.co.", @"Introdu o adresă validă de proiect Supabase https://, de exemplu https://your-project-ref.supabase.co."));
         return NO;
     }
     TRSetServerURL(url);

@@ -226,5 +226,5 @@ grant execute on function public.trilora_mark_conversation_read(text) to authent
 grant execute on function public.trilora_mark_notifications_read(uuid) to authenticated;
 grant execute on function public.trilora_toggle_community(uuid) to authenticated;
 grant execute on function public.trilora_register_media(text, text, text, text, text, text, text, integer) to authenticated;
-grant execute on function public.trilora_admin_list_users() to authenticated;
+grant execute on function public.admin_list_users() to authenticated;
 grant execute on function public.admin_stats() to authenticated;

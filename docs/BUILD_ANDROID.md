@@ -1,5 +1,7 @@
 # Build and publish the TRILORA Android app
 
+> **Supabase update (2026-12-23):** TRILORA now uses the existing Supabase project `gsgtjmlaaegvapowklgz` as its backend. This document is retained for the legacy Node/SQLite API and older build notes; see [README](../README.md), [SUPABASE.md](SUPABASE.md) and [API.md](API.md) for current setup. Demo login and the old `api.trilora.example` placeholder are no longer used.
+
 The Android app is native Java (no Kotlin, no AndroidX, no WebView) and targets Android 4.0+.
 
 - Package: `ro.trilora.mobile`

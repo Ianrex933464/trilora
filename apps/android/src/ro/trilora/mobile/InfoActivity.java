@@ -339,14 +339,6 @@ public class InfoActivity extends BaseActivity {
         addCard(status);
 
         LinearLayout actions = newCard();
-        final String webUrl = Api.origin(this) + "/#/account";
-        Button web = makeButton(getString(R.string.account_manage_web), R.drawable.bg_button_green, true);
-        web.setOnClickListener(new View.OnClickListener() {
-            public void onClick(View view) {
-                openUrl(webUrl);
-            }
-        });
-        addLine(actions, web, 0);
         final Button out = makeButton(getString(R.string.account_signout), R.drawable.bg_button_pink, true);
         out.setOnClickListener(new View.OnClickListener() {
             public void onClick(View view) {

@@ -4,9 +4,12 @@ import android.content.Context;
 import android.content.SharedPreferences;
 import org.json.JSONObject;
 
-/** Small persistent store for the API base URL, token, language and the last signed-in user. */
+/** Small persistent store for the Supabase URL, publishable key, token, language and the last signed-in user. */
 public final class Prefs {
-    public static final String DEFAULT_SERVER = "https://api.trilora.example/api/v1";
+    /** TRILORA Supabase project URL. The REST, Auth and Storage APIs live under this URL. */
+    public static final String DEFAULT_SERVER = "https://gsgtjmlaaegvapowklgz.supabase.co";
+    /** Public client key. Row Level Security protects every row. Never put a secret/service key here. */
+    public static final String PUBLISHABLE_KEY = "sb_publishable_IEWiOrrPh44vCDyKGwZpIg_QUir0CT0";
 
     private static final String FILE = "trilora_prefs";
 
@@ -35,6 +38,18 @@ public final class Prefs {
         String v = value == null ? "" : value.trim();
         while (v.endsWith("/")) v = v.substring(0, v.length() - 1);
         sp(c).edit().putString("server_url", v).commit();
+    }
+
+    public static String publishableKey(Context c) {
+        String value = sp(c).getString("api_key", PUBLISHABLE_KEY);
+        if (value == null || value.trim().length() == 0) return PUBLISHABLE_KEY;
+        return value.trim();
+    }
+
+    public static void setPublishableKey(Context c, String value) {
+        String v = value == null ? "" : value.trim();
+        if (v.length() == 0) v = PUBLISHABLE_KEY;
+        sp(c).edit().putString("api_key", v).commit();
     }
 
     public static String lang(Context c) {

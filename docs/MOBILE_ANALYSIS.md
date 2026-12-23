@@ -1,5 +1,7 @@
 # Mobile reference analysis
 
+> **Supabase update (2026-12-23):** TRILORA now uses the existing Supabase project `gsgtjmlaaegvapowklgz` as its backend. This document is retained for the legacy Node/SQLite API and older build notes; see [README](../README.md), [SUPABASE.md](SUPABASE.md) and [API.md](API.md) for current setup. Demo login and the old `api.trilora.example` placeholder are no longer used.
+
 This document records what was available for the original Trilulilu mobile application, what was not
 available, and how the TRILORA applications map to the reference.
 

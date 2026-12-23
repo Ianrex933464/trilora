@@ -81,13 +81,6 @@ public class AuthActivity extends BaseActivity {
                 submitRegister();
             }
         });
-        findViewById(R.id.btn_demo).setOnClickListener(new View.OnClickListener() {
-            public void onClick(View v) {
-                if (busy) return;
-                JSONObject body = new JSONObject();
-                runAuth("/auth/demo", body, true);
-            }
-        });
         findViewById(R.id.btn_change_server).setOnClickListener(new View.OnClickListener() {
             public void onClick(View v) {
                 showServerDialog();

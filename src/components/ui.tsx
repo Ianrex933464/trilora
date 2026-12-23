@@ -87,7 +87,7 @@ export function Logo({ compact = false }: { compact?: boolean }) {
 }
 
 export function AuthModal() {
-  const { authModal, closeAuth, openAuth, login, loginDemo, register, t, showToast, locale } = useStore();
+  const { authModal, closeAuth, openAuth, login, register, t, showToast, locale } = useStore();
   const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
   const [username, setUsername] = useState('');
@@ -134,17 +134,6 @@ export function AuthModal() {
     setPassword('');
     closeAuth();
     showToast(t('auth.welcomeBackToast', { name: greeting || 'friend' }));
-  };
-
-  const handleDemo = async () => {
-    setError(null);
-    setBusy(true);
-    const ok = await loginDemo();
-    setBusy(false);
-    if (ok) {
-      closeAuth();
-      showToast(t('auth.welcomeBackToast', { name: 'Andrei' }));
-    }
   };
 
   const handleRegister = async (event: FormEvent) => {
@@ -236,11 +225,7 @@ export function AuthModal() {
             <button type="submit" className="btn btn-primary btn-wide" disabled={busy}>
               <Icon name="lock" size={13} /> {t('auth.login')}
             </button>
-            <div className="auth-divider"><span>{t('auth.demoHint')}</span></div>
-            <button type="button" className="btn btn-fakebook btn-wide" onClick={handleDemo}>
-              <Icon name="user" size={14} /> {t('auth.demo')}
-            </button>
-            <p className="auth-hint">{t('auth.demoPassword')}</p>
+            <p className="auth-hint">{t('auth.demoHint')}</p>
             <p className="auth-switch">
               {t('auth.noAccount')}{' '}
               <button type="button" className="link-button" onClick={() => openAuth('register')}>
@@ -320,7 +305,7 @@ export function AuthModal() {
             <button type="submit" className="btn btn-primary btn-wide" disabled={busy}>
               <Icon name="plus" size={13} /> {t('auth.register')}
             </button>
-            <div className="auth-divider"><span>{t('auth.demoHint')}</span></div>
+            <p className="auth-hint">{t('auth.demoHint')}</p>
             <p className="auth-switch">
               {t('auth.hasAccount')}{' '}
               <button type="button" className="link-button" onClick={() => openAuth('login')}>

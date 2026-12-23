@@ -167,24 +167,9 @@
                         android:textStyle="bold" />
 
                     <TextView
-                        android:id="@+id/btn_demo"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
-                        android:background="@drawable/bg_button_outline_dark"
-                        android:clickable="true"
-                        android:gravity="center"
-                        android:paddingBottom="9dp"
-                        android:paddingTop="9dp"
-                        android:text="@string/auth_demo"
-                        android:textColor="@color/text_dark"
-                        android:textSize="13sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="5dp"
                         android:gravity="center"
                         android:text="@string/auth_demo_hint"
                         android:textColor="@color/text_muted"

@@ -1,5 +1,7 @@
 # TRILORA for iOS — iOS 5+ source notes
 
+> **Supabase update (2026-12-23):** TRILORA now uses the existing Supabase project `gsgtjmlaaegvapowklgz` as its backend. This document is retained for the legacy Node/SQLite API and older build notes; see [README](../README.md), [SUPABASE.md](SUPABASE.md) and [API.md](API.md) for current setup. Demo login and the old `api.trilora.example` placeholder are no longer used.
+
 ## Status: source only, not compiled or tested
 
 - **No IPA is available.** Building and signing an iOS app requires macOS with Xcode plus an Apple

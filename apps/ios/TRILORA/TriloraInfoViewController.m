@@ -183,7 +183,7 @@ static CGFloat TRMeasureHeight(NSString *text, UIFont *font, CGFloat width) {
     y += 4.0f;
     y = [self addText:TR(@"Official applications for Android and iOS. A download button appears only when a valid build is published on this server.", @"Aplicații oficiale pentru Android și iOS. Un buton de descărcare apare doar când pe server este publicată o versiune validă.") font:TRFont(12.0f, NO) color:TRRGB(102, 102, 102) to:head x:14.0f y:y width:inner];
     y += 6.0f;
-    y = [self addText:[NSString stringWithFormat:TR(@"Server: %@", @"Server: %@"), TRServerURL()] font:TRFont(11.0f, NO) color:TRTextMuted() to:head x:14.0f y:y width:inner];
+    y = [self addText:[NSString stringWithFormat:TR(@"Supabase project: %@", @"Proiect Supabase: %@"), TRServerURL()] font:TRFont(11.0f, NO) color:TRTextMuted() to:head x:14.0f y:y width:inner];
     y += 8.0f;
     UIButton *change = TROutlineButton(TR(@"Change server", @"Schimbă serverul"), TRTextDark(), TRRGB(154, 154, 154), self, @selector(showServer));
     [self addButton:change to:head x:14.0f y:&y width:inner];
@@ -350,7 +350,7 @@ static CGFloat TRMeasureHeight(NSString *text, UIFont *font, CGFloat width) {
     y += 4.0f;
     NSString *role = TRStr(u, @"role");
     y = [self addText:[NSString stringWithFormat:TR(@"Role: %@", @"Rol: %@"), role.length > 0 ? role : @"user"] font:TRFont(12.0f, NO) color:TRRGB(102, 102, 102) to:status x:14.0f y:y width:inner];
-    y = [self addText:[NSString stringWithFormat:TR(@"Server: %@", @"Server: %@"), TRServerURL()] font:TRFont(11.0f, NO) color:TRTextMuted() to:status x:14.0f y:y width:inner];
+    y = [self addText:[NSString stringWithFormat:TR(@"Supabase project: %@", @"Proiect Supabase: %@"), TRServerURL()] font:TRFont(11.0f, NO) color:TRTextMuted() to:status x:14.0f y:y width:inner];
     y += 8.0f;
     UIButton *srv = TROutlineButton(TR(@"Change server", @"Schimbă serverul"), TRTextDark(), TRRGB(154, 154, 154), self, @selector(showServer));
     [self addButton:srv to:status x:14.0f y:&y width:inner];
@@ -358,9 +358,6 @@ static CGFloat TRMeasureHeight(NSString *text, UIFont *font, CGFloat width) {
 
     UIView *actions = [self newCard];
     y = 14.0f;
-    UIButton *web = TRButton(TR(@"Open account page on website", @"Deschide pagina de cont pe site"), TRGreen(), [UIColor whiteColor], 13.0f);
-    [web addTarget:self action:@selector(openAccountWeb) forControlEvents:UIControlEventTouchUpInside];
-    [self addButton:web to:actions x:14.0f y:&y width:inner];
     UIButton *out = TRButton(TR(@"Sign out", @"Ieși din cont"), TRPink(), [UIColor whiteColor], 13.0f);
     [out addTarget:self action:@selector(signOutTapped) forControlEvents:UIControlEventTouchUpInside];
     [self addButton:out to:actions x:14.0f y:&y width:inner];

@@ -41,7 +41,6 @@ export function AccountPage({ initialMode }: { initialMode?: string }) {
     locale,
     t,
     login,
-    loginDemo,
     register,
     logout,
     openAuth,
@@ -109,23 +108,6 @@ export function AccountPage({ initialMode }: { initialMode?: string }) {
     }
     setPassword('');
     finishLogin();
-  };
-
-  const handleDemo = async () => {
-    if (busy) return;
-    setError(null);
-    setBusy(true);
-    const ok = await loginDemo();
-    setBusy(false);
-    if (ok) {
-      closeDemo();
-      navigate('/');
-      showToast(t('auth.welcomeBackToast', { name: 'Andrei' }));
-    }
-  };
-  const closeDemo = () => {
-    setIdentifier('');
-    setPassword('');
   };
 
   const handleRegister = async (event: FormEvent) => {
@@ -295,11 +277,7 @@ export function AccountPage({ initialMode }: { initialMode?: string }) {
               <Icon name="lock" size={13} /> {busy && mode === 'login' ? tx('Signing in…', 'Se intră în cont…') : t('auth.login')}
             </button>
           </form>
-          <div className="account-divider"><span>{tx('or', 'sau')}</span></div>
-          <button type="button" className="btn btn-fakebook btn-wide" onClick={handleDemo} disabled={busy}>
-            <Icon name="user" size={14} /> {t('auth.demo')}
-          </button>
-          <p className="account-small">{t('auth.demoPassword')}</p>
+          <p className="account-small">{t('auth.demoHint')}</p>
           <div className="account-card-links">
             <button type="button" className="link-button" onClick={() => switchMode('register')}>
               {tx('Create a new account', 'Creează un cont nou')}
@@ -471,7 +449,7 @@ export function AccountPage({ initialMode }: { initialMode?: string }) {
       </section>
 
       <div className="account-security-strip">
-        <span><Icon name="lock" size={13} /> {tx('Passwords are hashed with scrypt. Sessions use private tokens and expire after 30 days.', 'Parolele sunt protejate cu scrypt. Sesiunile folosesc tokenuri private și expiră după 30 de zile.')}</span>
+        <span><Icon name="lock" size={13} /> {tx('Accounts and sessions are managed by Supabase Auth. Access is protected by Row Level Security.', 'Conturile și sesiunile sunt gestionate de Supabase Auth. Accesul este protejat de Row Level Security.')}</span>
         <button
           type="button"
           className="link-button"
@@ -599,7 +577,7 @@ function AccountDashboardView({
             <div><dt>{tx('Email', 'Email')}</dt><dd>{user.email || '—'}</dd></div>
             <div><dt>{tx('Member since', 'Membru din')}</dt><dd>{user.joined}</dd></div>
             <div><dt>{tx('Location', 'Localitate')}</dt><dd>{user.location || '—'}</dd></div>
-            <div><dt>{tx('Session', 'Sesiune')}</dt><dd>{tx('30 days, stored on this device', '30 de zile, salvată pe acest dispozitiv')}</dd></div>
+            <div><dt>{tx('Session', 'Sesiune')}</dt><dd>{tx('Managed by Supabase Auth', 'Gestionată de Supabase Auth')}</dd></div>
           </dl>
           <div className="account-id-actions">
             <a className="btn btn-small btn-primary" href={`#/profile/${user.username}`}><Icon name="user" size={12} /> {t('nav.profile')}</a>
@@ -640,8 +618,8 @@ function AccountDashboardView({
               <div className="verify-help">
                 <p>
                   {verifyToken
-                    ? tx('This demo server has no mail provider. The token above was created for this account; press “Verify now”.', 'Acest server demo nu are furnizor de email. Tokenul de mai sus a fost creat pentru acest cont; apasă „Verifică acum”.')
-                    : tx('No token on this page? Generate a new one. With mail delivery connected it would arrive by email.', 'Nu ai token pe această pagină? Generează unul nou. Cu livrare de email conectată, ar ajunge pe email.')}
+                    ? tx('Paste the verification token from your email, then press “Verify now”.', 'Lipește tokenul de verificare din email, apoi apasă „Verifică acum”.')
+                    : tx('No token on this page? Request a new confirmation email. Email delivery depends on the mail provider configured in Supabase.', 'Nu ai token pe această pagină? Cere un nou email de confirmare. Livrarea depinde de furnizorul de email configurat în Supabase.')}
                 </p>
                 <button type="button" className="btn btn-small btn-ghost" onClick={handleResend}>
                   <Icon name="mail" size={12} /> {tx('Generate / resend verification token', 'Generează / retrimite tokenul de verificare')}

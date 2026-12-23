@@ -63,7 +63,7 @@
     UILabel *title = TRLabel(TR(@"Sign in / Sign up", @"Intră în cont / Creează cont"), TRFont(20.0f, YES), TRTextDark());
     title.frame = CGRectMake(innerX, 12.0f, innerW, 28.0f);
     [card addSubview:title];
-    UILabel *subtitle = TRLabel(TR(@"One TRILORA account works on this app, on the website and on every TRILORA server.", @"Un singur cont TRILORA funcționează în această aplicație, pe site și pe orice server TRILORA."), TRFont(12.0f, NO), TRTextMid());
+    UILabel *subtitle = TRLabel(TR(@"One TRILORA account works on this app and on the TRILORA website.", @"Un singur cont TRILORA funcționează în această aplicație și pe site-ul TRILORA."), TRFont(12.0f, NO), TRTextMid());
     subtitle.frame = CGRectMake(innerX, 40.0f, innerW, 32.0f);
     [card addSubview:subtitle];
 
@@ -81,15 +81,6 @@
     _loginBtn.frame = CGRectMake(0.0f, 94.0f, innerW, 40.0f);
     [_loginBtn addTarget:self action:@selector(loginTapped) forControlEvents:UIControlEventTouchUpInside];
     [_loginBox addSubview:_loginBtn];
-    _demoBtn = TRButton(TR(@"Use the demo account (andrei)", @"Folosește contul demo (andrei)"), TRRGB(244, 244, 244), TRTextDark(), 13.0f);
-    _demoBtn.layer.borderColor = [TRRGB(154, 154, 154) CGColor];
-    _demoBtn.frame = CGRectMake(0.0f, 142.0f, innerW, 38.0f);
-    [_demoBtn addTarget:self action:@selector(demoTapped) forControlEvents:UIControlEventTouchUpInside];
-    [_loginBox addSubview:_demoBtn];
-    UILabel *demoHint = TRLabel(TR(@"Demo account: andrei / trilora2009", @"Cont demo: andrei / trilora2009"), TRFont(11.0f, NO), TRTextMuted());
-    demoHint.textAlignment = UITextAlignmentCenter;
-    demoHint.frame = CGRectMake(0.0f, 186.0f, innerW, 18.0f);
-    [_loginBox addSubview:demoHint];
 
     _registerBox = [[UIView alloc] initWithFrame:CGRectMake(innerX, 118.0f, innerW, 322.0f)];
     _registerBox.hidden = YES;

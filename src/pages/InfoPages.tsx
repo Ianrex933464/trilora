@@ -631,8 +631,8 @@ export function DownloadsPage() {
           <strong>{locale === 'en' ? 'One TRILORA account on every device' : 'Un cont TRILORA pe orice dispozitiv'}</strong>
           <p>
             {locale === 'en'
-              ? 'The mobile apps talk only to the TRILORA API. The server address is configurable in the app Settings. The default development address is http://localhost:8787/api/v1; production builds must use HTTPS, for example https://api.trilora.example/api/v1. The old Trilulilu servers are never used.'
-              : 'Aplicațiile mobile comunică doar cu API-ul TRILORA. Adresa serverului se poate schimba din Setările aplicației. Adresa implicită de dezvoltare este http://localhost:8787/api/v1; versiunile de producție trebuie să folosească HTTPS, de exemplu https://api.trilora.example/api/v1. Servere vechi Trilulilu nu sunt folosite niciodată.'}
+              ? 'The website and both mobile apps talk directly to the same TRILORA Supabase project (https://gsgtjmlaaegvapowklgz.supabase.co). The project URL is configurable in the app Server settings. Only the public publishable key is used in client code; the secret key stays private. The old Trilulilu servers are never used.'
+              : 'Site-ul și ambele aplicații mobile comunică direct cu același proiect Supabase TRILORA (https://gsgtjmlaaegvapowklgz.supabase.co). Adresa proiectului se poate schimba din Setările aplicației. În codul clientului se folosește doar cheia publică publishable; cheia secretă rămâne privată. Servere vechi Trilulilu nu sunt folosite niciodată.'}
           </p>
         </div>
       </div>

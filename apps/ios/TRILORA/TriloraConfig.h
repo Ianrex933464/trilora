@@ -46,8 +46,9 @@ NSString *TRNum(long long number);
 NSString *TRHumanSize(long long bytes);
 void TRAlert(NSString *title, NSString *message);
 
-// Configurable TRILORA API server URL and session token (NSUserDefaults).
+// Configurable TRILORA Supabase project URL and session token (NSUserDefaults).
 NSString *TRDefaultServerURL(void);
+NSString *TRPublishableKey(void);
 NSString *TRServerURL(void);
 void TRSetServerURL(NSString *url);
 NSString *TRServerOrigin(void);

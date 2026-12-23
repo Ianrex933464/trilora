@@ -1,5 +1,7 @@
 # TRILORA server setup
 
+> **Supabase update (2026-12-23):** TRILORA now uses the existing Supabase project `gsgtjmlaaegvapowklgz` as its backend. This document is retained for the legacy Node/SQLite API and older build notes; see [README](../README.md), [SUPABASE.md](SUPABASE.md) and [API.md](API.md) for current setup. Demo login and the old `api.trilora.example` placeholder are no longer used.
+
 TRILORA has its own backend. It is a single Node.js 24 ESM file (`server/index.mjs`) with no npm
 dependencies: SQLite (`node:sqlite`), scrypt password hashing, disk uploads, Bearer sessions, admin
 tools and release metadata. It never calls the original Trilulilu servers.

@@ -95,7 +95,7 @@ Public data can be read with PostgREST filters (RLS applies):
 ```bash
 curl -s "$BASE/rest/v1/profiles?select=id,username,name,bio,color&order=created_at" -H "apikey: $KEY"
 curl -s "$BASE/rest/v1/posts?select=*,likes(user_id)&order=created_at.desc" -H "apikey: $KEY"
-curl -s "$BASE/rest/v1/communities?select=*,community_members(user_id)&order=created_at" -H "apikey: $KEY"
+curl -s "$BASE/rest/v1/communities?select=*,community_members(user_id)" -H "apikey: $KEY"
 curl -s "$BASE/rest/v1/app_releases?select=*&order=released_at.desc.nullslast" -H "apikey: $KEY"
 curl -s "$BASE/rest/v1/faq?select=*&order=sort_order" -H "apikey: $KEY"
 curl -s "$BASE/rest/v1/rules?select=*&order=sort_order" -H "apikey: $KEY"
@@ -115,6 +115,28 @@ caller is allowed to see. Anonymous reads of `messages` return `[]`.
 3. Register the media row with `trilora_register_media` (`p_thumb`, `p_file_url`, etc.).
 
 Limit: 6 MB. Types: JPEG, PNG, WebP, GIF, MP3, M4A, OGG, WAV, MP4, WebM.
+
+## Releases payload
+
+The website `GET /releases` adapter (and mobile clients) read `app_releases` and build:
+
+```json
+{
+  "ok": true,
+  "android": {
+    "platform": "android",
+    "name": "TRILORA for Android",
+    "version": "1.0.0",
+    "fileName": "trilora-android-1.0.0.apk",
+    "downloadUrl": "https://github.com/Ianrex933464/trilora-social/releases/download/v1.0.0/trilora-android-1.0.0.apk",
+    "available": true,
+    "sizeBytes": 117076,
+    "sha256": "a17378c10c6baa47461cf8e9b28c5173e3dc10b8bf77b8b0f656257f86190547"
+  },
+  "ios": { "platform": "ios", "available": false, "sourceUrl": "https://github.com/Ianrex933464/trilora-social/tree/main/apps/ios" },
+  "history": [ { "version": "1.0.0", "releasedAt": "2026-12-22", "platforms": ["Android", "iOS"], "notes": ["…"] } ]
+}
+```
 
 ## Legacy Node API
 
