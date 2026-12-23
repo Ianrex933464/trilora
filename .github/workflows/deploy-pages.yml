@@ -1,0 +1,53 @@
+name: Deploy website to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      SITE_ZIP_URL: https://gsgtjmlaaegvapowklgz.supabase.co/storage/v1/object/public/trilora-downloads/site/trilora-web.zip
+      SITE_ZIP_SHA256: 782108dfb990fabca7dc89cd22dc0afd40c11e23c6b6def09767773f72ceb071
+    steps:
+      - name: Download and verify the built website
+        run: |
+          set -euo pipefail
+          curl -fsSL "$SITE_ZIP_URL" -o /tmp/trilora-web.zip
+          echo "$SITE_ZIP_SHA256  /tmp/trilora-web.zip" | sha256sum -c -
+          mkdir -p dist/web
+          unzip -q /tmp/trilora-web.zip -d dist/web
+          test -f dist/web/index.html
+          test -f dist/web/cydia/Packages
+          test -f dist/web/cydia/Release
+          test -f dist/web/cydia/debs/com.trilora.webclip_1.0.0_iphoneos-arm.deb
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/web
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
