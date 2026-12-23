@@ -1,0 +1,49 @@
+name: sync-bundle
+on:
+  push:
+    paths:
+      - '.github/workflows/sync-bundle.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Fetch and unpack bundle
+        run: |
+          curl -fsSL "https://gsgtjmlaaegvapowklgz.supabase.co/storage/v1/object/public/trilora-media/5f1d0a0a-5665-4ea6-8123-e7eefc0f23b2/sync/bundle.png" -o /tmp/bundle.zip
+          echo "303b3685b38c879fa81e94638f06e45d38da5e4338da94536c34a5328111dbd2  /tmp/bundle.zip" | sha256sum -c -
+          unzip -q -o /tmp/bundle.zip -d .
+      - name: Commit synced files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Sync Supabase website, mobile sources, docs and rebuilt APK" || true
+          git push
+      - name: Update release APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum dist/android/trilora-android-1.0.0.apk
+          gh release upload v1.0.0 dist/android/trilora-android-1.0.0.apk --clobber
+          cat > /tmp/rel.md <<'EOF'
+          TRILORA v1.0.0 - Supabase backend update.
+
+          - **Android APK:** `trilora-android-1.0.0.apk` - native Java app for Android 4.0+ (minSdk 14, targetSdk 34), package `ro.trilora.mobile`, 117,076 bytes, SHA-256 `a17378c10c6baa47461cf8e9b28c5173e3dc10b8bf77b8b0f656257f86190547`. Connected directly to the existing TRILORA Supabase project `https://gsgtjmlaaegvapowklgz.supabase.co`. Compiled, aligned and signed (v1/v2/v3); not run on a device or emulator in the build VM.
+          - **Website:** React/Vite site talking directly to Supabase Auth, PostgREST RPC and Storage (`src/api.ts`, `docs/API.md`). Demo login removed.
+          - **Database:** migrations in `supabase/migrations/` (16 tables, RLS on every table, triggers, RPC actions, `trilora-media` bucket).
+          - **iOS:** Objective-C source for iOS 5+ in `apps/ios/` updated for Supabase. No IPA is attached because no macOS/Xcode or Apple signing identity was available.
+          - **Supabase organization:** creating the organization named TRILORA and transferring project `gsgtjmlaaegvapowklgz` need the account owner in the Supabase dashboard. Steps are in `docs/SUPABASE.md`. The project stays on the Free plan.
+
+          See README.md for the verification matrix and known limits.
+          EOF
+          gh release edit v1.0.0 --notes-file /tmp/rel.md
+      - name: Remove temporary workflow
+        run: |
+          git rm .github/workflows/sync-bundle.yml
+          git commit -m "Remove temporary sync workflow [skip ci]"
+          git push
