@@ -1,180 +1,117 @@
 # TRILORA
 
-TRILORA is a working, independent recreation of the classic 2009–2012 Trilulilu-style community:
-a website, its own API backend, a native Android app and an iOS 5+ source app. It uses only TRILORA
-branding, accounts, database, uploads and APIs. No original Trilulilu server, account or private API
-is used.
+TRILORA is an independent recreation of the classic 2009–2012 Trilulilu-style community:
+a website, a native Android app and an iOS 5+ source app. All clients share one real
+**Supabase** backend: accounts, profiles, posts, comments, likes, uploads, messages,
+notifications and communities. No original Trilulilu server, account or API is used.
 
-- **Website:** React 19 + Vite 7 + TypeScript, classic green/pink retro design, five required top
-  tabs: HOME · FAQ · DOWNLOADS · RULES · SIGN UP / LOG IN.
-- **Backend:** zero-dependency Node.js 24 ESM server (`server/index.mjs`) using `node:sqlite`,
-  scrypt password hashing, Bearer sessions, uploads, messaging, notifications, groups, admin tools
-  and release metadata.
+- **Website:** React 19 + Vite 7 + TypeScript, classic green/pink retro design. Top tabs:
+  HOME · FAQ · DOWNLOADS · RULES · SIGN UP / LOG IN. The browser talks directly to Supabase
+  (Auth + PostgREST + Storage) with the public publishable key only.
+- **Backend:** existing Supabase project `gsgtjmlaaegvapowklgz`
+  (`https://gsgtjmlaaegvapowklgz.supabase.co`), region `eu-west-1`, FREE plan.
+  PostgreSQL tables, Row Level Security policies, triggers, RPC functions and a public
+  `trilora-media` Storage bucket (6 MB limit).
 - **Android:** native Java app, Android 4.0+ (minSdk 14, targetSdk 34), signed APK included.
-- **iOS:** native Objective-C / UIKit source for iOS 5+, **source only** — no Mac/Xcode or Apple
-  signing identity was available, so no IPA was compiled and no IPA is offered for download.
-- **GitHub:** `https://github.com/Ianrex933464/trilora` (branch `main`).
+  Connected directly to the same Supabase project.
+- **iOS:** native Objective-C / UIKit source for iOS 5+, **source only** — no Mac/Xcode or
+  Apple signing identity was available, so no IPA was compiled and no IPA is offered.
+- **GitHub:** `https://github.com/Ianrex933464/trilora-social` (branch `main`).
+- **Release:** `https://github.com/Ianrex933464/trilora-social/releases/tag/v1.0.0`.
 
-## Read this first: what was and was not verified
+## Supabase status (read this first)
 
-This project was built in a Linux VM. Some acceptance items could not be fully verified:
-
-| # | Acceptance item | Status |
-| --- | --- | --- |
-| 1 | Supplied IPA and APK analyzed | **Not possible.** No `.apk` or `.ipa` was present in the workspace or supplied files. Public mirror downloads (Uptodown 410, APKPure/APKCombo 403) failed. Analysis is based on eight public screenshots and listing metadata; see `docs/MOBILE_ANALYSIS.md`. |
-| 2 | Mobile apps reproduce the reference experience | Android: native implementation built, signed and verified statically; **not launched on a device/emulator**. iOS: source implements the same screens; **not compiled or run**. |
-| 3 | TRILORA has its own independent backend | **Yes.** `server/index.mjs`; `node server/test-api.mjs` passes 53 checks. |
-| 4 | No original Trilulilu server dependency remains | **Yes.** No original server address is used by website, server or apps; client server-URL validation even rejects URLs containing “trilulilu”. |
-| 5 | Website has all five required tabs | **Yes, checked in the browser** (English and Romanian), plus `/account`, `/faq`, `/downloads`, `/rules`. |
-| 6 | APK download works | **Yes.** `/downloads/trilora-android-1.0.0.apk` was downloaded through the Vite proxy and the API; Content-Type `application/vnd.android.package-archive`, 112,980 bytes, SHA-256 matches. Website DOWNLOADS page shows the real button with a working relative link. |
-| 7 | IPA download works where signing permits | **Not applicable here.** No Apple signing capability exists in this environment. The iOS card hides the download button and explains why; source is provided. |
-| 8 | Registration works | **Yes, checked** through API tests and the website account page (`browser_test` account created, redirected home, verify banner shown). |
-| 9 | Login works | **Yes, checked** via website account page (demo `andrei` login redirected to home; session survived reload) and API tests. |
-| 10 | User accounts synchronize between devices | **API-level yes:** cross-client sync test with admin passes; website and apps share `/api/v1` and the state payload. **App-to-website sync on real devices was not tested** (no device/emulator). |
-| 11 | Light and dark themes work | **Website checked** (theme switch toggles `data-theme="dark"` and back). Mobile styling includes a dark media page; not runtime-tested. |
-| 12 | Romanian and English work | **Website checked** (RO top tabs and headings switch correctly, then back to EN). Android has `values`/`values-ro`; iOS has `TR(en, ro)` helpers; mobile translations not runtime-tested. |
-| 13 | Historical 2009–2012 design inspiration is preserved | **Yes.** Existing retro direction, `HISTORICAL_RESEARCH.md`, green/pink branding and classic card layout; mobile uses the original app's observed structure. |
-
-Other honest limits:
-
-- The Android APK was **not installed on a phone or emulator**; uploads, pickers, network calls and UI
-  behavior on a real device still need a device test.
-- The iOS source was **not compiled** with clang/Xcode; it is a careful iOS 5 API implementation and
-  build script, not a verified binary.
-- Mobile apps do not have native screens for messaging, groups, notifications, profile editing,
-  verification/recovery or admin; those work on the website with the same TRILORA account.
-- Playback in both apps is a simulated timeline; the website's playback behavior is unchanged.
-- The default mobile API URL is the placeholder `https://api.trilora.example/api/v1`, configurable at
-  runtime in app settings. Replace it with your production domain before a public release.
-
-## Repository layout
-
-| Path | Contents |
+| Item | Status |
 | --- | --- |
-| `src/`, `index.html`, `vite.config.ts`, `tsconfig*.json`, `package.json` | TRILORA website. |
-| `server/index.mjs` | Independent TRILORA API server (Node 24, built-in SQLite). |
-| `server/seed.json`, `server/assets/` | Seed data, local seed images and credits. |
-| `server/releases.json` | Release metadata used by `/api/v1/releases` and DOWNLOADS. |
-| `server/downloads/trilora-android-1.0.0.apk` | Official signed APK served for downloads. |
-| `server/test-api.mjs` | 53-check API integration test. |
-| `apps/android/` | Native Android Java source, resources, icons, `build.sh`, README. |
-| `apps/ios/` | Native Objective-C iOS 5+ source, `Info.plist`, icons, `build.sh`, README. |
-| `dist/android/trilora-android-1.0.0.apk` | Built APK (same file as `server/downloads/`). |
-| `public/` | Static website assets, images, copy of the APK, prior research deliverables. |
-| `docs/` | `API.md`, `SERVER_SETUP.md`, `MOBILE_ANALYSIS.md`, `BUILD_ANDROID.md`, `IOS.md`. |
-| `research/` | Public reference screenshots (`android-reference/app-*.png`), earlier historical research, browser check screenshots. |
-| `HISTORICAL_RESEARCH.md` | Earlier 2009–2012 Trilulilu historical/design research. |
-| `.gitignore` | Excludes dependencies, build intermediates, runtime DB/uploads, keystores and temp files. |
+| Existing project inspected | Done: `Ianrex933464's Project`, ref `gsgtjmlaaegvapowklgz`, status `ACTIVE_HEALTHY`, Free plan, public schema was empty, no user data existed. |
+| TRILORA organization created | **Not done — needs your authorization.** The connected Supabase integration uses OAuth; `POST /v1/organizations` answered *"does not support oauth access yet"*. Create the organization in the dashboard (Free plan), then transfer the project. Exact steps: [`docs/SUPABASE.md`](docs/SUPABASE.md). |
+| Existing project associated with TRILORA org | **Pending the manual transfer.** No tool for project transfer exists in the connected integration. The project is still in your Free organization `Ianrex933464's Org`. |
+| Project URL configured | Done: website `.env` / `.env.example`, Android `Prefs.java`, iOS `TriloraConfig.m`, SQL `app_releases`. |
+| Publishable key configured | Done: `sb_publishable_…` only. The secret / service_role key is not in the website, APK, iOS source or repository. |
+| API connectivity | Checked: signup, password login, username login, state read, posts, likes, comments, follows, messages, groups, notifications, RLS guest restrictions, releases. 11/11 API checks passed. |
+| Free plan active | Yes: organization `Ianrex933464's Org` reports `plan: free`; no add-ons, no upgrade. |
+| Existing data deleted | None existed (empty public schema, 0 auth users). Only test rows created during verification were removed. |
+| Auth email confirmation | Disabled (`mailer_autoconfirm: true`) because the free project has no SMTP configured. Without it, registrations could not sign in. |
+| GitHub repository | Renamed to `trilora-social`; database migrations, configuration examples, updated website and mobile sources are committed there. |
 
-## Quick start
+## What was verified, and what was not
 
-Requirements: Node 24+ (for `node:sqlite`).
+| Check | Result |
+| --- | --- |
+| `npm run build` (TypeScript + Vite) | Passed; output in `dist/web/`. |
+| Website in browser against Supabase | Registration, username login, posts, group join, releases/download links worked with no console errors. Login redirects to the community home. |
+| Supabase RPC / RLS checks | `node /tmp/test-supabase.mjs` (not committed): 11 checks passed, including anonymous write blocked and private messages hidden from guests. |
+| Android APK build | Compiled, aligned and signed with JDK 17 + Android SDK 34. `sdkVersion 14`, `targetSdkVersion 34`, signature verified. New APK: 117,076 bytes, SHA-256 `a17378c10c6baa47461cf8e9b28c5173e3dc10b8bf77b8b0f656257f86190547`. |
+| Android runtime on a device/emulator | **Not tested** — no Android emulator or device was available. |
+| iOS build / IPA | **Not possible** — Linux VM, no Xcode/macOS/Apple signing identity. Objective-C source was updated but not compiled. |
+| Email delivery (confirmation / password reset) | **Not configured** — no SMTP provider exists on the free project. Password reset emails need SMTP in the Supabase dashboard. |
+| Original APK/IPA analysis | Not possible — no supplied binaries. Reference: 8 screenshots of the old Android app. |
+
+## Quick start (website)
+
+Requirements: Node 22+ (Node 24 recommended), npm.
 
 ```bash
-# 1. Start the independent TRILORA API (default http://0.0.0.0:8787)
-node server/index.mjs
-
-# 2. Start the website dev server in another terminal (proxies /api, /downloads, /uploads to :8787)
 npm ci
-npm run dev
-# open http://localhost:3000
+npm run dev        # http://localhost:3000
+npm run build      # production build in dist/web/
 ```
 
-Demo accounts: `andrei` / `trilora2009` (administrator) and other seeded members with the same demo
-password. The demo login is on by default for local use; disable it in production.
+`.env` (local) or `.env.example` holds the public Supabase configuration:
 
-Website production build:
-
-```bash
-VITE_API_BASE=https://api.trilora.example/api/v1 npm run build   # output in dist/web/
+```ini
+VITE_SUPABASE_URL=https://gsgtjmlaaegvapowklgz.supabase.co
+VITE_SUPABASE_PUBLISHABLE_KEY=sb_publishable_IEWiOrrPh44vCDyKGwZpIg_QUir0CT0
 ```
 
-The API can also serve the built website when `TRILORA_SERVE_WEB=1`.
+The publishable key is designed to be public; Row Level Security protects the data.
+Never add `sb_secret_…` or a `service_role` key to the browser, mobile apps or repository.
 
-## API and server configuration
+Create an account on the website (`#/account`) and use the same account in the mobile apps.
+There is no demo account.
 
-- Every client uses the same versioned API prefix `/api/v1`. Example production base:
-  `https://api.trilora.example/api/v1` — **replace the example domain with your real domain**.
-- The website reads `VITE_API_BASE` at build time; in development it uses the relative `/api/v1` with
-  the Vite proxy (`TRILORA_API_TARGET` overrides the proxy target).
-- Android and iOS store a configurable server URL in app settings (`MENU → Server settings`), default
-  `https://api.trilora.example/api/v1`, and send `Authorization: Bearer <token>` for authenticated
-  requests.
-- Full endpoint list, request bodies and response shapes: [`docs/API.md`](docs/API.md).
-- Environment variables, HTTPS reverse proxy, systemd, backups and production checklist:
-  [`docs/SERVER_SETUP.md`](docs/SERVER_SETUP.md).
+## Backend layout
 
-## Website navigation
+| Path | Purpose |
+| --- | --- |
+| `supabase/migrations/20261223100000_trilora_core.sql` | 16 tables: profiles, follows, friendships, posts, media, comments, likes, messages, notifications, communities, community_members, reports, announcements, faq, rules, app_releases; triggers for profiles, notifications, timestamps; RLS on every table; seed communities and announcement. |
+| `supabase/migrations/20261223101000_storage_and_releases.sql` | `trilora-media` bucket (public read, authenticated upload to own folder, 6 MB) and release catalog. |
+| `supabase/migrations/20261223102000_api_rpc.sql` | `app_state()`, action RPCs (`trilora_add_post`, `trilora_toggle_media_like`, `trilora_add_comment`, `trilora_toggle_follow`, `trilora_send_message`, `trilora_mark_conversation_read`, `trilora_mark_notifications_read`, `trilora_toggle_community`, `trilora_register_media`, `trilora_toggle_post_like`) and admin RPCs (`admin_list_users`, `admin_stats`). |
+| `docs/SUPABASE.md` | Supabase setup, RLS summary, admin promotion, organization and transfer checklist, SMTP notes. |
+| `docs/API.md` | Endpoint reference (Auth, PostgREST RPC, Storage) with curl examples. |
+| `src/api.ts` | Website adapter: Supabase Auth sessions, state loading via `app_state`, action RPCs, Storage upload, releases. |
+| `apps/android/` | Native Android source, resources, `build.sh`; APK in `dist/android/`. |
+| `apps/ios/` | Native iOS 5+ Objective-C source and `build.sh`. |
+| `server/` | Legacy zero-dependency Node/SQLite API retained for reference only. It is **not** used by the current website or apps. |
 
-Top strip on every page (English / Romanian):
+## Auth model
 
-1. **HOME** — community homepage with feed, featured content, popular uploads, latest members and
-   sign-in access.
-2. **FAQ** — 20-question FAQ covering registration, account management, uploads, playback, profiles,
-   messaging, app installation and password recovery (`#/faq`).
-3. **DOWNLOADS** — official Android and iOS section with version, size, date, supported systems,
-   instructions, release notes and version history (`#/downloads`). Download buttons appear only when
-   `available` is true in `/api/v1/releases`.
-4. **RULES** — community rules, privacy, acceptable behavior, copyright and moderation (`#/rules`).
-5. **SIGN UP / LOG IN** — dedicated account page (`#/account`) with sign in, create account, demo
-   login, password recovery, email verification and an authenticated dashboard (profile editor,
-   verification status, admin panel for admins). Successful login redirects to the community
-   homepage.
+- Supabase Auth email + password accounts. Registration collects username, display name, email and password.
+- Login accepts username or email: the `resolve_login_email` RPC maps a username to the Auth email, then Supabase Auth verifies the password. Remove that function and require email sign-in if username-to-email lookup is not acceptable for you.
+- Sessions are Supabase JWT access tokens with refresh tokens, stored in the browser (`localStorage`, key `trilora:supabase:session:v1`) or device preferences.
+- New accounts get a profile and a welcome notification from the `on_auth_user_created` trigger. Likes, comments, follows and messages create notifications by trigger.
+- The first admin can be promoted in the Supabase SQL editor:
 
-Light/dark theme and English/Romanian switches are in the header on every page.
+```sql
+update public.profiles set role = 'admin' where username = 'your_username';
+```
 
-## Android app
+Admins can open the admin panel on the account page and manage announcements, FAQ, rules, reports, releases and communities. Profile role/verification fields are protected by a trigger.
 
-- Source: `apps/android/src/ro/trilora/mobile/` (Java), `apps/android/res/` (layouts, classic theme,
-  strings in English and Romanian, icons).
-- Package `ro.trilora.mobile`, version `1.0.0`, minSdk `14` (Android 4.0), target/compile SDK `34`.
-- Native screens: splash, feed (Feed / Friends / Account tabs, white cards, bottom category filter,
-  round upload button), dark media detail (simulated timeline, like, follow, comments, similar),
-  friends grid, profile cover with recent uploads, native upload screen (Gallery, Camera, Audio,
-  Video), auth (sign in / register / demo), server settings, FAQ, Downloads, Rules and account
-  summary.
-- Built APK: `dist/android/trilora-android-1.0.0.apk` (also `server/downloads/` and
-  `public/downloads/`).
-  - Size: **112,980 bytes**
-  - SHA-256: **`e6b638c7771e1a6a9fb138bfcac6622992c15a658fba4286de316715b1904556`**
-  - Verified with `apksigner verify --verbose`: v1 (JAR), v2 and v3 signatures verify; `aapt2 dump
-    badging`: `package ro.trilora.mobile`, `sdkVersion:'14'`, `targetSdkVersion:'34'`,
-    `launchable-activity .SplashActivity`.
-- Build, signing, publishing and install steps: [`docs/BUILD_ANDROID.md`](docs/BUILD_ANDROID.md).
-- **Not run on an emulator or physical device in this workspace.**
+## Mobile apps
 
-## iOS app (source only)
+- **Android APK:** `dist/android/trilora-android-1.0.0.apk` (also attached to the GitHub release). Default Supabase project is built into `Prefs.java`; the project URL is configurable in `MENU → Server settings`. Only the publishable key is embedded.
+- **iOS:** `apps/ios/` — build on macOS with Xcode (`apps/ios/build.sh`). Default Supabase project is built into `TriloraConfig.m`; configurable from Server settings.
+- Both apps use the same Supabase Auth, `app_state` RPC and action RPCs as the website, so accounts, profiles, posts, comments, likes, messages and communities are shared.
+- Legacy system support: Android 4.0+ (minSdk 14) and iOS 5.0+. TLS 1.2 is enabled where the device supports it; very old devices with TLS 1.0 only cannot reach Supabase over HTTPS.
+- Mobile feature scope: feed, sign in/register, media detail with comments/likes/follows, profile/account view, uploads (file upload to Storage), downloads/info tabs. Messaging, groups, notifications and full account editing remain available on the website with the same account.
 
-- Source: `apps/ios/TRILORA/` (Objective-C, ARC, UIKit, iOS 5-compatible APIs), `apps/ios/Info.plist`
-  (`MinimumOSVersion 5.0`, bundle id `ro.trilora.mobile`), icons and `apps/ios/build.sh`.
-- Screens mirror the Android reference: splash, feed with tabs, friends grid, profile, dark detail,
-  auth, photo upload, FAQ, Downloads, Rules, account and server settings; English/Romanian helper.
-- **No IPA is included.** Building and signing an IPA needs macOS with Xcode plus an Apple
-  certificate and provisioning profile, which this Linux environment does not have. The iOS card in
-  DOWNLOADS hides the button and links to the source instead.
-- `build.sh` was only syntax-checked (`bash -n`); clang compilation/UIKit runtime are unverified.
-- iOS 5 device builds also need a legacy Xcode/iOS SDK with an armv7 slice; modern Xcode can compile
-  the same source for arm64/newer iOS with deployment target 5.0.
-- Details and limitations: [`docs/IOS.md`](docs/IOS.md), [`apps/ios/README.md`](apps/ios/README.md).
+## Known limits
 
-## Downloads and releases
-
-- Android: `/downloads/trilora-android-1.0.0.apk` (served by `server/index.mjs`, copied to
-  `server/downloads/`), listed with size, SHA-256 and release notes.
-- iOS: not offered until a signed IPA exists; `server/releases.json` holds the reason, source link
-  and installation/signing instructions.
-- Version history is in `server/releases.json` (`history`) and shown on the website and mobile
-  Downloads screens.
-- Before release, change the example domain `api.trilora.example` in reverse-proxy config, server
-  `TRILORA_PUBLIC_URL`, website build and (if you want it out of the binary) the mobile default URL.
-
-## Seed data, credits and licences
-
-- Seed content is TRILORA demo data converted from the website seed (`server/seed.json`).
-- Seed photographs come from Wikimedia Commons and other credited sources; see the existing
-  credits in `server/assets/images/CREDITS.md` and `HISTORICAL_RESEARCH.md`.
-- The original Trilulilu names, logos, screenshots and marks belong to their respective owners.
-  Reference screenshots in `research/` are kept only as analysis material and are not used as app
-  assets.
-- This repository contains code and demo content created for TRILORA; review third-party photo
-  licences before a public production launch.
+- No SMTP mailer is configured in the Supabase project: confirmation emails and password-recovery emails are not delivered. Password reset through the UI needs SMTP (or a custom auth hook) before it is complete.
+- The organization named TRILORA and the project transfer must be completed in the Supabase dashboard by the account owner (see `docs/SUPABASE.md`).
+- The Supabase GitHub integration (auto-applying migrations from the repo) needs one-time authorization in the dashboard; migrations are already applied to the live project and stored in the repo.
+- The website media upload form publishes metadata with one of the built-in covers; raw file picking to Storage is implemented in the API adapter and used by the mobile apps.
+- `faq` and `rules` tables exist with RLS and admin write policies, but the public FAQ/RULES pages currently show the built-in bilingual content.
+- The Android APK was compiled and signed but not run on a device or emulator. The iOS app was not compiled.
+- `server/index.mjs` is the earlier local API and is not connected to Supabase; do not run it as the production backend.
