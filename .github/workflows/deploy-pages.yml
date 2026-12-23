@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SITE_ZIP_URL: https://gsgtjmlaaegvapowklgz.supabase.co/storage/v1/object/public/trilora-downloads/site/trilora-web.zip
-      SITE_ZIP_SHA256: 782108dfb990fabca7dc89cd22dc0afd40c11e23c6b6def09767773f72ceb071
+      SITE_ZIP_SHA256: 2122a3a974b13ca536fa3917216a32ddd6cce34962dd43f56a718873263fe6aa
     steps:
       - name: Download and verify the built website
         run: |
@@ -29,9 +29,10 @@ jobs:
           mkdir -p dist/web
           unzip -q /tmp/trilora-web.zip -d dist/web
           test -f dist/web/index.html
-          test -f dist/web/cydia/Packages
-          test -f dist/web/cydia/Release
-          test -f dist/web/cydia/debs/com.trilora.webclip_1.0.0_iphoneos-arm.deb
+          test -f dist/web/repo/Packages
+          test -f dist/web/repo/Release
+          test -f dist/web/repo/debs/com.trilora.webclip_1.0.0_iphoneos-arm.deb
+          test -f dist/web/repo/app/trilora-app.tar.gz
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
