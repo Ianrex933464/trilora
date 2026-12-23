@@ -45,6 +45,10 @@ PROVISIONING_PROFILE=/path/to/TRILORA.mobileprovision ./build.sh
    message. Use the website or Android app for audio/video uploads.
 5. Messaging, groups, notifications, profile editing, verification/recovery UI and admin remain on
    the website; the app uses TRILORA auth, accounts, media, uploads, likes, comments and follows.
-6. The default API URL is the placeholder `https://api.trilora.example/api/v1`. Change it in
-   `TRILORA/TriloraConfig.m` (`kDefaultServer`) before a production build, or use
-   MENU -> Server settings at runtime.
+6. The default backend is the existing TRILORA Supabase project
+   `https://gsgtjmlaaegvapowklgz.supabase.co` with the public publishable key embedded in
+   `TRILORA/TriloraConfig.m`. Change it there before a production build, or use
+   MENU -> Server settings at runtime. Never embed the secret / service_role key.
+7. The iOS source was updated for Supabase together with the website and Android app, but it
+   could not be compiled or run on Linux. Its login, state load, upload, like, comment and follow
+   flows are unverified until built on a Mac.

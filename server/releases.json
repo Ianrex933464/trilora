@@ -1,30 +1,30 @@
 {
-  "updatedAt": "2026-12-22T00:00:00.000Z",
+  "updatedAt": "2026-12-23T10:17:31.488Z",
   "android": {
     "platform": "android",
     "name": "TRILORA for Android",
     "version": "1.0.0",
     "fileName": "trilora-android-1.0.0.apk",
-    "url": "/downloads/trilora-android-1.0.0.apk",
+    "url": "https://github.com/Ianrex933464/trilora-social/releases/download/v1.0.0/trilora-android-1.0.0.apk",
     "minOs": "Android 4.0 (API 14) or newer",
     "targetSdk": 34,
     "releasedAt": "2026-12-22",
     "packageId": "ro.trilora.mobile",
-    "sizeBytes": 112980,
-    "sha256": "e6b638c7771e1a6a9fb138bfcac6622992c15a658fba4286de316715b1904556",
+    "sizeBytes": 117076,
+    "sha256": "a17378c10c6baa47461cf8e9b28c5173e3dc10b8bf77b8b0f656257f86190547",
     "available": true,
     "instructions": [
       "Download the official TRILORA APK on this page.",
       "Open the downloaded file on your Android device.",
       "If Android asks, allow installation from this source in Settings.",
-      "Install the app, open MENU and choose Server settings, then enter your TRILORA API URL (for example https://api.trilora.example/api/v1).",
+      "Install the app, open MENU and choose Server settings, then check the Supabase project URL.",
       "Create an account or sign in with your TRILORA username and password."
     ],
     "notes": [
       "Native Java interface for Android 4.0+ (minSdk 14, targetSdk 34) with no WebView wrapping and no AndroidX dependencies.",
-      "Classic Trilulilu-style mobile layout: green action bar, Feed / Prieteni / Cont tabs, white feed cards, category bar, round upload button, friends grid, profile cover and dark media detail page.",
-      "Works with TRILORA accounts, uploads up to 6 MB, likes, comments, follows, search and server-side profile data.",
-      "Configurable API base URL with Bearer sessions, API versioning (/api/v1) and HTTPS support (TLS 1.2 when the device provides it).",
+      "Connected directly to the TRILORA Supabase project: accounts, profiles, posts, likes, comments, follows and uploads up to 6 MB.",
+      "Classic Trilulilu-style mobile layout with green action bar, Feed / Prieteni / Cont tabs, white feed cards, category bar, round upload button, friends grid, profile cover and dark media detail page.",
+      "Configurable Supabase project URL. Only the public publishable key is embedded.",
       "English and Romanian interface. Messaging, groups, notifications and full account management stay available on the website with the same account."
     ]
   },
@@ -39,7 +39,7 @@
     "bundleId": "ro.trilora.mobile",
     "available": false,
     "reason": "No signed IPA is available. Building and signing an iOS app needs macOS with Xcode and an Apple signing certificate or provisioning profile. The iOS 5+ Objective-C source is included in apps/ios for building on a Mac with Xcode.",
-    "sourceUrl": "https://github.com/Ianrex933464/trilora/tree/main/apps/ios",
+    "sourceUrl": "https://github.com/Ianrex933464/trilora-social/tree/main/apps/ios",
     "instructions": [
       "Open apps/ios on a Mac with Xcode command line tools and run ./build.sh (see apps/ios/README.md).",
       "The source uses only iOS 5 compatible APIs and sets MinimumOSVersion 5.0; adjust ARCHS and IOS_SDK for a real iOS 5 device or for modern arm64 devices.",
@@ -55,12 +55,15 @@
   "history": [
     {
       "version": "1.0.0",
-      "releasedAt": "2026-12-22",
-      "platforms": ["Android"],
+      "releasedAt": "2026-12-23",
+      "platforms": [
+        "Android",
+        "iOS"
+      ],
       "notes": [
-        "First TRILORA mobile release: signed Android 4.0+ native APK (112,980 bytes).",
-        "New independent TRILORA API server, website sections and account tools.",
-        "iOS 5+ Objective-C source included; signed IPA pending a macOS/Xcode build with an Apple signing identity."
+        "Android APK rebuilt and signed against the existing TRILORA Supabase project (117,076 bytes).",
+        "Website, database migrations, RLS policies and documentation synchronised to trilora-social.",
+        "iOS 5+ Objective-C source updated for Supabase; signed IPA pending a macOS/Xcode build with an Apple signing identity."
       ]
     }
   ]

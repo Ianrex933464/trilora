@@ -1,11 +1,15 @@
 # TRILORA for Android
 
 Native Java application for Android 4.0+ (minSdk 14, targetSdk 34). No WebView, no AndroidX, no
-Kotlin, no Gradle dependency. It talks only to the configurable TRILORA API server.
+Kotlin, no Gradle dependency. It talks directly to the TRILORA Supabase project: Auth, RPC
+(`app_state`, `trilora_*` actions), Storage and the `app_releases` catalog.
 
 - Built APK: `../../dist/android/trilora-android-1.0.0.apk` (also in `../../server/downloads/` and
-  `../../public/downloads/`)
-- Size: 112,980 bytes · SHA-256 `e6b638c7771e1a6a9fb138bfcac6622992c15a658fba4286de316715b1904556`
+  `../../public/downloads/`), attached to the GitHub release
+  `https://github.com/Ianrex933464/trilora-social/releases/tag/v1.0.0`
+- Size: 117,076 bytes · SHA-256 `a17378c10c6baa47461cf8e9b28c5173e3dc10b8bf77b8b0f656257f86190547`
+- Default backend: `https://gsgtjmlaaegvapowklgz.supabase.co` (configurable in `Prefs.java` or
+  MENU → Server settings). Only the public publishable key is embedded; never add a secret key.
 - Package `ro.trilora.mobile`, version `1.0.0`
 
 ## Screens in the app
@@ -16,7 +20,7 @@ Kotlin, no Gradle dependency. It talks only to the configurable TRILORA API serv
 - Friends grid and profile cover with recent uploads.
 - Dark media page with stage, simulated play timeline, like, follow, comments, tags and similar clips.
 - Native upload screen (Gallery, Camera, Audio, Video) with title, description, category and duration.
-- Sign in / create account / demo login, with server URL settings.
+- Sign in with username or email / create account, with Supabase project URL settings (no demo account).
 - FAQ, DOWNLOADS, RULES, account summary and settings in the MENU.
 
 ## Build

@@ -39,3 +39,8 @@ research/android-reference/*.jpg
 # OS files
 .DS_Store
 Thumbs.db
+
+# Local environment files (never commit)
+.env
+.env.local
+.env.*.local
