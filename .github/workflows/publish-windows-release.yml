@@ -1,0 +1,41 @@
+name: Publish Windows release assets
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish-windows:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: Ianrex933464/trilora-social
+      BASE_URL: https://gsgtjmlaaegvapowklgz.supabase.co/storage/v1/object/public/trilora-downloads/releases
+      RELEASE_TAG: v1.0.0
+    steps:
+      - name: Download and verify Windows files
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          curl -fsSL "$BASE_URL/trilora-setup.exe" -o out/trilora-setup.exe
+          curl -fsSL "$BASE_URL/trilora-win10.exe" -o out/trilora-win10.exe
+          curl -fsSL "$BASE_URL/trilora-win7.exe" -o out/trilora-win7.exe
+          curl -fsSL "$BASE_URL/trilora-windows-1.0.0.zip" -o out/trilora-windows-1.0.0.zip
+          cat > /tmp/SHA256SUMS <<'EOF'
+          0a42261933a843bf7e55b27c1e1081360cc75df111bb5ae1d0a3c246bde3cf4c  out/trilora-setup.exe
+          65cc5712d73d294afdf5e1769d8520fdb9df9f5ea94cd3cf7343c3ed6bfb22b4  out/trilora-win10.exe
+          c0301433b9c3d350759d277c6930e505e455205be5a0eadf875fd25653b822fb  out/trilora-win7.exe
+          12a41a58e9a370d5162de2ed00061a1751accdffcc1672d6ab610ceaa38d2fd5  out/trilora-windows-1.0.0.zip
+          EOF
+          sha256sum -c /tmp/SHA256SUMS
+
+      - name: Upload assets to GitHub release
+        run: |
+          gh release upload "$RELEASE_TAG" \
+            out/trilora-setup.exe \
+            out/trilora-win10.exe \
+            out/trilora-win7.exe \
+            out/trilora-windows-1.0.0.zip \
+            --clobber
