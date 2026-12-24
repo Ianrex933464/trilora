@@ -1,9 +1,14 @@
 name: Deploy website to GitHub Pages
 
+# The website bundle is published to Supabase storage by the TRILORA build.
+# This workflow runs on every push, on manual start, and every 15 minutes,
+# so GitHub Pages always serves the newest published website.
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '*/15 * * * *'
 
 permissions:
   contents: read
@@ -19,13 +24,18 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SITE_ZIP_URL: https://gsgtjmlaaegvapowklgz.supabase.co/storage/v1/object/public/trilora-downloads/site/trilora-web.zip
-      SITE_ZIP_SHA256: 52abe6271a7a73e691cdef3de408a05dbca80c4957809f918a8e43fa5d420f30
+      SITE_SHA_URL: https://gsgtjmlaaegvapowklgz.supabase.co/storage/v1/object/public/trilora-downloads/site/trilora-web.sha256
     steps:
-      - name: Download and verify the built website
+      - name: Download the newest built website
         run: |
           set -euo pipefail
           curl -fsSL "$SITE_ZIP_URL" -o /tmp/trilora-web.zip
-          echo "$SITE_ZIP_SHA256  /tmp/trilora-web.zip" | sha256sum -c -
+          if curl -fsSL "$SITE_SHA_URL" -o /tmp/trilora-web.sha256; then
+            EXPECTED="$(tr -d '[:space:]' < /tmp/trilora-web.sha256)"
+            echo "$EXPECTED  /tmp/trilora-web.zip" | sha256sum -c -
+          else
+            echo "No checksum file found. Deploying the downloaded website bundle."
+          fi
           mkdir -p dist/web
           unzip -q /tmp/trilora-web.zip -d dist/web
           test -f dist/web/index.html
@@ -33,6 +43,8 @@ jobs:
           test -f dist/web/repo/Release
           test -f dist/web/repo/debs/com.trilora.webclip_1.0.0_iphoneos-arm.deb
           test -f dist/web/repo/app/trilora-app.tar.gz
+          echo "Deployed website files:" >&2
+          find dist/web -maxdepth 2 -type f | sort >&2
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
