@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       SITE_ZIP_URL: https://gsgtjmlaaegvapowklgz.supabase.co/storage/v1/object/public/trilora-downloads/site/trilora-web.zip
-      SITE_ZIP_SHA256: c3ce85196babbc96b496cf665dbc1e98c25992f05fd30a5f9c6189f32b910d6c
+      SITE_ZIP_SHA256: 52abe6271a7a73e691cdef3de408a05dbca80c4957809f918a8e43fa5d420f30
     steps:
       - name: Download and verify the built website
         run: |
