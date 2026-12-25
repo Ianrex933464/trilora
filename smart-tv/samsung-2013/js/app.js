@@ -3,6 +3,9 @@
 // The initial layout follows the supplied Trilulilu Samsung TV photographs:
 // silver rounded frame, dark navy panel, cyan tabs, bright green focus borders,
 // colourful logo on the left and a traditional left category list.
+// Photo 2/4: music list with a left category column and right-aligned views.
+// Photo 3/4: search left panel (box, type tabs, pink CAUTA button) with a
+//            thumbnail result grid and a black info box on the focused tile.
 
 var Main = (function () {
   var cfg = window.TRILORA_CONFIG;
@@ -24,7 +27,7 @@ var Main = (function () {
     up:     [29460, 38],
     down:   [29461, 40],
     enter:  [29443, 13],
-    return: [88, 461, 8, 27],
+    'return': [88, 461, 8, 27],
     exit:   [45],
     play:   [415],
     pause:  [19, 10252],
@@ -52,10 +55,10 @@ var Main = (function () {
 
   // --------------------------------------------------------------- Content
   var TABS = [
-    { id: 'video', label: 'VIDEO' },
-    { id: 'music', label: 'MUZIC\u0102' },
-    { id: 'images', label: 'IMAGINI' },
-    { id: 'search', label: 'CAUT\u0102' }
+    { id: 'video', label: 'Video' },
+    { id: 'music', label: 'Muzic\u0103' },
+    { id: 'images', label: 'Imagini' },
+    { id: 'search', label: 'Caut\u0103' }
   ];
 
   var SECTIONS = {
@@ -90,10 +93,10 @@ var Main = (function () {
         { label: 'Cele mai recente', kind: 'recent' },
         { label: 'Categorii', kind: 'cats' },
         { label: 'Toate melodiile', kind: 'all' },
-        { label: 'Acustic\u0103', kind: 'cat', q: 'acustic' },
-        { label: 'Ambiental\u0103', kind: 'cat', q: 'ambiental' },
+        { label: 'Acustic', kind: 'cat', q: 'acustic' },
+        { label: 'Ambientale', kind: 'cat', q: 'ambiental' },
         { label: 'Animale', kind: 'cat', cat: 'animals', q: 'animale' },
-        { label: 'Anima\u021bie', kind: 'cat', q: 'animatie' },
+        { label: 'Animele', kind: 'cat', q: 'animatie' },
         { label: 'Auto-Moto', kind: 'cat', cat: 'sports', q: 'auto' },
         { label: 'Blues', kind: 'cat', cat: 'blues', q: 'blues' },
         { label: 'C\u0103l\u0103torii', kind: 'cat', cat: 'travel', q: 'calator' },
@@ -129,7 +132,7 @@ var Main = (function () {
   };
 
   var SEARCH_TYPES = [
-    { id: 'video', label: 'Videoclipuri' },
+    { id: 'video', label: 'Video' },
     { id: 'music', label: 'Muzic\u0103' },
     { id: 'images', label: 'Imagini' },
     { id: 'users', label: 'Utilizatori' }
@@ -162,7 +165,8 @@ var Main = (function () {
     zone: 'side',            // tabs | side | main
     sideIndex: { video: 0, music: 0, images: 0 },
     sideStart: { video: 0, music: 0, images: 0 },
-    focus: 0,
+    focus: 0,                // item index in the main area
+    searchSide: 0,           // 0 input, 1..4 type, 5 CAUTA button
     view: 'grid',            // grid | list | cats | viewer | search
     viewerList: [],
     viewerIndex: 0,
@@ -177,7 +181,8 @@ var Main = (function () {
   var GRID_PER_PAGE = 12;
   var LIST_PER_PAGE = 10;
   var CAT_COLS = 5;
-  var SEARCH_PER_PAGE = 9;
+  var SEARCH_COLS = 4;
+  var SEARCH_PER_PAGE = 12;
 
   // ------------------------------------------------------------- Helpers
   function $(id) { return document.getElementById(id); }
@@ -333,8 +338,46 @@ var Main = (function () {
     S.sideStart[S.tab] = start;
   }
 
+  function renderSearchSide() {
+    var side = $('side');
+    side.className = 'search-side';
+    $('main').style.left = '322px';
+    var val = S.kb.open ? S.kb.text : S.searchQuery;
+    var html = '<div class="s-label">Caut\u0103</div>';
+    html += '<div id="s-input" class="s-input" data-sf="0">' +
+      (val ? esc(val) : '<span class="s-hint">scrie un cuv\u00e2nt</span>') +
+      (S.kb.open ? '<span class="s-caret">|</span>' : '') + '</div>';
+    for (var i = 0; i < SEARCH_TYPES.length; i++) {
+      var cls = 's-type' + (S.searchType === SEARCH_TYPES[i].id ? ' active' : '');
+      html += '<div class="' + cls + '" data-sf="' + (i + 1) + '">' + SEARCH_TYPES[i].label + '</div>';
+    }
+    html += '<div id="s-go" class="s-go" data-sf="' + (SEARCH_TYPES.length + 1) + '">CAUT\u0102</div>';
+    side.innerHTML = html;
+  }
+
+  function syncSearchSide() {
+    var side = $('side');
+    if (!side) { return; }
+    var input = $('s-input');
+    if (input) {
+      input.className = 's-input' + (S.zone === 'side' && S.searchSide === 0 ? ' focus' : '');
+    }
+    var types = byClass(side, 's-type');
+    for (var i = 0; i < types.length; i++) {
+      var cls = 's-type';
+      if (SEARCH_TYPES[i] && SEARCH_TYPES[i].id === S.searchType) { cls += ' active'; }
+      if (S.zone === 'side' && S.searchSide === i + 1) { cls += ' focus'; }
+      types[i].className = cls;
+    }
+    var go = $('s-go');
+    if (go) {
+      go.className = 's-go' + (S.zone === 'side' && S.searchSide === SEARCH_TYPES.length + 1 ? ' focus' : '');
+    }
+  }
+
   function renderSide() {
     var side = $('side');
+    if (S.tab === 'search') { renderSearchSide(); return; }
     var sec = SECTIONS[S.tab];
     if (!sec) {
       side.className = 'hidden';
@@ -379,7 +422,7 @@ var Main = (function () {
     if (playable) { html += '<div class="badge-play">&#9654;</div>'; }
     html += '<div class="cap"><div class="cap-title">' + esc(item.title) + '</div>' +
       '<div class="cap-meta">' + esc(item.author ? item.author.name : 'TRILORA') + ' &#183; ' +
-      fmtNum(item.views) + (item.type === 'image' ? ' vizualiz\u0103ri' : ' vizualiz\u0103ri') + '</div></div>';
+      fmtNum(item.views) + ' vizualiz\u0103ri</div></div>';
     return html + '</div>';
   }
 
@@ -416,13 +459,12 @@ var Main = (function () {
   }
 
   // ------------------------------------------------------ List (music etc.)
+  // Photo 2/4: title on the left, views number over "vizualizari" on the right.
   function rowHtml(item, absIndex) {
     var html = '<div class="row" data-focus="' + absIndex + '">';
-    html += '<span class="row-note">' + (item.type === 'music' ? '&#9835;' : item.type === 'video' ? '&#9654;' : '&#9635;') + '</span>';
     html += '<span class="row-title">' + esc(item.title) + '</span>';
-    html += '<span class="row-author">' + esc(item.author ? item.author.name : 'TRILORA') + '</span>';
-    html += '<span class="row-views">' + fmtNum(item.views) + ' ' + (item.type === 'music' ? 'ascult\u0103ri' : 'vizualiz\u0103ri') + '</span>';
-    html += '<span class="row-dur">' + fmtDur(item.duration) + '</span>';
+    html += '<span class="row-views"><span class="rv-num">' + fmtNum(item.views) + '</span>' +
+      '<span class="rv-lbl">vizualiz\u0103ri</span></span>';
     return html + '</div>';
   }
 
@@ -451,7 +493,7 @@ var Main = (function () {
     html += '</div>';
     main.innerHTML = html;
     setFocusClass('list', 'row', 'data-focus', S.zone === 'main' ? S.focus : '');
-    setFooter('ENTER   red\u0103 melodia. RETURN revine.', 'Pagina ' + (page + 1) + '/' + pages + '  &#183;  ' + fmtNum(list.length) + ' melodii');
+    setFooter('ENTER red\u0103 melodia. RETURN revine.', 'Pagina ' + (page + 1) + '/' + pages + '  &#183;  ' + fmtNum(list.length) + ' melodii');
   }
 
   // ------------------------------------------------- Category buttons view
@@ -480,8 +522,9 @@ var Main = (function () {
     if (S.viewerIndex < 0) { S.viewerIndex = list.length - 1; }
     if (S.viewerIndex >= list.length) { S.viewerIndex = 0; }
     var item = list[S.viewerIndex];
+    var title = S.tab === 'search' ? 'Imagini' : SECTIONS[S.tab].title;
     var html = '<div id="viewer">';
-    html += '<div id="viewer-title">' + esc(SECTIONS[S.tab].title) + ' ' + esc(item.title) + ' ' + (S.viewerIndex + 1) + '/' + list.length + '</div>';
+    html += '<div id="viewer-title">' + esc(title) + ' ' + esc(item.title) + ' ' + (S.viewerIndex + 1) + '/' + list.length + '</div>';
     html += '<div id="viewer-stage">';
     html += '<img src="' + esc(thumbOf(item)) + '" alt="">';
     html += '<div class="viewer-arrow up"></div><div class="viewer-arrow down"></div>';
@@ -498,7 +541,7 @@ var Main = (function () {
     html += '</div>';
     main.innerHTML = html;
     setFocusClass('viewer-thumbs', 'vthumb', 'data-focus', S.viewerIndex);
-    setFooter('\u25C0 \u25B2 imaginea anterioar\u0103  &#183;  \u25B6 \u25BC imaginea urm\u0103toare  &#183;  RETURN \u00eenapoi la galerie.', (S.viewerIndex + 1) + ' / ' + list.length);
+    setFooter('\u25C0 \u25B2 imaginea anterioar\u0103  &#183;  \u25B6 \u25BC imaginea urm\u0103toare  &#183;  RETURN \u00eenapoi.', (S.viewerIndex + 1) + ' / ' + list.length);
   }
 
   function openViewer(list, index) {
@@ -512,8 +555,7 @@ var Main = (function () {
 
   function closeViewer() {
     S.view = S.tab === 'search' ? 'search' : viewForTab(S.tab);
-    S.focus = 0;
-    S.zone = S.tab === 'search' ? 'main' : S.zone;
+    S.zone = 'main';
     renderAll();
   }
 
@@ -558,75 +600,95 @@ var Main = (function () {
     return html + '</div>';
   }
 
-  function renderSearch() {
-    var main = $('main');
-    var html = '';
-    var i;
-    html += '<div id="search-types">';
-    for (i = 0; i < SEARCH_TYPES.length; i++) {
-      var cls = 'stype' + (S.searchType === SEARCH_TYPES[i].id ? ' active' : '');
-      if (S.zone === 'main' && S.focus === i) { cls += ' focus'; }
-      html += '<div class="' + cls + '" data-focus="' + i + '">' + SEARCH_TYPES[i].label + '</div>';
-    }
-    html += '</div>';
-
-    var shown = S.kb.open ? S.kb.text : S.searchQuery;
-    var boxCls = (S.zone === 'main' && S.focus === 4) ? 'focus' : '';
-    html += '<div id="search-box" class="' + boxCls + '"><span class="sb-label">Caut\u0103:</span>' +
-      (shown ? esc(shown) : '<span class="sb-caret">apas\u0103 ENTER pentru a scrie</span>') +
-      (S.kb.open ? '<span class="sb-caret">|</span>' : '') + '</div>';
-
-    html += '<div id="search-results">';
-    if (S.kb.open) {
-      html += renderKeyboard();
-    } else {
-      var results = S.searchResults;
-      if (!S.searchQuery) {
-        html += emptyHtml('Scrie un cuv\u00E2nt \u0219i apas\u0103 ENTER.', 'Caut\u0103 videoclipuri, muzic\u0103, imagini sau utilizatori.');
-        setFooter('Alege tipul cu \u25C0 \u25B6. ENTER pe caseta de c\u0103utare deschide tastatura de pe ecran.', '');
-      } else if (!results.length) {
-        html += emptyHtml('Niciun rezultat pentru \u201E' + S.searchQuery + '\u201D.', '\u00EEncearc\u0103 un cuv\u00E2nt mai scurt sau alt tip de con\u021Binut.');
-        setFooter('RETURN revine la caseta de c\u0103utare.', '0 rezultate');
-      } else {
-        if (S.focus < 5) { S.focus = 5; }
-        var rFocus = S.focus - 5;
-        if (rFocus >= results.length) { rFocus = results.length - 1; S.focus = 5 + rFocus; }
-        var page = Math.floor(rFocus / SEARCH_PER_PAGE);
-        var pages = Math.ceil(results.length / SEARCH_PER_PAGE);
-        var start = page * SEARCH_PER_PAGE;
-        for (i = start; i < Math.min(start + SEARCH_PER_PAGE, results.length); i++) {
-          var res = results[i];
-          var abs = 5 + i;
-          if (res.kind === 'user') {
-            var u = res.user;
-            html += '<div class="urow" data-focus="' + abs + '">' +
-              '<span class="u-name">' + esc(u.name || u.username) + '</span>' +
-              '<span class="u-user">@' + esc(u.username) + '</span>' +
-              '<span class="u-loc">' + esc(u.location || 'Rom\u00E2nia') + '</span>' +
-              '<span class="row-views">' + fmtNum(u.followers) + ' urm\u0103ritori  &#183;  ' + fmtNum(u.following) + ' urm\u0103re\u0219te</span>' +
-              '</div>';
-          } else {
-            html += rowHtml(res.item, abs);
-          }
-        }
-        var info = results.length + ' rezultate' + (pages > 1 ? '  &#183;  Pagina ' + (page + 1) + '/' + pages : '');
-        setFooter('ENTER deschide rezultatul. RETURN revine la caseta de c\u0103utare.', info);
-      }
-    }
-    html += '</div>';
-    main.innerHTML = html;
-
-    setFocusClass('search-types', 'stype', 'data-focus', S.zone === 'main' && S.focus <= 3 ? S.focus : '');
-    setFocusClass('search-results', 'row', 'data-focus', S.zone === 'main' && S.focus >= 5 ? S.focus : '');
-    setFocusClass('search-results', 'urow', 'data-focus', S.zone === 'main' && S.focus >= 5 ? S.focus : '');
-    var box = $('search-box');
-    if (box) { box.className = (S.zone === 'main' && S.focus === 4) ? 'focus' : ''; }
+  // Photo 3/4: thumbnail results with a black info box on the focused tile.
+  function searchTileHtml(item, absIndex) {
+    var html = '<div class="tile" data-focus="' + absIndex + '">';
+    html += '<div class="tile-inner"><img src="' + esc(thumbOf(item)) + '" alt=""></div>';
+    if (item.type !== 'image') { html += '<div class="badge-play">&#9654;</div>'; }
+    html += '<div class="cap"><div class="cap-title">' + esc(item.title) + '</div>' +
+      '<div class="cap-meta">' + fmtNum(item.views) + ' vizualiz\u0103ri</div></div>';
+    return html + '</div>';
   }
 
-  function activateSearchType(index) {
-    S.searchType = SEARCH_TYPES[index].id;
+  function renderSearch() {
+    var main = $('main');
+
+    if (S.kb.open) {
+      main.innerHTML = '<div id="search-results" class="kb-mode">' + renderKeyboard() + '</div>';
+      setFooter('Alege litera cu s\u0103ge\u021Bile. OK caut\u0103. RENUN\u021A\u0102 revine.', 'Tastatur\u0103');
+      return;
+    }
+
+    var results = S.searchResults;
+    if (!S.searchQuery) {
+      main.innerHTML = '<div id="search-results">' +
+        emptyHtml('Scrie un cuv\u00E2nt \u0219i apas\u0103 CAUT\u0102.', 'Caut\u0103 videoclipuri, muzic\u0103, imagini sau utilizatori.') + '</div>';
+      setFooter('Scrie \u00een caseta din st\u00E2nga. ENTER deschide tastatura de pe ecran.', '');
+      return;
+    }
+    if (!results.length) {
+      main.innerHTML = '<div id="search-results">' +
+        emptyHtml('Niciun rezultat pentru \u201E' + S.searchQuery + '\u201D.', '\u00CEncearc\u0103 un cuv\u00E2nt mai scurt sau alt tip de con\u021Binut.') + '</div>';
+      setFooter('Schimb\u0103 tipul sau cuv\u00E2ntul \u00een panoul din st\u00E2nga.', '0 rezultate');
+      return;
+    }
+
+    if (S.focus >= results.length) { S.focus = results.length - 1; }
+    if (S.focus < 0) { S.focus = 0; }
+    var isUsers = S.searchType === 'users';
+    var per = isUsers ? LIST_PER_PAGE : SEARCH_PER_PAGE;
+    var page = Math.floor(S.focus / per);
+    var pages = Math.ceil(results.length / per);
+    var start = page * per;
+    var end = Math.min(start + per, results.length);
+    var i;
+
+    var html = '<div class="search-head">' + fmtNum(results.length) + ' rezultate pentru \u201E' + esc(S.searchQuery) + '\u201D' +
+      (pages > 1 ? '<small>Pagina ' + (page + 1) + '/' + pages + '</small>' : '') + '</div>';
+
+    if (isUsers) {
+      html += '<div id="search-results" class="list-mode">';
+      for (i = start; i < end; i++) {
+        var u = results[i].user;
+        html += '<div class="urow" data-focus="' + i + '">' +
+          '<span class="u-name">' + esc(u.name || u.username) + '</span>' +
+          '<span class="u-user">@' + esc(u.username) + '</span>' +
+          '<span class="u-loc">' + esc(u.location || 'Rom\u00E2nia') + '</span>' +
+          '<span class="u-views">' + fmtNum(u.followers) + ' urm\u0103ritori  &#183;  ' + fmtNum(u.following) + ' urm\u0103re\u0219te</span>' +
+          '</div>';
+      }
+      html += '</div>';
+    } else {
+      html += '<div id="search-results" class="grid-mode">';
+      for (i = start; i < end; i++) {
+        var pos = i - start;
+        var col = pos % SEARCH_COLS;
+        var row = Math.floor(pos / SEARCH_COLS);
+        html += searchTileHtml(results[i].item, i).replace('class="tile"',
+          'class="tile" style="left:' + (16 + col * 340) + 'px;top:' + (8 + row * 216) + 'px"');
+      }
+      html += '</div>';
+    }
+    main.innerHTML = html;
+    setFocusClass('search-results', 'tile', 'data-focus', S.zone === 'main' ? S.focus : '');
+    setFocusClass('search-results', 'urow', 'data-focus', S.zone === 'main' ? S.focus : '');
+    setFooter('ENTER deschide. \u25C0 din prima coloan\u0103 revine la panoul de c\u0103utare.', 'Pagina ' + (page + 1) + '/' + pages + '  &#183;  ' + fmtNum(results.length) + ' rezultate');
+  }
+
+  function setSearchType(id, jumpToResults) {
+    S.searchType = id;
     S.searchResults = computeSearch();
-    renderSearch();
+    S.focus = 0;
+    if (jumpToResults && S.searchResults.length) { S.zone = 'main'; }
+    renderAll();
+  }
+
+  function runSearch() {
+    S.searchQuery = S.searchQuery.replace(/^\s+|\s+$/g, '');
+    S.searchResults = computeSearch();
+    S.focus = 0;
+    if (S.searchResults.length) { S.zone = 'main'; }
+    renderAll();
   }
 
   function openKeyboard() {
@@ -634,14 +696,17 @@ var Main = (function () {
     S.kb.text = S.searchQuery;
     S.kb.row = 0;
     S.kb.col = 0;
-    renderSearch();
+    renderAll();
   }
+
   function closeKeyboard(apply) {
     S.kb.open = false;
     if (apply) { S.searchQuery = S.kb.text.replace(/^\s+|\s+$/g, ''); }
     S.searchResults = computeSearch();
-    S.focus = S.searchResults.length ? 5 : 4;
-    renderSearch();
+    S.focus = 0;
+    S.zone = 'side';
+    S.searchSide = apply ? SEARCH_TYPES.length + 1 : 0;
+    renderAll();
   }
 
   // ------------------------------------------------------ Render everything
@@ -666,9 +731,9 @@ var Main = (function () {
   }
 
   function renderMain() {
-    $('main').style.left = S.tab === 'search' ? '0px' : '322px';
-    if (S.tab === 'search') { renderSearch(); return; }
+    $('main').style.left = '322px';
     if (S.view === 'viewer') { renderViewer(); return; }
+    if (S.tab === 'search') { renderSearch(); return; }
     if (S.view === 'cats') { renderCats(); return; }
     if (S.view === 'list') { renderList(); return; }
     renderGrid();
@@ -684,17 +749,15 @@ var Main = (function () {
 
   function syncFocus() {
     syncTabs();
-    if (S.tab !== 'search') {
-      setFocusClass('side', 'side-item', 'data-side', S.zone === 'side' ? S.sideIndex[S.tab] : '');
-    }
-    var active = S.zone === 'main';
     if (S.tab === 'search') {
-      setFocusClass('search-types', 'stype', 'data-focus', active && S.focus <= 3 ? S.focus : '');
-      setFocusClass('search-results', 'row', 'data-focus', active && S.focus >= 5 ? S.focus : '');
-      setFocusClass('search-results', 'urow', 'data-focus', active && S.focus >= 5 ? S.focus : '');
-      var box = $('search-box');
-      if (box) { box.className = (active && S.focus === 4) ? 'focus' : ''; }
-    } else if (S.view === 'viewer') {
+      syncSearchSide();
+      setFocusClass('search-results', 'tile', 'data-focus', S.zone === 'main' ? S.focus : '');
+      setFocusClass('search-results', 'urow', 'data-focus', S.zone === 'main' ? S.focus : '');
+      return;
+    }
+    setFocusClass('side', 'side-item', 'data-side', S.zone === 'side' ? S.sideIndex[S.tab] : '');
+    var active = S.zone === 'main';
+    if (S.view === 'viewer') {
       setFocusClass('viewer-thumbs', 'vthumb', 'data-focus', S.viewerIndex);
     } else if (S.view === 'cats') {
       setFocusClass('cats', 'cat-btn', 'data-focus', active ? S.focus : '');
@@ -710,7 +773,8 @@ var Main = (function () {
     if (id !== 'search') { S.lastTab = id; }
     S.tab = id;
     S.focus = 0;
-    S.zone = id === 'search' ? 'main' : 'side';
+    S.searchSide = 0;
+    S.zone = 'side';
     S.view = viewForTab(id);
     renderAll();
   }
@@ -723,7 +787,6 @@ var Main = (function () {
 
   function activateMain() {
     if (S.status !== 'ok') { return; }
-    if (S.tab === 'search') { activateSearch(); return; }
     var list = currentItems();
     if (S.view === 'cats') {
       var cats = categoryEntries(S.tab);
@@ -748,23 +811,27 @@ var Main = (function () {
   }
 
   function activateSearch() {
-    if (S.focus <= 3) { activateSearchType(S.focus); return; }
-    if (S.focus === 4) { openKeyboard(); return; }
-    var res = S.searchResults[S.focus - 5];
-    if (!res) { return; }
-    if (res.kind === 'user') { return; }
+    if (S.zone === 'side') {
+      if (S.searchSide === 0) { openKeyboard(); return; }
+      if (S.searchSide <= SEARCH_TYPES.length) { setSearchType(SEARCH_TYPES[S.searchSide - 1].id, false); return; }
+      runSearch();
+      return;
+    }
+    var res = S.searchResults[S.focus];
+    if (!res || res.kind === 'user') { return; }
     var item = res.item;
     if (item.type === 'image') {
       var images = [];
-      for (var i = 0; i < S.searchResults.length; i++) {
-        if (S.searchResults[i].kind === 'item' && S.searchResults[i].item.type === 'image') { images.push(S.searchResults[i].item); }
-      }
       var idx = 0;
-      for (var j = 0; j < images.length; j++) { if (images[j].id === item.id) { idx = j; } }
-      S.tab = 'images';
+      for (var i = 0; i < S.searchResults.length; i++) {
+        if (S.searchResults[i].kind === 'item' && S.searchResults[i].item.type === 'image') {
+          if (S.searchResults[i].item.id === item.id) { idx = images.length; }
+          images.push(S.searchResults[i].item);
+        }
+      }
       openViewer(images, idx);
     } else {
-      Player.open(item, function () { S.zone = 'main'; renderSearch(); });
+      Player.open(item, function () { S.zone = 'main'; renderAll(); });
     }
   }
 
@@ -820,39 +887,42 @@ var Main = (function () {
 
   function moveSearch(action) {
     if (S.kb.open) { moveKb(action); return; }
-    var results = S.searchResults;
-    if (action === 'left') {
-      if (S.focus <= 3) {
-        if (S.focus > 0) { S.focus--; activateSearchType(S.focus); S.zone = 'main'; syncFocus(); }
+
+    if (S.zone === 'side') {
+      var maxSide = SEARCH_TYPES.length + 1;
+      if (action === 'up') {
+        if (S.searchSide > 0) { S.searchSide--; syncFocus(); }
         else { S.zone = 'tabs'; S.tabFocus = tabIndex('search'); syncFocus(); }
-      } else if (S.focus === 4) { S.focus = 3; syncFocus(); }
-      else { S.focus = 4; syncFocus(); }
-      return;
-    }
-    if (action === 'right') {
-      if (S.focus < 3) { S.focus++; activateSearchType(S.focus); S.zone = 'main'; syncFocus(); }
-      return;
-    }
-    if (action === 'up') {
-      if (S.focus === 4) { S.focus = 0; syncFocus(); }
-      else if (S.focus >= 5) {
-        var r = S.focus - 5;
-        if (r < SEARCH_PER_PAGE) { S.focus = 4; syncFocus(); }
-        else { S.focus -= SEARCH_PER_PAGE; renderSearch(); }
-      } else if (S.focus <= 3) {
-        S.zone = 'tabs'; S.tabFocus = tabIndex('search'); syncFocus();
+      } else if (action === 'down') {
+        if (S.searchSide < maxSide) { S.searchSide++; syncFocus(); }
+      } else if (action === 'right') {
+        if (S.searchResults.length) { S.zone = 'main'; S.focus = 0; syncFocus(); }
       }
       return;
     }
-    if (action === 'down') {
-      if (S.focus <= 3) { S.focus = 4; syncFocus(); }
-      else if (S.focus === 4) {
-        if (results.length) { S.focus = 5; renderSearch(); }
-      } else {
-        var r2 = S.focus - 5;
-        if (r2 + SEARCH_PER_PAGE < results.length) { S.focus += SEARCH_PER_PAGE; renderSearch(); }
-      }
+
+    // zone === 'main'
+    var results = S.searchResults;
+    var len = results.length;
+    if (!len) { return; }
+    var cols = S.searchType === 'users' ? 1 : SEARCH_COLS;
+    var per = S.searchType === 'users' ? LIST_PER_PAGE : SEARCH_PER_PAGE;
+    var before = S.focus;
+    if (action === 'left') {
+      if (S.focus % cols > 0) { S.focus--; }
+      else { S.zone = 'side'; syncFocus(); return; }
+    } else if (action === 'right') {
+      if (S.focus < len - 1 && S.focus % cols < cols - 1) { S.focus++; }
+    } else if (action === 'up') {
+      if (S.focus >= cols) { S.focus -= cols; }
+      else { S.zone = 'tabs'; S.tabFocus = tabIndex('search'); syncFocus(); return; }
+    } else if (action === 'down') {
+      if (S.focus + cols < len) { S.focus += cols; }
+    } else {
+      return;
     }
+    if (Math.floor(S.focus / per) !== Math.floor(before / per)) { renderSearch(); syncFocus(); }
+    else { syncFocus(); }
   }
 
   function moveKb(action) {
@@ -870,29 +940,30 @@ var Main = (function () {
       var n2 = rows[S.kb.row].length;
       S.kb.col = (S.kb.col + 1) % n2;
     } else { return; }
-    renderSearch();
+    renderAll();
   }
 
   function pressKbKey() {
     var key = KB_ROWS[S.kb.row][S.kb.col];
     if (typeof key === 'string') {
       if (S.kb.text.length < 40) { S.kb.text += key; }
-      renderSearch();
+      renderAll();
       return;
     }
     if (key.k === 'OK') { closeKeyboard(true); }
     else if (key.k === 'CANCEL') { closeKeyboard(false); }
-    else if (key.k === 'SPACE') { if (S.kb.text.length < 40) { S.kb.text += ' '; } renderSearch(); }
-    else if (key.k === 'DEL') { S.kb.text = S.kb.text.slice(0, -1); renderSearch(); }
-    else if (key.k === 'CLR') { S.kb.text = ''; renderSearch(); }
+    else if (key.k === 'SPACE') { if (S.kb.text.length < 40) { S.kb.text += ' '; } renderAll(); }
+    else if (key.k === 'DEL') { S.kb.text = S.kb.text.slice(0, -1); renderAll(); }
+    else if (key.k === 'CLR') { S.kb.text = ''; renderAll(); }
   }
 
   function moveTabs(action) {
     if (action === 'left') { S.tabFocus = (S.tabFocus + TABS.length - 1) % TABS.length; syncTabs(); }
     else if (action === 'right') { S.tabFocus = (S.tabFocus + 1) % TABS.length; syncTabs(); }
     else if (action === 'down') {
-      if (S.tab === 'search') { S.zone = 'main'; S.focus = 0; syncFocus(); }
-      else { S.zone = 'side'; syncFocus(); }
+      S.zone = 'side';
+      S.searchSide = 0;
+      syncFocus();
     }
   }
 
@@ -927,15 +998,19 @@ var Main = (function () {
 
   function handleReturn() {
     if (S.status === 'error') { exitToSmartHub(); return; }
+    if (S.view === 'viewer') { closeViewer(); return; }
     if (S.tab === 'search') {
       if (S.kb.open) { closeKeyboard(false); return; }
-      if (S.view === 'viewer') { closeViewer(); return; }
-      if (S.zone === 'main' && S.focus >= 5) { S.focus = 4; syncFocus(); return; }
-      if (S.zone === 'main') { S.zone = 'tabs'; S.tabFocus = tabIndex('search'); syncFocus(); return; }
+      if (S.zone === 'main') {
+        S.zone = 'side';
+        S.searchSide = S.searchResults.length ? SEARCH_TYPES.length + 1 : 0;
+        syncFocus();
+        return;
+      }
+      if (S.zone === 'side') { S.zone = 'tabs'; S.tabFocus = tabIndex('search'); syncFocus(); return; }
       exitToSmartHub();
       return;
     }
-    if (S.view === 'viewer') { closeViewer(); return; }
     if (S.zone === 'main') {
       S.zone = 'side';
       S.view = viewForTab(S.tab);
@@ -972,7 +1047,7 @@ var Main = (function () {
     if (action === 'stop') { return; }
     if (action === 'play' || action === 'pause') {
       // PLAY / PAUSE without an open player: act like ENTER on the focused item.
-      if ((S.zone === 'main' || S.zone === 'side') && S.tab !== 'search' && S.view !== 'viewer') { action = 'enter'; }
+      if (S.zone === 'main' && S.tab !== 'search' && S.view !== 'viewer') { action = 'enter'; }
       else { return; }
     }
     if (action === 'ff') { action = 'right'; }
@@ -984,21 +1059,20 @@ var Main = (function () {
       return;
     }
 
+    if (S.view === 'viewer') {
+      if (action === 'enter') { return; }
+      moveViewer(action);
+      return;
+    }
+
     if (S.tab === 'search') {
       if (S.kb.open) {
         if (action === 'enter') { pressKbKey(); }
         else { moveKb(action); }
         return;
       }
-      if (S.zone === 'side') { S.zone = 'main'; syncFocus(); return; }
       if (action === 'enter') { activateSearch(); return; }
       moveSearch(action);
-      return;
-    }
-
-    if (S.view === 'viewer') {
-      if (action === 'enter') { return; }
-      moveViewer(action);
       return;
     }
 
@@ -1029,6 +1103,7 @@ var Main = (function () {
       S.lastTab = 'video';
       S.zone = 'side';
       S.focus = 0;
+      S.searchSide = 0;
       S.sideIndex = { video: 0, music: 0, images: 0 };
       S.sideStart = { video: 0, music: 0, images: 0 };
       S.searchType = 'video';

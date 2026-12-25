@@ -30,6 +30,7 @@ the TRILORA website, Android APK and iOS source.
 | `tools/sync-server.mjs` | Laptop server for the TV "IP Setting" / "App Sync" install. |
 | `tools/build-widget.sh` | Builds `dist/TRILORA_1.0.0.zip` and a sample `widgetlist.xml`. |
 | `tools/make_assets.py` | Regenerates the PNG artwork (optional). |
+| `docs/TUTORIAL.md` | Step-by-step tutorial: from unboxing the TV to using the remote, with pictures. |
 | `docs/INSTALL_2013.md` | Full install tutorial: developer login, IP Setting, App Sync, launch, update. |
 | `docs/LAPTOP_SERVER.md` | Laptop sync server setup. |
 | `docs/TROUBLESHOOTING.md` | Installation and connection errors. |
@@ -48,9 +49,11 @@ the TRILORA website, Android APK and iOS source.
 3. **IMAGINI** — `Populare`, `Recente`, `Categorii`, `Toate imaginile` and categories;
    thumbnail gallery; full-screen image viewer with the image on the left, blue arrows
    and a thumbnail column on the right (like photo 4/4).
-4. **CAUTĂ** — search for videos, music, images and users (`Videoclipuri`, `Muzică`,
-   `Imagini`, `Utilizatori`). Text is typed with an on-screen keyboard, so no physical
-   keyboard is needed. Results use the list rows; ENTER opens them.
+4. **CAUTĂ** — left panel with the search box, type buttons (`Video`, `Muzică`,
+   `Imagini`, `Utilizatori`) and the pink **CAUTĂ** button (photo 3/4). Text is typed
+   with an on-screen keyboard, so no physical keyboard is needed. Results show as a
+   thumbnail grid; the focused tile shows a black box with title and views. ENTER opens
+   the result.
 
 Focus zones: top tabs → left list → main area. LEFT from the first column returns to the
 left list; UP from the first row returns to the tabs; RETURN goes main → side → tabs →
@@ -134,7 +137,8 @@ the TV.
 
 ## Install on the TV
 
-Read [`docs/INSTALL_2013.md`](docs/INSTALL_2013.md). Short version:
+Read [`docs/TUTORIAL.md`](docs/TUTORIAL.md) for the picture tutorial, or
+[`docs/INSTALL_2013.md`](docs/INSTALL_2013.md) for the detailed version. Short version:
 
 1. Check the TV is a 2013 F-series model (Menu → Support → Contact Samsung).
 2. On the laptop: `bash tools/build-widget.sh`, then `node tools/sync-server.mjs`.
