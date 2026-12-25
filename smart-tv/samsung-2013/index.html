@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<title>TRILORA</title>
+<link rel="stylesheet" href="css/tv.css" type="text/css">
+
+<!-- Samsung Smart TV 2013 (Orsay) common modules. These paths exist only on the TV.
+     In a normal browser they fail to load and the app falls back to DOM keyboard events. -->
+<script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Widget.js"></script>
+<script type="text/javascript" src="$MANAGER_WIDGET/Common/API/Plugin.js"></script>
+<script type="text/javascript" src="$MANAGER_WIDGET/Common/API/TVKeyValue.js"></script>
+</head>
+<body onload="Main.onLoad();" onkeydown="return Main.keyDown(event);">
+
+<!-- Focus target for the Samsung remote control. Never removed from the DOM. -->
+<a href="javascript:void(0);" id="anchor" class="tv-anchor"></a>
+
+<div id="screen">
+  <div id="frame">
+    <div id="frame-inner">
+
+      <div id="header">
+        <div id="logo"></div>
+        <div id="tabs"></div>
+        <div id="mascot"></div>
+      </div>
+
+      <div id="body">
+        <div id="side"></div>
+        <div id="main"></div>
+      </div>
+
+      <div id="bottombar">
+        <div class="return-btn"><span class="return-ico">&#8617;</span> Return</div>
+        <div id="hint"></div>
+        <div id="pageinfo"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Status layer: loading / error -->
+  <div id="status" class="hidden">
+    <div id="status-box">
+      <div id="status-spinner" class="spinner"></div>
+      <div id="status-title"></div>
+      <div id="status-text"></div>
+    </div>
+  </div>
+
+  <!-- Player layer: video and music -->
+  <div id="player" class="hidden">
+    <div id="player-top">
+      <div id="player-title"></div>
+      <div id="player-sub"></div>
+    </div>
+    <div id="player-stage">
+      <video id="tv-media" autoplay playsinline preload="auto"></video>
+      <div id="player-audio-art" class="hidden">
+        <div class="disc"></div>
+        <div id="player-audio-name"></div>
+      </div>
+      <div id="player-loading" class="hidden"><div class="spinner"></div><div>Se încarcă...</div></div>
+      <div id="player-error" class="hidden"></div>
+    </div>
+    <div id="player-osd">
+      <div id="player-state">PAUSE</div>
+      <div id="player-bar"><div id="player-fill"></div><div id="player-knob"></div></div>
+      <div id="player-time">00:00 / 00:00</div>
+      <div id="player-keys">ENTER Play/Pauză &nbsp;&#183;&nbsp; &#9668; Rew &nbsp;&#183;&nbsp; &#9658; FF &nbsp;&#183;&nbsp; STOP Stop &nbsp;&#183;&nbsp; RETURN Ieșire</div>
+    </div>
+  </div>
+</div>
+
+<script type="text/javascript" src="js/config.js"></script>
+<script type="text/javascript" src="js/api.js"></script>
+<script type="text/javascript" src="js/player.js"></script>
+<script type="text/javascript" src="js/app.js"></script>
+</body>
+</html>

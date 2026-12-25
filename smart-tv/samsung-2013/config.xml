@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<widget xmlns="http://www.samsung.com/">
+	<cpname itemtype="string">TRILORA</cpname>
+	<cplogo itemtype="string"/>
+	<cpauthjs itemtype="string"/>
+	<ThumbIcon itemtype="string">images/icon_106x87.png</ThumbIcon>
+	<BigThumbIcon itemtype="string">images/icon_115x95.png</BigThumbIcon>
+	<ListIcon itemtype="string">images/icon_85x70.png</ListIcon>
+	<BigListIcon itemtype="string">images/icon_95x78.png</BigListIcon>
+	<category itemtype="Video">Video</category>
+	<autoUpdate itemtype="boolean">n</autoUpdate>
+	<ver itemtype="string">1.0.0</ver>
+	<mgrver itemtype="string"/>
+	<fullwidget itemtype="boolean">y</fullwidget>
+	<type itemtype="string">user</type>
+	<srcctl itemtype="boolean">y</srcctl>
+	<ticker itemtype="boolean">n</ticker>
+	<childlock itemtype="boolean">n</childlock>
+	<audiomute itemtype="boolean">n</audiomute>
+	<videomute itemtype="boolean">n</videomute>
+	<dcont itemtype="boolean">y</dcont>
+	<movie itemtype="boolean">n</movie>
+	<widgetname itemtype="string">TRILORA</widgetname>
+	<description itemtype="string">TRILORA pentru Samsung Smart TV 2013 (Orsay): video, muzică și imagini de pe serverul TRILORA.</description>
+	<width itemtype="string">1920</width>
+	<height itemtype="string">1080</height>
+	<author itemtype="group">
+		<name itemtype="String">TRILORA</name>
+		<email itemtype="string">trilora</email>
+		<link itemtype="string">https://ianrex933464.github.io/trilora-social/</link>
+		<organization itemtype="string">TRILORA</organization>
+	</author>
+</widget>

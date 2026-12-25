@@ -1,0 +1,191 @@
+# TRILORA — Samsung Smart TV 2013 (Orsay / F-series)
+
+A dedicated Samsung Smart TV application for 2013 televisions. It is separate from
+the TRILORA website, Android APK and iOS source.
+
+- **Platform:** Samsung Legacy Smart TV, Orsay, 2013 F-series (`<type>user</type>` widget).
+- **Built with:** Samsung Smart TV SDK 4.5 style HTML, CSS and ES5 JavaScript,
+  Samsung Common API modules (`$MANAGER_WIDGET/Common/API/...`), 1920x1080 layout.
+- **Backend:** the existing TRILORA Supabase project through a small HTTPS gateway
+  (`gateway/index.ts`). No Supabase key is stored on the television.
+- **Control:** Samsung remote only. No mouse, touch or physical keyboard is needed.
+- **Look:** based on the supplied Trilulilu Samsung TV photographs: silver rounded frame,
+  dark navy panel, cyan tabs and text, bright green focus borders, colourful logo,
+  left category list, horizontal top tabs, thumbnail grid, list rows, image viewer.
+
+## What is in this folder
+
+| Path | Purpose |
+| --- | --- |
+| `config.xml` | Samsung widget manifest (name, version, icons, user type, 1920x1080). |
+| `widget.info` | Screen resolution and alpha blending for the Orsay player. |
+| `index.html` | App page: frame, tabs, side list, main area, player and status layers. |
+| `css/tv.css` | All styles. Fixed 1920x1080 layout for a 16:9 TV. |
+| `js/config.js` | Gateway URL, language, seek step. |
+| `js/api.js` | ES5 `XMLHttpRequest` client for the TRILORA gateway. |
+| `js/player.js` | HTML5 video/audio player for the remote: play, pause, stop, seek. |
+| `js/app.js` | Remote key handling, focus navigation, all screens. |
+| `images/` | Logo, mascot, placeholder, four widget icons. |
+| `gateway/index.ts` | Supabase Edge Function `trilora-tv` (deployed, source kept here). |
+| `tools/sync-server.mjs` | Laptop server for the TV "IP Setting" / "App Sync" install. |
+| `tools/build-widget.sh` | Builds `dist/TRILORA_1.0.0.zip` and a sample `widgetlist.xml`. |
+| `tools/make_assets.py` | Regenerates the PNG artwork (optional). |
+| `docs/INSTALL_2013.md` | Full install tutorial: developer login, IP Setting, App Sync, launch, update. |
+| `docs/LAPTOP_SERVER.md` | Laptop sync server setup. |
+| `docs/TROUBLESHOOTING.md` | Installation and connection errors. |
+| `docs/PLAYBACK.md` | Supported codecs and TLS notes. |
+
+## Screens
+
+1. **VIDEO** — `Cele mai tari`, `Cele mai recente`, `Categorii`, `Toate videoclipurile`
+   and video categories; thumbnail grid with enlarged, green-bordered focused tile and
+   caption; video details in the caption; video playback on ENTER.
+2. **MUZICĂ** — `Cele mai tari`, `Cele mai recente`, `Categorii`, `Toate melodiile`,
+   `Acustică`, `Ambientală`, `Animale`, `Animație`, `Auto-Moto`, `Blues`, `Călătorii`,
+   `Clasică`, `Colinde`, `Cultură & Educație`, `Dance`, `Folk`, `Hip-Hop`, `Jazz`,
+   `Manele`, `Pop`, `Rock`, `Soundtrack`. Traditional list with title, author, views
+   (ascultări) and duration; green selection border.
+3. **IMAGINI** — `Populare`, `Recente`, `Categorii`, `Toate imaginile` and categories;
+   thumbnail gallery; full-screen image viewer with the image on the left, blue arrows
+   and a thumbnail column on the right (like photo 4/4).
+4. **CAUTĂ** — search for videos, music, images and users (`Videoclipuri`, `Muzică`,
+   `Imagini`, `Utilizatori`). Text is typed with an on-screen keyboard, so no physical
+   keyboard is needed. Results use the list rows; ENTER opens them.
+
+Focus zones: top tabs → left list → main area. LEFT from the first column returns to the
+left list; UP from the first row returns to the tabs; RETURN goes main → side → tabs →
+Smart Hub. EXIT closes the app.
+
+## Remote control keys
+
+| Key | Key codes (`Common.API.TVKeyValue`) | Action |
+| --- | --- | --- |
+| UP / DOWN / LEFT / RIGHT | 29460 / 29461 / 4 / 5 | Move focus (browser test: 38 / 40 / 37 / 39 mapped) |
+| ENTER | 29443 (browser: 13) | Open / play / select |
+| RETURN | 88 (also 461, 8, 27) | Go back one level; at the top level return to Smart Hub |
+| EXIT | 45 | Close the app |
+| PLAY | 415 | Play, or pause/resume in the player |
+| PAUSE | 19 | Pause |
+| STOP | 413 | Stop playback and close the player |
+| FAST FORWARD | 417 | Jump forward 10 seconds in the player (also RIGHT) |
+| REWIND | 412 | Jump back 10 seconds in the player (also LEFT) |
+
+## Backend and gateway
+
+The TV never calls Supabase directly and never holds a Supabase key.
+
+```
+TV app (Orsay, ES5, XMLHttpRequest)
+        |  HTTPS GET/POST  ?action=state|login|me
+        v
+TRILORA TV gateway — Supabase Edge Function "trilora-tv"
+https://gsgtjmlaaegvapowklgz.supabase.co/functions/v1/trilora-tv
+        |  server-side fetch with the public publishable key (RLS applies)
+        v
+Supabase project gsgtjmlaaegvapowklgz (rest/v1/rpc/app_state, resolve_login_email, auth/v1)
+```
+
+Gateway actions:
+
+| Request | Result |
+| --- | --- |
+| `GET ?action=ping` | `{ ok: true, service: "trilora-tv" }` |
+| `GET ?action=state&lang=ro` | `{ ok, users: [...], media: [...] }` — real rows from `public.profiles` and `public.media`, with author, thumbnail URL and media URL made absolute. |
+| `POST ?action=login` `{identifier, password}` | Signs in with a TRILORA username or email through Supabase Auth. |
+| `GET ?action=me` `Authorization: Bearer <token>` | Member profile. |
+
+The app uses `state` for all listings and searches (filtering, sorting by views or date and
+category matching run on the TV). The `login` and `me` actions exist for future sign-in UI;
+the current screens are read-only browsing and playback. Thumbnails with a relative path
+(such as `images/cat-rocker.jpg`) are resolved against the TRILORA website.
+
+Gateway redeploy (only when `gateway/index.ts` changes):
+
+```bash
+supabase functions deploy trilora-tv --no-verify-jwt --project-ref gsgtjmlaaegvapowklgz
+```
+
+`--no-verify-jwt` is required because the TV sends no Supabase JWT. The function still
+uses only the publishable key and RLS.
+
+## Build the widget package
+
+Requirements: Node 18+ for the sync server, `zip`/`unzip` for the package (Linux, macOS,
+WSL or Git Bash on Windows).
+
+```bash
+cd smart-tv/samsung-2013
+bash tools/build-widget.sh
+# -> dist/TRILORA_1.0.0.zip  (config.xml and index.html at the zip root)
+```
+
+## Test in a desktop browser (fast UI check)
+
+```bash
+cd smart-tv/samsung-2013
+node tools/sync-server.mjs --port 8080
+# open http://127.0.0.1:8080/ in Chrome or Edge
+```
+
+Use the arrow keys, Enter and Esc (Esc acts as RETURN). The `$MANAGER_WIDGET` scripts are
+missing in a plain browser, so the Samsung Common API is skipped and normal DOM keyboard
+events are used. This browser check only tests the UI logic; it does not replace a test on
+the TV.
+
+## Install on the TV
+
+Read [`docs/INSTALL_2013.md`](docs/INSTALL_2013.md). Short version:
+
+1. Check the TV is a 2013 F-series model (Menu → Support → Contact Samsung).
+2. On the laptop: `bash tools/build-widget.sh`, then `node tools/sync-server.mjs`.
+   Note the laptop IP printed by the server (for example `192.168.1.50`).
+3. On the TV: log in to Smart Hub with the 2013 developer login `develop`.
+4. Smart Hub → **More Apps** → **Options** → **IP Setting** → enter the **laptop IP**
+   (not the Supabase URL and not the website URL).
+5. **Options** → **Start App Sync**. The TV downloads `widgetlist.xml` and the zip from
+   `http://<laptop-ip>:8080/`.
+6. Start **TRILORA** from Smart Hub / More Apps.
+
+## Update the app
+
+1. Edit the source.
+2. Increase `<ver>` in `config.xml` (for example `1.0.1`) and the matching values in
+   `tools/build-widget.sh` (`NAME`) and `tools/sync-server.mjs` (`ZIP_NAME`,
+   `WIDGET_VERSION`).
+3. Run `bash tools/build-widget.sh`, then run `node tools/sync-server.mjs` again.
+4. On the TV: Smart Hub → More Apps → Options → **Start App Sync**.
+5. Start TRILORA again. Confirm the new behaviour.
+
+## What was checked, and what was not
+
+| Check | Result |
+| --- | --- |
+| Gateway live on Supabase | `ping` returned `ok`; `state` returned real data from `public.media` and `public.profiles`. |
+| App UI in a desktop browser (Chromium, 1920x1080) against the live gateway | Passed: loading, VIDEO/MUZICĂ/IMAGINI/CAUTĂ tabs, left list focus, grid focus, image viewer, search with on-screen keyboard, back navigation, audio playback with pause/seek/stop, player error message. |
+| Widget package build | `dist/TRILORA_1.0.0.zip` built; `config.xml` and `index.html` at the zip root. |
+| Real 2013 Samsung TV | **Not tested** — no TV is available here. Do not treat compatibility as confirmed until you test on your TV. |
+| Matching legacy emulator (Samsung Smart TV SDK 4.5 / Orsay emulator) | **Not tested** — the emulator was not available here. |
+| Video playback codec on the TV | **Not tested** — only audio playback was checked in a browser; the sample external MP4 did not decode in the headless browser. |
+| HTTPS/TLS from the TV | **Not tested** — depends on the TV firmware. See `docs/PLAYBACK.md`. |
+| Remote key codes | Mapped from Samsung SDK documentation and guarded for both Samsung and browser key codes; not tested with a physical remote. |
+
+## Known limits and alternatives
+
+- **Real data only.** The gateway returns what is on the TRILORA server. If the server
+  has no videos or music yet, the VIDEO and MUZICĂ lists show an honest empty message.
+- **TLS on the TV.** The app needs the 2013 TV browser to complete an HTTPS connection to
+  `gsgtjmlaaegvapowklgz.supabase.co`. If the TV firmware cannot do TLS 1.2, the app shows
+  a connection error. No app code can add TLS to the TV firmware. Alternatives are listed
+  in `docs/TROUBLESHOOTING.md`.
+- **Smart Hub page on the TV.** The "IP Setting" page lives in Smart Hub; the exact label
+  can read "Options", "More Apps" or "App Settings" depending on the firmware version.
+- **Login UI.** The gateway supports `login` and `me`; the current TV screens do not have
+  a sign-in form (the remote on-screen keyboard is used for search). Browsing and
+  playback are public, as on the TRILORA website.
+
+## Security
+
+- The publishable Supabase key is public by design and lives only in the gateway.
+- No `service_role` / `sb_secret_` key is in the TV app, the gateway or this repository.
+- Row Level Security on Supabase still protects all writes and private data.
+- The laptop sync server serves only the widget files on your own network.
