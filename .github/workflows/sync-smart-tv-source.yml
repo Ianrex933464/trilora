@@ -1,0 +1,44 @@
+name: Publish Samsung 2013 TV source to the repository
+
+# The complete TV app source (HTML, CSS, ES5 JavaScript, config.xml, images,
+# gateway, tools, docs, README) is stored as a bundle in the public TRILORA
+# storage folder. This workflow unpacks it into smart-tv/samsung-2013/ and
+# commits it, so the repository always holds every source file.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-tv-source:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Download and unpack the TV source bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL "https://gsgtjmlaaegvapowklgz.supabase.co/storage/v1/object/public/trilora-downloads/smart-tv/trilora-tv-source.zip?t=$(date +%s)" -o /tmp/trilora-tv-source.zip
+          rm -rf smart-tv/samsung-2013
+          mkdir -p smart-tv
+          unzip -q /tmp/trilora-tv-source.zip -d smart-tv
+          test -f smart-tv/samsung-2013/config.xml
+          test -f smart-tv/samsung-2013/index.html
+          test -f smart-tv/samsung-2013/js/app.js
+          test -f smart-tv/samsung-2013/images/logo.png
+
+      - name: Commit updates
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A smart-tv/samsung-2013
+          if git diff --cached --quiet; then
+            echo "No changes."
+            exit 0
+          fi
+          git commit -m "Update Samsung 2013 TV application source"
+          git push
