@@ -61,20 +61,28 @@ The 5th character is the year. This tutorial is for **F** models (2013).
    bash tools/build-widget.sh
    ```
    You will see: `Built dist/TRILORA_1.0.0.zip`.
-3. Start the sync server:
-   ```bash
-   node tools/sync-server.mjs
-   ```
+3. Start the sync server. The TV IP Setting menu has **no port field**, so the TV
+   always reads **port 80**. Start the server on port 80:
+   - **Windows:** open Command Prompt or PowerShell **as Administrator**, then run:
+     ```
+     node tools/sync-server.mjs
+     ```
+   - **macOS / Linux:** run:
+     ```
+     sudo node tools/sync-server.mjs
+     ```
    The server prints two important lines:
    ```
    Laptop IP address (enter this in the TV IP Setting menu): 192.168.1.50
-   Port: 8080
+   Port: 80
    ```
    **Write down this IP address.** It is your laptop IP. It is not `127.0.0.1`.
+   If the server says port 80 needs administrator rights, close other web servers
+   (IIS, Apache, nginx) or turn off Internet Sharing, then try again.
 4. Allow Node.js through the laptop firewall for **private networks**:
    - Windows: Windows Security → Firewall & network protection → Allow an app
      through firewall → Node.js → tick **Private**.
-   - macOS / Linux: allow incoming connections for Node.js on port 8080.
+   - macOS / Linux: allow incoming connections for Node.js on port 80.
 5. Keep the server window open during the next steps. Do not close it.
 
 ### Quick test with your phone
@@ -82,7 +90,7 @@ The 5th character is the year. This tutorial is for **F** models (2013).
 Connect your phone to the same Wi-Fi. Open this address in the phone browser:
 
 ```
-http://192.168.1.50:8080/widgetlist.xml
+http://192.168.1.50/widgetlist.xml
 ```
 
 Replace `192.168.1.50` with the IP printed by the server. You must see XML text
@@ -126,7 +134,7 @@ Samsung account.
    192 . 168 . 1 . 50
    ```
    - Use IPv4 only (`192.168.x.x` or `10.x.x.x`).
-   - Do not type a port number. Do not type `8080`.
+   - The TV has no port field. Type only the IP address. The TV uses port 80.
    - Do not type the Supabase address or the website address.
 6. Press **OK** / **Enter** to save.
 
@@ -236,10 +244,8 @@ RETURN goes back to the gallery.
    ```bash
    bash tools/build-widget.sh
    ```
-4. Stop the sync server with `Ctrl+C` and start it again:
-   ```bash
-   node tools/sync-server.mjs
-   ```
+4. Stop the sync server with `Ctrl+C` and start it again (`node tools/sync-server.mjs`,
+   with administrator rights).
 5. On the TV: **More Apps → Options → Start App Sync**.
 6. Open TRILORA again and check the change.
 
@@ -252,8 +258,10 @@ If the TV still starts the old version, select TRILORA in More Apps, choose
 
 | Problem | Fix |
 | --- | --- |
-| App Sync shows no app | Phone must open `http://<laptop-ip>:8080/widgetlist.xml`. Check Wi-Fi, laptop firewall, and that the server is running. |
-| IP Setting rejects the IP | Type only four number groups, no port, no spaces. |
+| App Sync shows no app | Phone must open `http://<laptop-ip>/widgetlist.xml`. Check Wi-Fi, laptop firewall, and that the server is running on port 80. |
+| Sync server stops with "EACCES" or "needs administrator rights" | Port 80 needs administrator rights. Windows: run the terminal as Administrator. macOS/Linux: use `sudo`. |
+| Sync server stops with "EADDRINUSE" | Another program uses port 80. Stop IIS, Apache, nginx or Internet Sharing. |
+| IP Setting rejects the IP | Type only four number groups, no spaces. The TV has no port field; it uses port 80. |
 | Dev login is rejected | Try `develop` with password `sso1029dev!`; if there is no password field, type only `develop`. Update the firmware. |
 | App opens but lists are empty | The TRILORA server has no videos, music or images of that type yet. Upload content on the TRILORA website. |
 | App says „Serverul TRILORA nu răspunde” | TV internet or HTTPS problem. Check the TV date and time, update the firmware, and read [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md). |

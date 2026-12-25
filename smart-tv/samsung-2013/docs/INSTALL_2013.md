@@ -9,6 +9,9 @@ the **IP Setting** and **Start App Sync** menus in Smart Hub.
 > computer that serves the sync files). It is **not** the Supabase URL
 > (`gsgtjmlaaegvapowklgz.supabase.co`) and **not** the TRILORA website URL. The app
 > itself connects to the TRILORA backend over HTTPS after it starts.
+>
+> The IP Setting menu has **no port field**. The TV always reads port **80**.
+> Start the sync server on port 80 (administrator rights are needed).
 
 ---
 
@@ -54,21 +57,28 @@ On your laptop:
    bash tools/build-widget.sh
    ```
    You get `dist/TRILORA_1.0.0.zip`.
-3. Start the sync server:
-   ```bash
-   node tools/sync-server.mjs
-   ```
+3. Start the sync server on port 80 (the TV IP Setting has no port field):
+   - Windows: open Command Prompt or PowerShell as Administrator:
+     ```
+     node tools/sync-server.mjs
+     ```
+   - macOS / Linux:
+     ```
+     sudo node tools/sync-server.mjs
+     ```
    It prints something like:
    ```
    Laptop IP address (enter this in the TV IP Setting menu): 192.168.1.50
-   Port: 8080
+   Port: 80
    ```
-4. Allow **Node.js** / port **8080** through the laptop firewall for private networks
+   If port 80 is busy, stop IIS, Apache, nginx or Internet Sharing. On macOS or Linux
+   use `sudo node tools/sync-server.mjs`. On Windows run the terminal as Administrator.
+4. Allow **Node.js** / port **80** through the laptop firewall for private networks
    (Windows Defender Firewall: Allow an app → Node.js → Private networks).
-5. Test on your phone (same Wi-Fi): open `http://192.168.1.50:8080/widgetlist.xml` in the
+5. Test on your phone (same Wi-Fi): open `http://192.168.1.50/widgetlist.xml` in the
    phone browser. You must see XML text with a `<download>` URL.
 
-Details and alternatives (Apache, port changes) are in
+Details and alternatives (Apache, other web servers) are in
 [`LAPTOP_SERVER.md`](LAPTOP_SERVER.md).
 
 ---
@@ -130,7 +140,7 @@ The sync server already prints the correct address. To check it yourself:
   `192.168.1.50`.
 - **macOS:** System Settings → Network → Wi-Fi → Details → IP address.
 - **Linux:** run `ip -4 addr` and read the address of your Wi-Fi/Ethernet interface.
-- **Phone check:** the address that opens `http://<ip>:8080/widgetlist.xml` in the
+- **Phone check:** the address that opens `http://<ip>/widgetlist.xml` in the
   phone browser is the right one.
 
 Rules:
@@ -164,8 +174,8 @@ The sync server must be running on the laptop while you do the next step.
 1. Press **Options** again in More Apps.
 2. Choose **Start App Sync** (some firmwares call it **Start User App Sync**).
 3. The TV shows a progress window while it downloads:
-   - `http://<laptop-ip>:8080/widgetlist.xml`
-   - `http://<laptop-ip>:8080/widgets/TRILORA_1.0.0.zip`
+   - `http://<laptop-ip>/widgetlist.xml`
+   - `http://<laptop-ip>/widgets/TRILORA_1.0.0.zip`
 4. Wait for **Complete** / **Synchronization completed** and press **Enter**.
 5. The **TRILORA** icon appears in More Apps (usually at the end, marked as a user app).
 
@@ -194,7 +204,9 @@ see [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
 3. Set the same version in `tools/build-widget.sh` (`NAME="TRILORA_1.0.1.zip"`) and
    `tools/sync-server.mjs` (`ZIP_NAME`, `WIDGET_VERSION`).
 4. Run `bash tools/build-widget.sh`.
-5. Stop the sync server (Ctrl+C) and start it again: `node tools/sync-server.mjs`.
+5. Stop the sync server (Ctrl+C) and start it again with administrator rights:
+   `node tools/sync-server.mjs` (Windows, as Administrator) or
+   `sudo node tools/sync-server.mjs` (macOS / Linux).
 6. On the TV: **More Apps → Options → Start App Sync** again. The TV downloads the new
    zip and replaces the old app.
 7. Open TRILORA and check the change.
@@ -208,7 +220,8 @@ and run App Sync again.
 
 | Problem | First check |
 | --- | --- |
-| TV says it cannot connect during App Sync | TV and laptop on the same Wi-Fi? Server running? Firewall allows Node.js / port 8080? Test `http://<ip>:8080/widgetlist.xml` from your phone. |
+| TV says it cannot connect during App Sync | TV and laptop on the same Wi-Fi? Server running on port 80? Firewall allows Node.js? Test `http://<ip>/widgetlist.xml` from your phone. |
+| Sync server stops with EACCES or EADDRINUSE | Port 80 needs administrator rights (run terminal as Administrator, or use `sudo`). Stop IIS, Apache, nginx or Internet Sharing if port 80 is busy. |
 | TV finds no app | `widgetlist.xml` `<download>` URL must use the laptop IP and port; the `<size>` must match the zip size (the sync server fills both automatically). |
 | App opens but shows "Serverul TRILORA nu răspunde" | The TV has no HTTPS internet access or cannot complete TLS with the gateway. This is separate from the laptop IP. See [`PLAYBACK.md`](PLAYBACK.md) and [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md). |
 | App starts and exits immediately | `config.xml` invalid or zip has an extra top folder. Rebuild with `tools/build-widget.sh`; `config.xml` and `index.html` must be at the zip root. |

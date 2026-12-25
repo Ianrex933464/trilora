@@ -3,16 +3,21 @@
 //
 // What it does:
 //   * Serves widgetlist.xml, the widget zip and the app files from this laptop
-//     at http://<laptop-ip>:8080/  (this is the address you enter in the TV's
+//     at http://<laptop-ip>/  (this is the address you enter in the TV's
 //     "IP Setting" menu).
 //   * Prints the exact laptop IP address and the URLs to check.
+//
+// The TV "IP Setting" menu takes an IP address only, with no port field. The TV
+// always reads http://<ip>/widgetlist.xml on port 80. So this server uses port
+// 80 by default. Port 80 needs admin/root rights (see the notes at the bottom).
 //
 // It does NOT talk to Supabase. The TV app itself connects to the TRILORA
 // gateway over HTTPS (see js/config.js).
 //
 // Usage:
-//   node tools/sync-server.mjs                     (port 8080, automatic IP)
-//   node tools/sync-server.mjs --port 8080 --ip 192.168.1.50
+//   node tools/sync-server.mjs                     (port 80, automatic IP)
+//   node tools/sync-server.mjs --ip 192.168.1.50
+//   node tools/sync-server.mjs --port 8080         (browser preview only, not for the TV)
 //
 // Zero dependencies. Node 18 or newer. Stop with Ctrl+C.
 
@@ -53,10 +58,12 @@ function pickIp(requested) {
   return preferred || '127.0.0.1';
 }
 
-const PORT = Number(arg('port', '8080'));
+const PORT = Number(arg('port', '80'));
 const HOST = arg('host', '0.0.0.0');
 const IP = pickIp(arg('ip', ''));
 const ZIP_PATH = path.join(DIST_DIR, ZIP_NAME);
+// Port 80 is the default web port, so it is left out of the URL.
+const HOST_PORT = PORT === 80 ? IP : IP + ':' + PORT;
 
 function widgetListXml() {
   let size = 0;
@@ -68,7 +75,7 @@ function widgetListXml() {
       <title>${WIDGET_TITLE}</title>
       <compression type="zip" size="${size}"/>
       <description>TRILORA video, muzica si imagini pentru Samsung Smart TV 2013</description>
-      <download>http://${IP}:${PORT}/widgets/${ZIP_NAME}</download>
+      <download>http://${HOST_PORT}/widgets/${ZIP_NAME}</download>
     </widget>
   </list>
 </rsp>
@@ -129,6 +136,26 @@ const server = http.createServer((request, response) => {
   });
 });
 
+server.on('error', (error) => {
+  console.error('');
+  console.error('The sync server could not start: ' + error.message);
+  console.error('');
+  if (error.code === 'EACCES') {
+    console.error('Port ' + PORT + ' needs administrator rights.');
+    console.error('  Windows: open Command Prompt or PowerShell as Administrator, then run the command again.');
+    console.error('  macOS / Linux: run it with sudo:  sudo node tools/sync-server.mjs');
+  } else if (error.code === 'EADDRINUSE') {
+    console.error('Port ' + PORT + ' is used by another program.');
+    console.error('  Windows: stop IIS or another web server (World Wide Web Publishing Service).');
+    console.error('  macOS: turn off Internet Sharing. Linux: stop Apache or nginx.');
+  } else {
+    console.error('Check the network connection and try again.');
+  }
+  console.error('');
+  console.error('The TV reads port 80 only. Do not use --port for the TV.');
+  process.exit(1);
+});
+
 server.listen(PORT, HOST, () => {
   const zipExists = fs.existsSync(ZIP_PATH);
   console.log('');
@@ -138,16 +165,21 @@ server.listen(PORT, HOST, () => {
   console.log('  Port: ' + PORT);
   console.log('');
   console.log('  Test from another device on the same Wi-Fi:');
-  console.log('    http://' + IP + ':' + PORT + '/widgetlist.xml');
-  console.log('    http://' + IP + ':' + PORT + '/widgets/' + ZIP_NAME);
+  console.log('    http://' + HOST_PORT + '/widgetlist.xml');
+  console.log('    http://' + HOST_PORT + '/widgets/' + ZIP_NAME);
   console.log('');
+  if (PORT !== 80) {
+    console.log('  NOTE: the TV IP Setting has no port field and reads port 80 only.');
+    console.log('  Use this port for the desktop browser preview. For the TV, start the server without --port.');
+    console.log('');
+  }
   if (!zipExists) {
     console.log('  WARNING: ' + ZIP_PATH + ' does not exist yet.');
     console.log('  Run tools/build-widget.sh, then start this server again.');
   } else {
     console.log('  Widget zip: ' + ZIP_PATH + ' (' + fs.statSync(ZIP_PATH).size + ' bytes)');
   }
-  console.log('  If the TV cannot connect, allow port ' + PORT + ' in the laptop firewall.');
+  console.log('  If the TV cannot connect, allow Node.js and port ' + PORT + ' in the laptop firewall (private networks).');
   console.log('  Stop the server with Ctrl+C.');
   console.log('');
 });

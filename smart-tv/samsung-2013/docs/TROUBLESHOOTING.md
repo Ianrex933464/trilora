@@ -2,9 +2,10 @@
 
 Two different network paths are involved. Keep them separate:
 
-1. **Laptop sync server (HTTP, local):** `http://<laptop-ip>:8080/widgetlist.xml`.
+1. **Laptop sync server (HTTP, local):** `http://<laptop-ip>/widgetlist.xml` (port 80).
    Used only by Smart Hub → More Apps → Options → App Sync to download the app.
-   The IP Setting menu must contain this laptop IP.
+   The IP Setting menu must contain this laptop IP. The menu has no port field; the TV
+   reads port 80 only.
 2. **TRILORA backend (HTTPS, internet):** the gateway URL in `js/config.js`:
    `https://gsgtjmlaaegvapowklgz.supabase.co/functions/v1/trilora-tv`.
    Used by the app after it starts. The laptop IP is not used here.
@@ -13,11 +14,13 @@ Two different network paths are involved. Keep them separate:
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
-| App Sync shows "No apps found" or an empty list | TV cannot reach `widgetlist.xml`, or the list is malformed | Open `http://<laptop-ip>:8080/widgetlist.xml` on your phone. If the phone cannot open it, the problem is the laptop IP, the firewall or the Wi-Fi network. |
+| App Sync shows "No apps found" or an empty list | TV cannot reach `widgetlist.xml`, or the list is malformed | Open `http://<laptop-ip>/widgetlist.xml` on your phone. If the phone cannot open it, the problem is the laptop IP, the firewall or the Wi-Fi network. |
 | Phone opens it, TV does not | TV and laptop are on different networks (guest Wi-Fi, VPN, 5 GHz vs. 2.4 GHz isolated SSID), or AP isolation is on | Put both on the same SSID without client isolation. Disable VPN on the laptop. |
 | `widgetlist.xml` shows in the browser, but the TV stops during download | Zip URL wrong, zip missing, or the `<compression size>` value does not match the file size | Use `tools/sync-server.mjs`; it generates both values from the real zip. Or set `<download>` and `size` by hand (see `LAPTOP_SERVER.md`). |
-| TV reports a network or server error | Windows firewall blocks Node.js or port 8080 | Allow Node.js on private networks; check that the server window is still open. |
-| IP Setting refuses the address | Port typed into IP Setting, or leding zeros | Enter only the four number groups (for example `192.168.1.50`), no port, no spaces. |
+| TV reports a network or server error | Windows firewall blocks Node.js, or the server does not listen on port 80 | Allow Node.js on private networks; check that the server window is still open and prints `Port: 80`. |
+| Sync server stops with `EACCES` | Port 80 needs administrator rights | Windows: run Command Prompt or PowerShell as Administrator. macOS / Linux: use `sudo node tools/sync-server.mjs`. |
+| Sync server stops with `EADDRINUSE` | Another program uses port 80 | Windows: stop IIS or World Wide Web Publishing Service. macOS: turn off Internet Sharing. Linux: stop Apache or nginx. |
+| IP Setting refuses the address | Leading zeros or spaces | Enter only the four number groups (for example `192.168.1.50`), no port, no spaces. The TV uses port 80. |
 | Dev login is rejected | Firmware expects the password | Try `develop` with password `sso1029dev!`; if the password field is not editable, enter only `develop`. Update the TV firmware and try again. |
 | More Apps menu is different | Firmware version | Look for **Options**, **App Settings** or **Tools** in Apps / More Apps. The 2013 F-series guide is in `INSTALL_2013.md`. |
 | App installs but exits at once | Zip root is wrong or `config.xml` is invalid | Rebuild with `tools/build-widget.sh`. `config.xml` and `index.html` must be directly in the zip root, not inside a folder. Use the generated `dist/TRILORA_1.0.0.zip` unchanged. |
@@ -81,4 +84,4 @@ What to try, in order:
 ## How to report a problem
 
 Send: the TV model code (Menu → Support → Contact Samsung), the exact message on the TV,
-and whether the phone can open `http://<laptop-ip>:8080/widgetlist.xml`.
+and whether the phone can open `http://<laptop-ip>/widgetlist.xml`.

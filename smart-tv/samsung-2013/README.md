@@ -27,7 +27,7 @@ the TRILORA website, Android APK and iOS source.
 | `js/app.js` | Remote key handling, focus navigation, all screens. |
 | `images/` | Logo, mascot, placeholder, four widget icons. |
 | `gateway/index.ts` | Supabase Edge Function `trilora-tv` (deployed, source kept here). |
-| `tools/sync-server.mjs` | Laptop server for the TV "IP Setting" / "App Sync" install. |
+| `tools/sync-server.mjs` | Laptop server for the TV "IP Setting" / "App Sync" install (port 80, no port field on the TV). |
 | `tools/build-widget.sh` | Builds `dist/TRILORA_1.0.0.zip` and a sample `widgetlist.xml`. |
 | `tools/make_assets.py` | Regenerates the PNG artwork (optional). |
 | `docs/TUTORIAL.md` | Step-by-step tutorial: from unboxing the TV to using the remote, with pictures. |
@@ -141,13 +141,15 @@ Read [`docs/TUTORIAL.md`](docs/TUTORIAL.md) for the picture tutorial, or
 [`docs/INSTALL_2013.md`](docs/INSTALL_2013.md) for the detailed version. Short version:
 
 1. Check the TV is a 2013 F-series model (Menu → Support → Contact Samsung).
-2. On the laptop: `bash tools/build-widget.sh`, then `node tools/sync-server.mjs`.
+2. On the laptop: `bash tools/build-widget.sh`, then `node tools/sync-server.mjs`
+   (Windows, as Administrator) or `sudo node tools/sync-server.mjs` (macOS / Linux).
    Note the laptop IP printed by the server (for example `192.168.1.50`).
 3. On the TV: log in to Smart Hub with the 2013 developer login `develop`.
 4. Smart Hub → **More Apps** → **Options** → **IP Setting** → enter the **laptop IP**
    (not the Supabase URL and not the website URL).
 5. **Options** → **Start App Sync**. The TV downloads `widgetlist.xml` and the zip from
-   `http://<laptop-ip>:8080/`.
+   `http://<laptop-ip>/` (port 80). The TV IP Setting has no port field, so start the
+   sync server on port 80 with administrator rights.
 6. Start **TRILORA** from Smart Hub / More Apps.
 
 ## Update the app
@@ -156,7 +158,8 @@ Read [`docs/TUTORIAL.md`](docs/TUTORIAL.md) for the picture tutorial, or
 2. Increase `<ver>` in `config.xml` (for example `1.0.1`) and the matching values in
    `tools/build-widget.sh` (`NAME`) and `tools/sync-server.mjs` (`ZIP_NAME`,
    `WIDGET_VERSION`).
-3. Run `bash tools/build-widget.sh`, then run `node tools/sync-server.mjs` again.
+3. Run `bash tools/build-widget.sh`, then run the sync server again on port 80 with
+   administrator rights (`node tools/sync-server.mjs`, or `sudo node tools/sync-server.mjs`).
 4. On the TV: Smart Hub → More Apps → Options → **Start App Sync**.
 5. Start TRILORA again. Confirm the new behaviour.
 

@@ -4,39 +4,51 @@ The 2013 Samsung TV installs user apps with **App Sync**: the TV reads a small X
 (`widgetlist.xml`) and downloads a zip from a web server on your own laptop. The IP you
 enter in the TV menu is the laptop's LAN IP.
 
+The IP Setting menu on the TV takes an IP address only. It has no port field. The TV
+reads `http://<laptop-ip>/widgetlist.xml` on port **80**. Keep the laptop server on
+port 80.
+
 Do not use a public or third-party sync server. The TV app itself connects to the
 TRILORA gateway over HTTPS; the laptop server only hands over the app files.
 
 ## Option A — Node sync server (recommended, zero dependencies)
 
-Requirements: Node.js 18 or newer, `zip`/`unzip` (Git Bash or WSL on Windows).
+Requirements: Node.js 18 or newer, `zip`/`unzip` (Git Bash or WSL on Windows), and
+administrator rights for port 80.
 
 ```bash
 cd smart-tv/samsung-2013
 bash tools/build-widget.sh          # creates dist/TRILORA_1.0.0.zip
-node tools/sync-server.mjs          # port 8080, LAN IP detected automatically
+node tools/sync-server.mjs          # port 80, LAN IP detected automatically
 ```
+
+On macOS or Linux use `sudo node tools/sync-server.mjs`. On Windows run Command Prompt
+or PowerShell as Administrator.
+
+If the server stops with `EACCES`, port 80 needs administrator rights. If it stops with
+`EADDRINUSE`, another program uses port 80 (IIS, Apache, nginx, Internet Sharing).
 
 Options:
 
 ```bash
-node tools/sync-server.mjs --port 8080 --ip 192.168.1.50
+node tools/sync-server.mjs --ip 192.168.1.50
+node tools/sync-server.mjs --port 8080   # desktop browser preview only, not for the TV
 ```
 
 The server prints the laptop IP, the `widgetlist.xml` URL and the zip URL. It serves:
 
 | URL | Content |
 | --- | --- |
-| `/widgetlist.xml` | Generated on each request with the laptop IP, port and current zip size. |
+| `/widgetlist.xml` | Generated on each request with the laptop IP and current zip size. |
 | `/widgets/TRILORA_1.0.0.zip` | The built widget package. |
 | `/` | The widget source files (useful to preview the app in a desktop browser). |
 
-Firewall: allow Node.js (or TCP port 8080) for **private networks**. On Windows:
+Firewall: allow Node.js (or TCP port 80) for **private networks**. On Windows:
 Windows Security → Firewall & network protection → Allow an app through firewall →
 Node.js → tick **Private**.
 
 Check from another device on the same Wi-Fi (phone): open
-`http://<laptop-ip>:8080/widgetlist.xml`. You must see XML, for example:
+`http://<laptop-ip>/widgetlist.xml`. You must see XML, for example:
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -46,7 +58,7 @@ Check from another device on the same Wi-Fi (phone): open
       <title>TRILORA</title>
       <compression type="zip" size="123456"/>
       <description>TRILORA video, muzica si imagini pentru Samsung Smart TV 2013</description>
-      <download>http://192.168.1.50:8080/widgets/TRILORA_1.0.0.zip</download>
+      <download>http://192.168.1.50/widgets/TRILORA_1.0.0.zip</download>
     </widget>
   </list>
 </rsp>
@@ -61,18 +73,15 @@ and the zip in `widgets/`:
 2. Copy `dist/widgetlist.example.xml` to the web root as `widgetlist.xml`.
 3. Copy `dist/TRILORA_1.0.0.zip` to the web root `widgets/` folder.
 4. Edit `widgetlist.xml`:
-   - `<download>` must be `http://<laptop-ip>/widgets/TRILORA_1.0.0.zip` (add `:8080`
-     only if your web server uses port 8080).
+   - `<download>` must be `http://<laptop-ip>/widgets/TRILORA_1.0.0.zip`.
    - `<compression size="...">` must be the exact zip size in bytes
      (`wc -c < dist/TRILORA_1.0.0.zip`).
-5. In the TV IP Setting, enter the laptop IP without a port. If your web server uses a
-   non-standard port (for example 8080), you cannot enter it in IP Setting; use port 80
-   or run the Node sync server.
-6. Quick server with Python (port 8000, set the URL in `widgetlist.xml` to match):
+5. In the TV IP Setting, enter the laptop IP without a port. The menu has no port field
+   and the TV reads port 80 only. Use port 80 for your web server (IIS, Apache, nginx).
 
 ```bash
 cd dist
-python3 -m http.server 8000
+python3 -m http.server 80
 ```
 
 ## Which IP address?
