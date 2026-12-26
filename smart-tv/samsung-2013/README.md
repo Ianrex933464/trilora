@@ -40,7 +40,7 @@ from the TRILORA website, Android APK and iOS source.
 | `docs/USB_INSTALL.md` | Full USB install tutorial: format, copy, install, uninstall. |
 | `docs/USB_UPDATE.md` | USB update and rollback tutorial. |
 | `docs/COMPATIBILITY.md` | Models, firmware families, tested limits, fallbacks. |
-| `docs/TUTORIAL.md` | Picture tutorial: USB install and remote control use. |
+| `docs/TUTORIAL.md` | USB tutorial: make the USB drive, install on the TV, use the remote. |
 | `docs/TROUBLESHOOTING.md` | Installation, HTTPS and playback errors. |
 | `docs/PLAYBACK.md` | Supported codecs and TLS notes. |
 
