@@ -25,16 +25,15 @@ from the TRILORA website, Android APK and iOS source.
 | `index.html` | App page: frame, tabs, side list, main area, player and status layers. |
 | `css/tv.css` | All styles. Fixed 1920x1080 layout for a 16:9 TV. |
 | `js/config.js` | Gateway URL, language, seek step. |
-| `js/compat.js` | Model/firmware detection and F-series firmware profiles (best effort). |
-| `js/api.js` | ES5 `XMLHttpRequest` client for the TRILORA gateway. |
+| `js/api.js` | ES5 client for the TRILORA gateway: `XMLHttpRequest` with a JSONP `<script>` fallback. |
 | `js/player.js` | HTML5 video/audio player for the remote: play, pause, stop, seek. |
 | `js/app.js` | Remote key handling, focus navigation, all screens. |
 | `images/` | Logo, mascot, placeholder, four widget icons. |
 | `usb/` | **Ready-to-copy USB deployment folder** (app, docs, README, backup zip). |
-| `dist/TRILORA_1.0.0.zip` | Packaged widget (same files as `usb/TRILORA/`, zipped). |
+| `dist/TRILORA_1.0.1.zip` | Packaged widget (same files as `usb/TRILORA/`, zipped). |
 | `dist/TRILORA_USB.zip` | Zip of the whole `usb/` folder. |
 | `gateway/index.ts` | Supabase Edge Function `trilora-tv` (deployed, source kept here). |
-| `tools/build-widget.sh` | Builds `dist/TRILORA_1.0.0.zip`. |
+| `tools/build-widget.sh` | Builds `dist/TRILORA_1.0.1.zip`. |
 | `tools/build-usb.sh` | Builds `usb/` and `dist/TRILORA_USB.zip`. |
 | `tools/make_assets.py` | Regenerates the PNG artwork (optional). |
 | `docs/USB_INSTALL.md` | Full USB install tutorial: format, copy, install, uninstall. |
@@ -119,6 +118,10 @@ supabase functions deploy trilora-tv --no-verify-jwt --project-ref gsgtjmlaaegva
 `--no-verify-jwt` is required because the TV sends no Supabase JWT. The function still
 uses only the publishable key and RLS.
 
+All GET actions also accept `?callback=name` and answer with `name({...});`
+(JSONP). The TV app tries a normal XMLHttpRequest first and then falls back to a
+`<script>` tag request, because some 2013 firmwares block cross-domain XHR.
+
 ## Build the USB package
 
 Requirements: `zip` and `unzip` (Linux, macOS, WSL or Git Bash on Windows).
@@ -130,7 +133,7 @@ bash tools/build-usb.sh
 # -> dist/TRILORA_USB.zip
 ```
 
-The script also builds `dist/TRILORA_1.0.0.zip` (the widget package).
+The script also builds `dist/TRILORA_1.0.1.zip` (the widget package).
 
 ## Test in a desktop browser (fast UI check)
 
@@ -168,7 +171,7 @@ switch to the old IP Setting method without asking first.
 ## Update the app
 
 1. Edit the source.
-2. Increase `<ver>` in `config.xml` (for example `1.0.1`) and `NAME` in
+2. Increase `<ver>` in `config.xml` (for example `1.0.2`) and `NAME` in
    `tools/build-widget.sh`.
 3. Run `bash tools/build-usb.sh`.
 4. Replace the `TRILORA/` folder on the USB drive with the new one.
@@ -183,8 +186,8 @@ Full steps: [`docs/USB_UPDATE.md`](docs/USB_UPDATE.md).
 | Check | Result |
 | --- | --- |
 | Gateway live on Supabase | `ping` returned `ok`; `state` returned real data from `public.media` and `public.profiles`. |
-| App UI in a desktop browser (Chromium, 1920x1080) against the live gateway | Passed before this USB change: loading, tabs, lists, grid, viewer, search, back navigation, audio playback. Re-checked after the USB change for load and firmware detection. |
-| Widget package build | `dist/TRILORA_1.0.0.zip` built; `config.xml` and `index.html` at the zip root. |
+| App UI in a desktop browser (Chromium, 1920x1080) against the live gateway | Passed before the USB change: loading, tabs, lists, grid, viewer, search, back navigation, audio playback. Re-checked after the USB change for load. Re-checked again for the XHR + JSONP transport. |
+| Widget package build | `dist/TRILORA_1.0.1.zip` built; `config.xml` and `index.html` at the zip root. |
 | USB deployment folder | `usb/` built with `TRILORA/` at its root and docs; `dist/TRILORA_USB.zip` built. |
 | Real 2013 Samsung TV | **Not tested** — no TV is available here. Do not treat compatibility as confirmed until you test your TV. |
 | USB loading on all F-series firmwares | **Not guaranteed** — not an official Samsung feature; see `docs/COMPATIBILITY.md`. |

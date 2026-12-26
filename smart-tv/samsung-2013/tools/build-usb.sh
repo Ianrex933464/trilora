@@ -22,7 +22,7 @@ cp config.xml widget.info index.html "$USBDIR/TRILORA/"
 cp -R css js images "$USBDIR/TRILORA/"
 
 # 2. Packaged application (backup / archive).
-cp dist/TRILORA_1.0.0.zip "$USBDIR/TRILORA_1.0.0.zip"
+cp dist/TRILORA_1.0.1.zip "$USBDIR/TRILORA_1.0.1.zip"
 
 # 3. Docs and pictures, so the USB stick is self-contained.
 cp docs/USB_README.md "$USBDIR/README.md"
@@ -39,7 +39,7 @@ TRILORA for Samsung Smart TV 2013 (Orsay / F-series)
    TRILORA\      (the app folder - must be at the root)
    README.md
    docs\
-   TRILORA_1.0.0.zip  (backup only - the TV does not install from a zip)
+   TRILORA_1.0.1.zip  (backup only - the TV does not install from a zip)
 3. Turn the TV on, press Smart Hub, open Apps / More Apps.
 4. Insert the USB stick into the TV USB port.
 5. TRILORA appears in the app list. Select it and press ENTER.

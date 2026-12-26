@@ -28,8 +28,13 @@ Two things can fail:
 
 ## App runs, but the TRILORA server cannot be reached
 
-The app shows **"Serverul TRILORA nu răspunde"** with the gateway URL, the
-detected TV model/firmware and the error text. Press ENTER to retry.
+The app shows **"Serverul TRILORA nu răspunde"** with the gateway URL and the
+error text. Press ENTER to retry.
+
+The app tries two ways to get the data: a normal `XMLHttpRequest` and then a
+JSONP `<script>` request. If the error text shows both messages in brackets,
+both ways failed. That usually means the TV network or the TV HTTPS support is
+the limit, not the app.
 
 | Error shown | Meaning | Fix |
 | --- | --- | --- |
@@ -52,11 +57,9 @@ What to try, in order:
    `https://gsgtjmlaaegvapowklgz.supabase.co/functions/v1/trilora-tv?action=ping`
    - JSON text: HTTPS works. The problem is something else.
    - Certificate or connection error: TLS is the problem.
-   - Old text in the error screen shows the detected model and firmware. Send
-     those two values with the error text.
-3. If the TV cannot use TLS 1.2, TRILORA cannot reach the live server from
-   this TV over HTTPS. Do not change the TV firmware or add unknown scripts.
-   Ask for options.
+3. If the TV cannot use TLS 1.2 or SNI, TRILORA cannot reach the live server
+   from this TV over HTTPS. Do not change the TV firmware or add unknown
+   scripts. Ask for options.
 
 ## App runs, but lists are empty
 

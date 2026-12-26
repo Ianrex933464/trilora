@@ -78,17 +78,12 @@ modification.
 4. Ask for a model-specific check. The old IP Setting method is **not** used
    automatically as a fallback. It is only an option if you ask for it.
 
-## Firmware detection in the app
+## No model or firmware detection in the app
 
-`js/compat.js` reads the model and firmware from the TV user agent where the
-firmware reports it, and tries the legacy Samsung `Common.API.Device` module.
-It selects a profile by firmware prefix (for example `T-MST12DEUC`,
-`T-FXPDEUC`, `T-MST12AKUC`). When no firmware is reported, the app uses the
-common profile.
-
-Detection is best-effort and does not block the app. The detected model and
-firmware appear on the connection error screen to help diagnose HTTPS
-problems.
+The app does **not** detect, read or show the TV model or firmware version. It
+uses one common ES5 package and the standard HTML5 player for all 2013
+F-series TVs. The connection error screen shows only the error text and the
+gateway URL.
 
 ## Media capability fallbacks
 
@@ -116,10 +111,16 @@ See [`PLAYBACK.md`](PLAYBACK.md) for details.
 
 The app connects to
 `https://gsgtjmlaaegvapowklgz.supabase.co/functions/v1/trilora-tv`. Supabase
-requires TLS 1.2 or newer. Many 2013 F-series firmwares support TLS 1.2. If a
-firmware supports only TLS 1.0/1.1, the HTTPS connection fails. App code cannot
-add TLS to the TV firmware. Check the TV date/time and test the gateway in the
-TV web browser. See [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
+requires TLS 1.2 or newer and SNI (the hostname sent during the TLS
+handshake). Many 2013 F-series firmwares support both. If a firmware supports
+only TLS 1.0/1.1, or does not send SNI, the HTTPS connection fails. App code
+cannot add TLS or SNI to the TV firmware. Check the TV date/time and test the
+gateway in the TV web browser. See [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
+
+To work around old browsers that block cross-domain `XMLHttpRequest`, the app
+tries a normal request first and then a JSONP `<script>` tag request to the same
+gateway. The gateway supports both. This helps with CORS problems, but it does
+not fix a TLS failure.
 
 ## Summary table
 
@@ -127,7 +128,7 @@ TV web browser. See [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
 | --- | --- |
 | 2013 F-series Orsay app package | Ready, same package for all F-series firmware families |
 | USB deployment folder (`usb/`) | Ready |
-| Model/firmware detection and profiles | In app (best effort) |
+| Model/firmware detection | Not used — the app does not detect the TV model or firmware |
 | Real 2013 TV test | **Not done** in this workspace |
 | All firmware versions | **Not guaranteed** — USB loading depends on firmware |
 | Firmware modification / root | Not used and not required |

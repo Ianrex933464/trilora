@@ -724,14 +724,8 @@ var Main = (function () {
     } else {
       $('status-spinner').className = 'spinner hidden';
       $('status-title').innerHTML = 'Serverul TRILORA nu r\u0103spunde';
-      var compatLine = '';
-      try {
-        if (window.TRILORA_COMPAT && window.TRILORA_COMPAT.text) {
-          compatLine = '<br>Televizor: ' + esc(window.TRILORA_COMPAT.text());
-        }
-      } catch (ec) { compatLine = ''; }
       $('status-text').innerHTML = esc(S.error || 'Eroare necunoscut\u0103.') +
-        '<br><br>Adresa gateway-ului: ' + esc(cfg.GATEWAY_URL) + compatLine +
+        '<br><br>Adresa gateway-ului: ' + esc(cfg.GATEWAY_URL) +
         '<br>Apas\u0103 ENTER pentru a re\u00EEncerca. Apas\u0103 EXIT pentru a ie\u0219i.';
     }
   }

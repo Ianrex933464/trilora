@@ -13,6 +13,11 @@
 //   GET  ?action=state&lang=ro|en          -> { ok, media: [...], users: [...] }
 //   POST ?action=login   { identifier, password } -> { ok, session, user }
 //   GET  ?action=me      (Authorization: Bearer <access token>) -> { ok, user }
+//
+// JSONP: any GET action accepts ?callback=<jsFunctionName>. The gateway then
+// answers with "<jsFunctionName>({ ... });" (application/javascript). Old TV
+// browsers that block cross-domain XMLHttpRequest can load this with a <script>
+// tag instead. The callback name must be a plain JavaScript identifier.
 
 const SUPABASE_URL = (Deno.env.get('SUPABASE_URL') || 'https://gsgtjmlaaegvapowklgz.supabase.co').replace(/\/+$/, '');
 // Public, publishable key. It is designed to be public and RLS protects the data.
@@ -163,23 +168,40 @@ Deno.serve(async (request: Request): Promise<Response> => {
   const action = url.searchParams.get('action') || 'state';
   const rawLang = (url.searchParams.get('lang') || 'ro').toLowerCase();
   const lang: 'ro' | 'en' = rawLang === 'en' ? 'en' : 'ro';
+  const rawCallback = url.searchParams.get('callback') || '';
+  const callback = /^[A-Za-z_$][A-Za-z0-9_$]{0,63}$/.test(rawCallback) ? rawCallback : '';
+
+  // GET actions can answer as JSONP when the TV sends ?callback=name.
+  function reply(body: unknown, status = 200): Response {
+    if (callback && request.method === 'GET') {
+      return new Response(callback + '(' + JSON.stringify(body) + ');', {
+        status,
+        headers: {
+          ...CORS,
+          'Content-Type': 'application/javascript; charset=utf-8',
+          'Cache-Control': 'no-store',
+        },
+      });
+    }
+    return json(body, status);
+  }
 
   try {
     if (action === 'ping') {
-      return json({ ok: true, service: 'trilora-tv', time: new Date().toISOString() });
+      return reply({ ok: true, service: 'trilora-tv', time: new Date().toISOString() });
     }
 
     if (action === 'state') {
       const state = await loadState(lang);
-      return json({ ok: true, updatedAt: new Date().toISOString(), users: state.users, media: state.media });
+      return reply({ ok: true, updatedAt: new Date().toISOString(), users: state.users, media: state.media });
     }
 
     if (action === 'login') {
-      if (request.method !== 'POST') return json({ ok: false, error: 'Use POST.' }, 405);
+      if (request.method !== 'POST') return reply({ ok: false, error: 'Use POST.' }, 405);
       const body = (await request.json().catch(() => ({}))) as { identifier?: string; password?: string };
       const identifier = String(body.identifier || '').trim();
       const password = String(body.password || '');
-      if (!identifier || !password) return json({ ok: false, error: 'Enter your username and password.' }, 400);
+      if (!identifier || !password) return reply({ ok: false, error: 'Enter your username and password.' }, 400);
 
       let email = identifier;
       if (identifier.indexOf('@') === -1) {
@@ -188,9 +210,9 @@ Deno.serve(async (request: Request): Promise<Response> => {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ p_identifier: identifier }),
         });
-        if (!lookup.ok) return json({ ok: false, error: 'TRILORA backend is not available.' }, 502);
+        if (!lookup.ok) return reply({ ok: false, error: 'TRILORA backend is not available.' }, 502);
         email = String((await lookup.json().catch(() => '')) || '');
-        if (!email) return json({ ok: false, error: 'Wrong username or password.' }, 401);
+        if (!email) return reply({ ok: false, error: 'Wrong username or password.' }, 401);
       }
 
       const token = await rest('/auth/v1/token?grant_type=password', {
@@ -202,10 +224,10 @@ Deno.serve(async (request: Request): Promise<Response> => {
       if (!token.ok || !session.access_token) {
         const message = String(session.error_description || session.msg || session.error || '');
         const error = /invalid/i.test(message) ? 'Wrong username or password.' : message || 'Sign in failed.';
-        return json({ ok: false, error }, token.status === 400 ? 401 : token.status);
+        return reply({ ok: false, error }, token.status === 400 ? 401 : token.status);
       }
 
-      return json({
+      return reply({
         ok: true,
         session: {
           accessToken: session.access_token,
@@ -220,18 +242,18 @@ Deno.serve(async (request: Request): Promise<Response> => {
     if (action === 'me') {
       const header = request.headers.get('Authorization') || '';
       const token = header.replace(/^Bearer\s+/i, '').trim();
-      if (!token) return json({ ok: false, error: 'Sign in first.' }, 401);
+      if (!token) return reply({ ok: false, error: 'Sign in first.' }, 401);
       const userResponse = await rest('/auth/v1/user', {}, token);
-      if (!userResponse.ok) return json({ ok: false, error: 'Session expired.' }, 401);
+      if (!userResponse.ok) return reply({ ok: false, error: 'Session expired.' }, 401);
       const authUser = (await userResponse.json().catch(() => ({}))) as { id?: string; email?: string };
       const state = await loadState(lang);
       const profile = state.users.find((user) => user.id === authUser.id) || null;
-      return json({ ok: true, user: profile, email: authUser.email || '' });
+      return reply({ ok: true, user: profile, email: authUser.email || '' });
     }
 
-    return json({ ok: false, error: 'Unknown action.' }, 404);
+    return reply({ ok: false, error: 'Unknown action.' }, 404);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    return json({ ok: false, error: message || 'Gateway error.' }, 502);
+    return reply({ ok: false, error: message || 'Gateway error.' }, 502);
   }
 });
