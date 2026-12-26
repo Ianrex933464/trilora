@@ -1,0 +1,38 @@
+name: Build TRILORA Desktop
+
+# Manual workflow: builds, tests and packages TRILORA Desktop on a real Windows runner.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-desktop:
+    runs-on: windows-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Go 1.20 (last release line that supports Windows 7)
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.20.14'
+
+      - name: Set up Rust (stable, MSVC toolchain)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Build, test and package
+        shell: bash
+        run: bash desktop/build.sh
+
+      - name: Upload desktop artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: trilora-desktop-2.0.0
+          path: dist/windows/desktop-2.0.0/*
+          if-no-files-found: error
+
+      - name: Publish checksums in the run summary
+        shell: bash
+        run: cat dist/windows/desktop-2.0.0/SHA256SUMS.txt >> "$GITHUB_STEP_SUMMARY"
