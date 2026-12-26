@@ -1,6 +1,7 @@
 // TRILORA TV — configuration.
-// The gateway runs separately from the Smart Hub development server (laptop IP).
-// The laptop IP you enter in the TV's "IP Setting" menu is NOT used here.
+// The app is installed from a USB drive (see docs/USB_INSTALL.md). No laptop
+// IP address, sync server or IP Setting is used. The TV connects directly to
+// the TRILORA gateway over HTTPS after the app starts.
 
 window.TRILORA_CONFIG = {
   // TRILORA TV gateway (Supabase Edge Function). It talks to the TRILORA Supabase

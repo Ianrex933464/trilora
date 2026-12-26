@@ -148,6 +148,12 @@ var Player = (function () {
       return;
     }
 
+    // Fallback: show the thumbnail as poster while the stream buffers.
+    try {
+      if (item.thumb) { el.setAttribute('poster', item.thumb); }
+      else { el.removeAttribute('poster'); }
+    } catch (ep) {}
+
     try {
       el.src = item.url;
       el.load();

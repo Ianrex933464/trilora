@@ -14,7 +14,8 @@ mkdir -p dist
 rm -f "dist/$NAME"
 
 # Files that go into the widget package. The zip root must contain config.xml
-# and index.html directly (no extra folder).
+# and index.html directly (no extra folder). The same files are copied to the
+# USB deployment folder by tools/build-usb.sh.
 FILES=(config.xml widget.info index.html css js images)
 
 for f in "${FILES[@]}"; do
@@ -30,20 +31,3 @@ unzip -l "dist/$NAME" | grep -q " index.html$" || { echo "index.html missing fro
 SIZE=$(wc -c < "dist/$NAME")
 echo "Built dist/$NAME ($SIZE bytes)"
 sha256sum "dist/$NAME"
-
-# Reference widgetlist.xml. The laptop sync server generates this file with the
-# correct IP; this copy is only for Apache/other web servers.
-cat > dist/widgetlist.example.xml <<EOF
-<?xml version="1.0" encoding="UTF-8"?>
-<rsp stat="ok">
-  <list>
-    <widget id="TRILORA" version="1.0.0">
-      <title>TRILORA</title>
-      <compression type="zip" size="$SIZE"/>
-      <description>TRILORA video, muzica si imagini pentru Samsung Smart TV 2013</description>
-      <download>http://192.168.1.50/widgets/TRILORA_1.0.0.zip</download>
-    </widget>
-  </list>
-</rsp>
-EOF
-echo "Example manifest: dist/widgetlist.example.xml (replace 192.168.1.50 with your laptop IP)"
