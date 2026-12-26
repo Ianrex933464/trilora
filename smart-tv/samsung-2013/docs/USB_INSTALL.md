@@ -91,7 +91,7 @@ The drive must look like this:
 │   └── images/
 ├── START_HERE.txt
 ├── README.md
-├── TRILORA_1.0.1.zip        (backup only)
+├── TRILORA_1.1.0.zip        (backup only)
 └── docs/
     ├── USB_INSTALL.md
     ├── USB_UPDATE.md
@@ -106,7 +106,7 @@ Rules:
 - `TRILORA/` must be at the **root** of the drive, not inside another folder.
 - `config.xml` and `index.html` must be **directly inside** `TRILORA/`.
 - Do not rename the files inside `TRILORA/`.
-- The TV does **not** install the app from `TRILORA_1.0.1.zip`. The zip is
+- The TV does **not** install the app from `TRILORA_1.1.0.zip`. The zip is
   only a backup. The extracted `TRILORA/` folder is what the TV reads.
 - Safely eject the drive after copying.
 

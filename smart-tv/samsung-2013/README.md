@@ -10,11 +10,14 @@ from the TRILORA website, Android APK and iOS source.
 - **Built with:** HTML, CSS and ES5 JavaScript, Samsung Common API modules
   (`$MANAGER_WIDGET/Common/API/...`), 1920x1080 layout.
 - **Backend:** the existing TRILORA Supabase project through a small HTTPS gateway
-  (`gateway/index.ts`). No Supabase key is stored on the TV or on the USB drive.
+  (`gateway/index.ts`) with a **compatibility mode for 2013 TVs** (`?compat=1`).
+  No Supabase key is stored on the TV or on the USB drive.
 - **Control:** Samsung remote only. No mouse, touch or physical keyboard is needed.
-- **Look:** based on the supplied Trilulilu Samsung TV photographs: silver rounded frame,
-  dark navy panel, cyan tabs and text, bright green focus borders, colourful logo,
-  left category list, horizontal top tabs, thumbnail grid, list rows, image viewer.
+- **Look:** 2009-era TV layout: full-screen navy background (no outer frame),
+  glossy blue gradient tabs and buttons, square corners, cyan text, bright green
+  selection boxes (no glow), left category list, top tabs, thumbnail grid, list
+  rows, image viewer. The logo is the TRILORA website wordmark with a small TV
+  in the corner.
 
 ## What is in this folder
 
@@ -24,16 +27,16 @@ from the TRILORA website, Android APK and iOS source.
 | `widget.info` | Screen resolution and alpha blending for the Orsay player. |
 | `index.html` | App page: frame, tabs, side list, main area, player and status layers. |
 | `css/tv.css` | All styles. Fixed 1920x1080 layout for a 16:9 TV. |
-| `js/config.js` | Gateway URL, language, seek step. |
-| `js/api.js` | ES5 client for the TRILORA gateway: `XMLHttpRequest` with a JSONP `<script>` fallback. |
+| `js/config.js` | Gateway URL, `TV_COMPAT` compatibility flag, version, language, seek step. |
+| `js/api.js` | ES5 client for the TRILORA gateway: 2013 compatibility mode (`?compat=1`, JSONP `<script>` first, then `XMLHttpRequest`). |
 | `js/player.js` | HTML5 video/audio player for the remote: play, pause, stop, seek. |
 | `js/app.js` | Remote key handling, focus navigation, all screens. |
-| `images/` | Logo, mascot, placeholder, four widget icons. |
+| `images/` | Logo (same as the website, with a TV in the corner), placeholder, four widget icons. |
 | `usb/` | **Ready-to-copy USB deployment folder** (app, docs, README, backup zip). |
-| `dist/TRILORA_1.0.1.zip` | Packaged widget (same files as `usb/TRILORA/`, zipped). |
+| `dist/TRILORA_1.1.0.zip` | Packaged widget (same files as `usb/TRILORA/`, zipped). |
 | `dist/TRILORA_USB.zip` | Zip of the whole `usb/` folder. |
 | `gateway/index.ts` | Supabase Edge Function `trilora-tv` (deployed, source kept here). |
-| `tools/build-widget.sh` | Builds `dist/TRILORA_1.0.1.zip`. |
+| `tools/build-widget.sh` | Builds `dist/TRILORA_1.1.0.zip`. |
 | `tools/build-usb.sh` | Builds `usb/` and `dist/TRILORA_USB.zip`. |
 | `tools/make_assets.py` | Regenerates the PNG artwork (optional). |
 | `docs/USB_INSTALL.md` | Full USB install tutorial: format, copy, install, uninstall. |
@@ -101,6 +104,7 @@ Gateway actions:
 | --- | --- |
 | `GET ?action=ping` | `{ ok: true, service: "trilora-tv" }` |
 | `GET ?action=state&lang=ro` | `{ ok, users: [...], media: [...] }` — real rows from `public.profiles` and `public.media`, with author, thumbnail URL and media URL made absolute. |
+| `GET ?action=compat&tv=2013&callback=name` | **2013 TV compatibility mode.** Same real data, ASCII-only JavaScript (`\uXXXX` for non-ASCII letters), wrapped for JSONP. The TV app uses this by default (`TV_COMPAT: true`). |
 | `POST ?action=login` `{identifier, password}` | Signs in with a TRILORA username or email through Supabase Auth. |
 | `GET ?action=me` `Authorization: Bearer <token>` | Member profile. |
 
@@ -119,8 +123,10 @@ supabase functions deploy trilora-tv --no-verify-jwt --project-ref gsgtjmlaaegva
 uses only the publishable key and RLS.
 
 All GET actions also accept `?callback=name` and answer with `name({...});`
-(JSONP). The TV app tries a normal XMLHttpRequest first and then falls back to a
-`<script>` tag request, because some 2013 firmwares block cross-domain XHR.
+(JSONP). With `TV_COMPAT: true`, the TV app adds `?compat=1&tv=2013` to each
+request, tries JSONP first and then XMLHttpRequest. The gateway sends ASCII-only
+JavaScript for compatibility mode, so the old Orsay browser needs no CORS and no
+UTF-8 decoding. Login still uses XMLHttpRequest only.
 
 ## Build the USB package
 
@@ -133,7 +139,7 @@ bash tools/build-usb.sh
 # -> dist/TRILORA_USB.zip
 ```
 
-The script also builds `dist/TRILORA_1.0.1.zip` (the widget package).
+The script also builds `dist/TRILORA_1.1.0.zip` (the widget package).
 
 ## Test in a desktop browser (fast UI check)
 
@@ -174,13 +180,13 @@ Use the same version in `config.xml`, in `tools/build-widget.sh`, in the docs
 file tree and in the website card (`SMART_TV_PACKAGE` in
 `src/pages/InfoPages.tsx`).
 
-- Small fix or small change: add `0.0.1`. Example: `1.0.1` → `1.0.2`.
+- Small fix or small change: add `0.0.1`. Example: `1.1.0` → `1.1.1`.
 - Medium change (a little big update): add `0.1` and set the last number to 0.
-  Example: `1.0.1` → `1.1.0`.
+  Example: `1.1.0` → `1.2.0`.
 - Big big update (new major version): add `1` and set the other numbers to 0.
-  Example: `1.0.1` → `2.0.0`.
+  Example: `1.1.0` → `2.0.0`.
 
-Current version: `1.0.1`.
+Current version: `1.1.0`.
 
 ## Update the app
 
@@ -203,8 +209,9 @@ Full steps: [`docs/USB_UPDATE.md`](docs/USB_UPDATE.md).
 | Check | Result |
 | --- | --- |
 | Gateway live on Supabase | `ping` returned `ok`; `state` returned real data from `public.media` and `public.profiles`. |
-| App UI in a desktop browser (Chromium, 1920x1080) against the live gateway | Passed before the USB change: loading, tabs, lists, grid, viewer, search, back navigation, audio playback. Re-checked after the USB change for load. Re-checked again for the XHR + JSONP transport. |
-| Widget package build | `dist/TRILORA_1.0.1.zip` built; `config.xml` and `index.html` at the zip root. |
+| App UI in a desktop browser (Chromium, 1920x1080) against the live gateway | Passed before the USB change: loading, tabs, lists, grid, viewer, search, back navigation, audio playback. Re-checked after the USB change and again for 1.1.0: connection with the compat-2013 JSONP reply, new 2009 UI, IMAGINI tab and focused tile. |
+| Compatibility mode reply | `?action=compat&tv=2013&callback=tvcb` returned `tvcb({..."mode":"compat-2013"});`, HTTP 200, `application/javascript`, 0 non-ASCII bytes. |
+| Widget package build | `dist/TRILORA_1.1.0.zip` built; `config.xml` and `index.html` at the zip root. |
 | USB deployment folder | `usb/` built with `TRILORA/` at its root and docs; `dist/TRILORA_USB.zip` built. |
 | Real 2013 Samsung TV | **Not tested** — no TV is available here. Do not treat compatibility as confirmed until you test your TV. |
 | USB loading on all F-series firmwares | **Not guaranteed** — not an official Samsung feature; see `docs/COMPATIBILITY.md`. |

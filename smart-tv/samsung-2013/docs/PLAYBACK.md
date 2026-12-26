@@ -70,4 +70,4 @@ file bytes, so re-encode before uploading if seek feels slow.
 - Video playback on a real 2013 TV: **not tested** in this workspace. The external sample
   MP4 used for the browser test did not decode in the headless browser (codec support
   differs from the TV). Test one H.264/AAC MP4 on your TV before relying on video.
-- TLS/HTTPS from the TV firmware: **not tested**. See `TROUBLESHOOTING.md`.
+- TLS/HTTPS from the TV firmware: **not tested**. The app uses the 2013 compatibility mode (ASCII JSONP). Supabase still requires TLS 1.2 + SNI. See `TROUBLESHOOTING.md`.

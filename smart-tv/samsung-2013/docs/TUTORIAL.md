@@ -110,7 +110,7 @@ sudo mkfs.vfat -F 32 -n TRILORA /dev/sdb1
 │   └── images/
 ├── START_HERE.txt
 ├── README.md
-├── TRILORA_1.0.1.zip     <- backup only
+├── TRILORA_1.1.0.zip     <- backup only
 └── docs/
     ├── TUTORIAL.md
     ├── USB_INSTALL.md
@@ -127,7 +127,7 @@ Check these points:
 - `config.xml` and `index.html` are **directly inside** `TRILORA`. They are
   **not** inside another subfolder.
 - Do not rename the files inside `TRILORA`.
-- `TRILORA_1.0.1.zip` is only a backup. The TV does not use it. Leave it on
+- `TRILORA_1.1.0.zip` is only a backup. The TV does not use it. Leave it on
   the drive or delete it; the app still works.
 - If extraction made a folder like `TRILORA_USB/TRILORA/…`, move `TRILORA`
   and the other files up to the USB root.

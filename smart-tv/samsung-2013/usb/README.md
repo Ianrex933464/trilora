@@ -9,7 +9,7 @@ or App Sync.
 | Path | Purpose |
 | --- | --- |
 | `TRILORA/` | The TRILORA app (HTML, CSS, JS, images, `config.xml`). **Keep this folder at the USB root.** |
-| `TRILORA_1.0.1.zip` | Backup copy of the packaged app. The TV does not install apps from a zip file. |
+| `TRILORA_1.1.0.zip` | Backup copy of the packaged app. The TV does not install apps from a zip file. |
 | `docs/USB_INSTALL.md` | Full install tutorial: format, copy, launch, remove. |
 | `docs/USB_UPDATE.md` | How to update the app by USB. |
 | `docs/COMPATIBILITY.md` | Supported models, firmware notes and known limits. |

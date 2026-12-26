@@ -27,33 +27,13 @@ def font(size):
 
 
 def make_logo():
-    """Colourful lowercase wordmark: tri (lime) + lo (pink) + ra (yellow)."""
-    w, h = 1072, 352  # 2x of 536x176
-    img = Image.new("RGBA", (w, h), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    f = font(190)
-    parts = [("tri", LIME), ("lo", PINK), ("ra", YELLOW)]
-    total = sum(d.textlength(t, font=f) for t, _ in parts)
-    x = (w - total) / 2
-    y = 96
-    # soft drop shadow
-    for t, _ in parts:
-        d.text((x + 6, y + 8), t, font=f, fill=(3, 12, 22, 180), stroke_width=16, stroke_fill=(3, 12, 22, 180))
-        x += d.textlength(t, font=f)
-    x = (w - total) / 2
-    for t, color in parts:
-        d.text((x, y), t, font=f, fill=color, stroke_width=14, stroke_fill=NAVY)
-        x += d.textlength(t, font=f)
-    # little TV badge on the right
-    bx, by, bw, bh = w - 232, 40, 210, 126
-    d.rounded_rectangle([bx, by, bx + bw, by + bh], radius=28, fill=NAVY, outline=LIME, width=10)
-    d.rounded_rectangle([bx + 24, by + 20, bx + bw - 24, by + bh - 34], radius=12, fill=PINK)
-    d.rectangle([bx + 86, by + bh - 20, bx + bw - 86, by + bh], fill=NAVY)
-    d.text((bx + 46, by + 26), "TV", font=font(64), fill=YELLOW)
-    # three colour dots above the word
-    for i, c in enumerate([PINK, YELLOW, LIME]):
-        d.ellipse([120 + i * 54, 26, 156 + i * 54, 62], fill=c, outline=NAVY, width=6)
-    img.resize((536, 176), Image.LANCZOS).save(os.path.join(IMG, "logo.png"))
+    """logo.png is no longer generated here.
+
+    The TV logo is the same 2009-style wordmark as the TRILORA website
+    (public/images/trilora-logo.png), rendered with a small TV in the corner.
+    Replace images/logo.png with the website TV variant when the logo changes.
+    """
+    print("logo.png is copied from the website logo with a TV in the corner.")
 
 
 def make_mascot():
@@ -116,7 +96,6 @@ def make_icon(size, filename):
 
 
 make_logo()
-make_mascot()
 make_placeholder()
 make_icon(106, "icon_106x87.png")
 make_icon(115, "icon_115x95.png")

@@ -18,6 +18,13 @@
 // answers with "<jsFunctionName>({ ... });" (application/javascript). Old TV
 // browsers that block cross-domain XMLHttpRequest can load this with a <script>
 // tag instead. The callback name must be a plain JavaScript identifier.
+//
+// 2013 Smart TV compatibility mode: add ?compat=1 or ?tv=2013 to any GET
+// request, or use ?action=compat. The gateway then answers with a smaller,
+// ASCII-only script (non-ASCII letters are written as \uXXXX) so old Orsay
+// browsers never depend on UTF-8 decoding. The payload is the same real data.
+//   GET  ?action=compat&tv=2013        -> { ok, mode: "compat-2013", users, media }
+//   GET  ?action=state&compat=1&callback=name -> name({ ok, mode, users, media });
 
 const SUPABASE_URL = (Deno.env.get('SUPABASE_URL') || 'https://gsgtjmlaaegvapowklgz.supabase.co').replace(/\/+$/, '');
 // Public, publishable key. It is designed to be public and RLS protects the data.
@@ -40,6 +47,14 @@ function json(body: unknown, status = 200): Response {
       'Content-Type': 'application/json; charset=utf-8',
       'Cache-Control': 'no-store',
     },
+  });
+}
+
+// ASCII-only JSON text. Characters above 0x7E are written as \uXXXX so old TV
+// browsers and script tags do not need UTF-8 support to read the reply.
+function asciiJson(value: unknown): string {
+  return JSON.stringify(value).replace(/[\u007f-\uffff]/g, (ch) => {
+    return '\\u' + ('0000' + ch.charCodeAt(0).toString(16)).slice(-4);
   });
 }
 
@@ -170,15 +185,31 @@ Deno.serve(async (request: Request): Promise<Response> => {
   const lang: 'ro' | 'en' = rawLang === 'en' ? 'en' : 'ro';
   const rawCallback = url.searchParams.get('callback') || '';
   const callback = /^[A-Za-z_$][A-Za-z0-9_$]{0,63}$/.test(rawCallback) ? rawCallback : '';
+  // Compatibility mode for the 2013 Samsung Smart TV (Orsay) app only.
+  const compat = url.searchParams.get('compat') === '1' || url.searchParams.get('tv') === '2013' || action === 'compat';
 
   // GET actions can answer as JSONP when the TV sends ?callback=name.
   function reply(body: unknown, status = 200): Response {
+    const mode: Record<string, string> = compat ? { 'X-TRILORA-Mode': 'compat-2013' } : {};
+    const text = compat ? asciiJson(body) : JSON.stringify(body);
     if (callback && request.method === 'GET') {
-      return new Response(callback + '(' + JSON.stringify(body) + ');', {
+      return new Response(callback + '(' + text + ');', {
         status,
         headers: {
           ...CORS,
+          ...mode,
           'Content-Type': 'application/javascript; charset=utf-8',
+          'Cache-Control': 'no-store',
+        },
+      });
+    }
+    if (compat) {
+      return new Response(text, {
+        status,
+        headers: {
+          ...CORS,
+          ...mode,
+          'Content-Type': 'application/json; charset=utf-8',
           'Cache-Control': 'no-store',
         },
       });
@@ -191,9 +222,16 @@ Deno.serve(async (request: Request): Promise<Response> => {
       return reply({ ok: true, service: 'trilora-tv', time: new Date().toISOString() });
     }
 
-    if (action === 'state') {
+    if (action === 'state' || action === 'compat') {
       const state = await loadState(lang);
-      return reply({ ok: true, updatedAt: new Date().toISOString(), users: state.users, media: state.media });
+      const response: Record<string, unknown> = {
+        ok: true,
+        updatedAt: new Date().toISOString(),
+        users: state.users,
+        media: state.media,
+      };
+      if (compat) response.mode = 'compat-2013';
+      return reply(response);
     }
 
     if (action === 'login') {

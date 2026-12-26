@@ -2,14 +2,14 @@
 # Build the packaged TRILORA widget zip for the 2013 Samsung Smart TV.
 #
 # Usage:  bash tools/build-widget.sh          (run from smart-tv/samsung-2013)
-# Output: dist/TRILORA_1.0.1.zip
+# Output: dist/TRILORA_1.1.0.zip
 #
 # On Windows, run this from Git Bash or WSL. On plain Windows PowerShell you can
 # zip the files listed in FILES below with the same names.
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-NAME="TRILORA_1.0.1.zip"
+NAME="TRILORA_1.1.0.zip"
 mkdir -p dist
 rm -f "dist/$NAME"
 

@@ -726,6 +726,7 @@ var Main = (function () {
       $('status-title').innerHTML = 'Serverul TRILORA nu r\u0103spunde';
       $('status-text').innerHTML = esc(S.error || 'Eroare necunoscut\u0103.') +
         '<br><br>Adresa gateway-ului: ' + esc(cfg.GATEWAY_URL) +
+        '<br>Versiune: ' + esc(cfg.VERSION || '') + ' \u00B7 mod compatibilitate 2013: ' + (cfg.TV_COMPAT ? 'pornit' : 'oprit') +
         '<br>Apas\u0103 ENTER pentru a re\u00EEncerca. Apas\u0103 EXIT pentru a ie\u0219i.';
     }
   }

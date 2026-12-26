@@ -31,14 +31,15 @@ Two things can fail:
 The app shows **"Serverul TRILORA nu răspunde"** with the gateway URL and the
 error text. Press ENTER to retry.
 
-The app tries two ways to get the data: a normal `XMLHttpRequest` and then a
-JSONP `<script>` request. If the error text shows both messages in brackets,
-both ways failed. That usually means the TV network or the TV HTTPS support is
-the limit, not the app.
+The app runs in **2013 compatibility mode** (`TV_COMPAT: true`): it asks the
+gateway for `?action=compat&tv=2013` and loads the ASCII-only reply with a JSONP
+`<script>` tag first, then with `XMLHttpRequest`. If the error text shows both
+messages (one starts with `JSONP:` and one with `XHR:`), both ways failed. The
+error screen also shows the app version and the mode.
 
 | Error shown | Meaning | Fix |
 | --- | --- | --- |
-| "Conexiunea HTTPS la serverul TRILORA a eșuat..." | Connection or TLS handshake failed | See "HTTPS / TLS" below. Check TV internet (Smart Hub weather or browser works). |
+| "JSONP: Conexiunea la serverul TRILORA a eșuat..." and/or "XHR: Conexiunea HTTPS la serverul TRILORA a eșuat..." | Connection or TLS handshake failed, before the gateway runs | See "HTTPS / TLS" below. Check TV internet (Smart Hub weather or browser works). |
 | "Timpul de așteptare a expirat..." | No answer in 20 seconds | Check the Wi-Fi signal and try again. |
 | "Serverul TRILORA a răspuns cu eroarea HTTP 401 / 404 / 500" | Gateway returns an error | Test the gateway from a PC: open `https://gsgtjmlaaegvapowklgz.supabase.co/functions/v1/trilora-tv?action=ping`. It must return `{"ok":true,...}`. |
 | Error right after launch | TV clock/date is wrong | In 2013 TVs TLS certificates can fail with a wrong date. Set **Menu → System → Time** to automatic. |
@@ -58,8 +59,9 @@ What to try, in order:
    - JSON text: HTTPS works. The problem is something else.
    - Certificate or connection error: TLS is the problem.
 3. If the TV cannot use TLS 1.2 or SNI, TRILORA cannot reach the live server
-   from this TV over HTTPS. Do not change the TV firmware or add unknown
-   scripts. Ask for options.
+   from this TV over HTTPS. The Supabase compatibility mode (`?compat=1`) fixes
+   CORS, UTF-8 and JSONP inside the app, but it cannot add TLS to the firmware.
+   Do not change the TV firmware or add unknown scripts. Ask for options.
 
 ## App runs, but lists are empty
 

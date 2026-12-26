@@ -107,20 +107,40 @@ Fallbacks:
 
 See [`PLAYBACK.md`](PLAYBACK.md) for details.
 
-## HTTPS / TLS limit
+## 2013 TV compatibility mode
 
-The app connects to
-`https://gsgtjmlaaegvapowklgz.supabase.co/functions/v1/trilora-tv`. Supabase
-requires TLS 1.2 or newer and SNI (the hostname sent during the TLS
-handshake). Many 2013 F-series firmwares support both. If a firmware supports
-only TLS 1.0/1.1, or does not send SNI, the HTTPS connection fails. App code
-cannot add TLS or SNI to the TV firmware. Check the TV date/time and test the
-gateway in the TV web browser. See [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
+The Supabase gateway `trilora-tv` has a compatibility mode made only for the
+2013 Samsung Smart TV app. The app turns it on with `TV_COMPAT: true` in
+`js/config.js` and adds `?compat=1&tv=2013` to every request.
 
-To work around old browsers that block cross-domain `XMLHttpRequest`, the app
-tries a normal request first and then a JSONP `<script>` tag request to the same
-gateway. The gateway supports both. This helps with CORS problems, but it does
-not fix a TLS failure.
+What the compatibility mode does:
+
+- One GET request returns all content (`?action=compat`). No POST, no custom
+  headers and no CORS preflight are needed for browsing.
+- The reply is ASCII-only JavaScript: letters such as `ă` are written as
+  `\u0103`, so the old Orsay browser does not need UTF-8 decoding.
+- The app loads the reply with a JSONP `<script>` tag first. If that fails, it
+  tries XMLHttpRequest. The error screen shows both messages and the mode.
+- The payload is the same real TRILORA data. The gateway still uses only the
+  public publishable key and RLS. No key is on the TV or the USB drive.
+
+Test from any PC:
+
+```
+https://gsgtjmlaaegvapowklgz.supabase.co/functions/v1/trilora-tv?action=compat&tv=2013&lang=ro&callback=tvcb
+```
+
+It must return `tvcb({...,"mode":"compat-2013"});` with HTTP 200.
+
+## HTTPS / TLS limit (unchanged)
+
+The compatibility mode fixes CORS, encoding and transport in the app. It does
+**not** add TLS to the TV firmware. Supabase only accepts TLS 1.2 or newer, a
+modern cipher suite (ECDHE-GCM) and SNI (the hostname in the TLS handshake).
+Some 2013 F-series firmwares do not support one of these. In that case the
+connection fails before any request reaches Supabase, and no gateway or app
+code can fix it. Check the TV date/time and test the gateway URL in the TV web
+browser. See [`TROUBLESHOOTING.md`](TROUBLESHOOTING.md).
 
 ## Summary table
 
@@ -130,6 +150,7 @@ not fix a TLS failure.
 | USB deployment folder (`usb/`) | Ready |
 | Model/firmware detection | Not used — the app does not detect the TV model or firmware |
 | Real 2013 TV test | **Not done** in this workspace |
+| 2013 TV compatibility mode (`?compat=1`, ASCII JSONP, JSONP first) | On. Gateway reply checked from this workspace (HTTP 200, ASCII-only, JSONP). |
 | All firmware versions | **Not guaranteed** — USB loading depends on firmware |
 | Firmware modification / root | Not used and not required |
 | Laptop IP / sync server | Not used |
