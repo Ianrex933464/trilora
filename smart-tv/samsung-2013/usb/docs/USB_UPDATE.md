@@ -16,8 +16,10 @@ is used.
    # -> usb/  and  dist/TRILORA_USB.zip
    ```
 
-   Raise `<ver>` in `config.xml` and `NAME` in `tools/build-widget.sh` before
-   you build a new release (for example `1.0.1`).
+   Use the version rules in the [README](../README.md#version-rules): small
+   change +0.0.1, medium change +0.1, big big update +1. Raise `<ver>` in
+   `config.xml`, `NAME` in `tools/build-widget.sh` and the zip name in
+   `tools/build-usb.sh` before you build.
 
 ## Copy the update to the USB drive
 

@@ -168,16 +168,33 @@ No laptop IP, no sync server and no IP Setting are used. If the TV does not show
 TRILORA from USB, see [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md). Do not
 switch to the old IP Setting method without asking first.
 
+## Version rules
+
+Use the same version in `config.xml`, in `tools/build-widget.sh`, in the docs
+file tree and in the website card (`SMART_TV_PACKAGE` in
+`src/pages/InfoPages.tsx`).
+
+- Small fix or small change: add `0.0.1`. Example: `1.0.1` → `1.0.2`.
+- Medium change (a little big update): add `0.1` and set the last number to 0.
+  Example: `1.0.1` → `1.1.0`.
+- Big big update (new major version): add `1` and set the other numbers to 0.
+  Example: `1.0.1` → `2.0.0`.
+
+Current version: `1.0.1`.
+
 ## Update the app
 
 1. Edit the source.
-2. Increase `<ver>` in `config.xml` (for example `1.0.2`) and `NAME` in
-   `tools/build-widget.sh`.
+2. Apply the version rules above: change `<ver>` in `config.xml`, `NAME` in
+   `tools/build-widget.sh` and the file name in `tools/build-usb.sh`.
 3. Run `bash tools/build-usb.sh`.
 4. Replace the `TRILORA/` folder on the USB drive with the new one.
 5. On the TV: remove and reinsert the USB drive, then open **More Apps → TRILORA**.
 6. If the old version starts, delete TRILORA from the app list and reinsert the
    USB drive.
+7. For the website: copy `dist/TRILORA_USB.zip` to `public/downloads/TRILORA_USB.zip`
+   and update `SMART_TV_PACKAGE` (version, size, SHA-256, date) in
+   `src/pages/InfoPages.tsx`.
 
 Full steps: [`docs/USB_UPDATE.md`](docs/USB_UPDATE.md).
 
