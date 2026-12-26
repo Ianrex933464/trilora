@@ -29,8 +29,9 @@ jobs:
       - name: Download the newest built website
         run: |
           set -euo pipefail
-          curl -fsSL "$SITE_ZIP_URL" -o /tmp/trilora-web.zip
-          if curl -fsSL "$SITE_SHA_URL" -o /tmp/trilora-web.sha256; then
+          BUST="$(date +%s)"
+          curl -fsSL "$SITE_ZIP_URL?t=$BUST" -o /tmp/trilora-web.zip
+          if curl -fsSL "$SITE_SHA_URL?t=$BUST" -o /tmp/trilora-web.sha256; then
             EXPECTED="$(tr -d '[:space:]' < /tmp/trilora-web.sha256)"
             echo "$EXPECTED  /tmp/trilora-web.zip" | sha256sum -c -
           else
