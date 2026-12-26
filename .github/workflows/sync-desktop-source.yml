@@ -1,0 +1,50 @@
+name: Sync TRILORA Desktop source and docs
+
+# Manual workflow: pulls the Desktop 2.0.0 source archive published to Supabase
+# storage and commits it to main (the same publish pattern as deploy-pages.yml).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      SOURCE_ZIP_URL: https://gsgtjmlaaegvapowklgz.supabase.co/storage/v1/object/public/trilora-downloads/source/trilora-desktop-2.0.0-source.zip
+      SOURCE_SHA_URL: https://gsgtjmlaaegvapowklgz.supabase.co/storage/v1/object/public/trilora-downloads/source/trilora-desktop-2.0.0-source.sha256
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Download and verify source archive
+        run: |
+          set -euo pipefail
+          BUST="$(date +%s)"
+          curl -fsSL "$SOURCE_ZIP_URL?t=$BUST" -o /tmp/desktop-source.zip
+          if curl -fsSL "$SOURCE_SHA_URL?t=$BUST" -o /tmp/desktop-source.sha256; then
+            EXPECTED="$(tr -d '[:space:]' < /tmp/desktop-source.sha256)"
+            echo "$EXPECTED  /tmp/desktop-source.zip" | sha256sum -c -
+          else
+            echo "No checksum file found. Using the downloaded source archive."
+          fi
+          rm -rf desktop docs/windows-compatibility
+          unzip -q -o /tmp/desktop-source.zip -d .
+          test -f desktop/README.md
+          test -f docs/windows-compatibility/TEST-REPORT.md
+
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "TRILORA Build"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+          else
+            git commit -m "Update TRILORA Desktop 2.0.0 source, docs and website copy"
+            git push origin HEAD:main
+          fi
