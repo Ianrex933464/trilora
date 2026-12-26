@@ -1,0 +1,934 @@
+{
+  "about.backend": [
+    "Backend: official TRILORA server (Supabase).",
+    "Backend: serverul oficial TRILORA (Supabase)."
+  ],
+  "about.go": [
+    "TRILORA Desktop %s — classic browser edition for Windows 7, 8 and 8.1. Built with Go.",
+    "TRILORA Desktop %s — ediția clasică de browser pentru Windows 7, 8 și 8.1. Construită cu Go."
+  ],
+  "about.note": [
+    "No WebView2 or browser engine is used. Pages are drawn with native Windows controls.",
+    "Nu se folosește WebView2 sau un motor de browser. Paginile sunt desenate cu controale native Windows."
+  ],
+  "about.rust": [
+    "TRILORA Desktop %s — classic browser edition for Windows 10 and 11. Built with Rust.",
+    "TRILORA Desktop %s — ediția clasică de browser pentru Windows 10 și 11. Construită cu Rust."
+  ],
+  "about.title": [
+    "About TRILORA Desktop",
+    "Despre TRILORA Desktop"
+  ],
+  "account.confirm": [
+    "Confirm password",
+    "Confirmă parola"
+  ],
+  "account.email": [
+    "Email",
+    "Email"
+  ],
+  "account.have_account": [
+    "Already a member? Sign in",
+    "Ai deja cont? Autentifică-te"
+  ],
+  "account.identifier": [
+    "Username or email",
+    "Nume de utilizator sau email"
+  ],
+  "account.name": [
+    "Display name",
+    "Nume afișat"
+  ],
+  "account.no_account": [
+    "New to TRILORA? Create an account",
+    "Ești nou pe TRILORA? Creează un cont"
+  ],
+  "account.password": [
+    "Password",
+    "Parolă"
+  ],
+  "account.register": [
+    "Create your account",
+    "Creează-ți contul"
+  ],
+  "account.signed_in": [
+    "You are signed in as %s (@%s).",
+    "Ești autentificat ca %s (@%s)."
+  ],
+  "account.signin": [
+    "Sign in to TRILORA",
+    "Autentificare pe TRILORA"
+  ],
+  "account.username": [
+    "Username",
+    "Nume de utilizator"
+  ],
+  "account.view_profile": [
+    "View my profile",
+    "Vezi profilul meu"
+  ],
+  "app.title": [
+    "TRILORA",
+    "TRILORA"
+  ],
+  "bm.downloads": [
+    "Downloads",
+    "Descărcări"
+  ],
+  "bm.faq": [
+    "FAQ",
+    "Întrebări"
+  ],
+  "bm.groups": [
+    "Communities",
+    "Comunități"
+  ],
+  "bm.home": [
+    "Home",
+    "Acasă"
+  ],
+  "bm.images": [
+    "Images",
+    "Imagini"
+  ],
+  "bm.members": [
+    "Members",
+    "Membri"
+  ],
+  "bm.messages": [
+    "Messages",
+    "Mesaje"
+  ],
+  "bm.music": [
+    "Music",
+    "Muzică"
+  ],
+  "bm.rules": [
+    "Rules",
+    "Reguli"
+  ],
+  "bm.video": [
+    "Video",
+    "Video"
+  ],
+  "common.about": [
+    "About",
+    "Despre"
+  ],
+  "common.back_home": [
+    "Back to Home",
+    "Înapoi la Acasă"
+  ],
+  "common.back_members": [
+    "Back to Members",
+    "Înapoi la Membri"
+  ],
+  "common.browse": [
+    "Browse",
+    "Navighează"
+  ],
+  "common.by": [
+    "by",
+    "de"
+  ],
+  "common.community": [
+    "Community",
+    "Comunitate"
+  ],
+  "common.download": [
+    "Download",
+    "Descarcă"
+  ],
+  "common.follow": [
+    "Follow",
+    "Urmărește"
+  ],
+  "common.followers": [
+    "Followers",
+    "Urmăritori"
+  ],
+  "common.following": [
+    "Following",
+    "Urmărești"
+  ],
+  "common.join": [
+    "Join",
+    "Alătură-te"
+  ],
+  "common.joined": [
+    "Joined",
+    "Înscris"
+  ],
+  "common.leave": [
+    "Leave",
+    "Părăsește"
+  ],
+  "common.like": [
+    "Like",
+    "Îmi place"
+  ],
+  "common.likes": [
+    "likes",
+    "aprecieri"
+  ],
+  "common.mark_all": [
+    "Mark all as read",
+    "Marchează tot ca citit"
+  ],
+  "common.mark_read": [
+    "Mark as read",
+    "Marchează ca citit"
+  ],
+  "common.members": [
+    "members",
+    "membri"
+  ],
+  "common.open": [
+    "Open in browser",
+    "Deschide în browser"
+  ],
+  "common.post": [
+    "Post",
+    "Publică"
+  ],
+  "common.posts": [
+    "Posts",
+    "Postări"
+  ],
+  "common.register": [
+    "Create account",
+    "Creează cont"
+  ],
+  "common.send": [
+    "Send",
+    "Trimite"
+  ],
+  "common.signin": [
+    "Sign in",
+    "Autentificare"
+  ],
+  "common.signout": [
+    "Sign out",
+    "Deconectare"
+  ],
+  "common.unfollow": [
+    "Unfollow",
+    "Nu mai urmări"
+  ],
+  "common.unlike": [
+    "Unlike",
+    "Nu-mi mai place"
+  ],
+  "common.views": [
+    "views",
+    "vizualizări"
+  ],
+  "downloads.note": [
+    "Builds open in your browser. Install TRILORA Setup, or download a portable EXE and run it directly.",
+    "Versiunile se deschid în browser. Instalează TRILORA Setup sau descarcă un EXE portabil și rulează-l direct."
+  ],
+  "downloads.page": [
+    "Open the downloads page",
+    "Deschide pagina de descărcări"
+  ],
+  "downloads.setup": [
+    "TRILORA Setup (all versions)",
+    "TRILORA Setup (toate versiunile)"
+  ],
+  "downloads.sub": [
+    "Official TRILORA Desktop builds for Windows.",
+    "Versiunile oficiale TRILORA Desktop pentru Windows."
+  ],
+  "downloads.title": [
+    "Downloads",
+    "Descărcări"
+  ],
+  "downloads.win10": [
+    "Windows 10/11 — 64-bit (Rust)",
+    "Windows 10/11 — 64 biți (Rust)"
+  ],
+  "downloads.win7x64": [
+    "Windows 7/8/8.1 — 64-bit (Go)",
+    "Windows 7/8/8.1 — 64 biți (Go)"
+  ],
+  "downloads.win7x86": [
+    "Windows 7/8/8.1 — 32-bit (Go)",
+    "Windows 7/8/8.1 — 32 biți (Go)"
+  ],
+  "err.bad_credentials": [
+    "Wrong username or password.",
+    "Nume de utilizator sau parolă greșită."
+  ],
+  "err.comment_empty": [
+    "Write a comment first.",
+    "Scrie mai întâi un comentariu."
+  ],
+  "err.confirm_email": [
+    "Account created. Check your email to confirm it, then sign in.",
+    "Cont creat. Verifică emailul pentru confirmare, apoi autentifică-te."
+  ],
+  "err.email_rule": [
+    "Enter a valid email address.",
+    "Introdu o adresă de email validă."
+  ],
+  "err.fields": [
+    "Fill in all required fields.",
+    "Completează toate câmpurile obligatorii."
+  ],
+  "err.follow_self": [
+    "You cannot follow yourself.",
+    "Nu te poți urmări pe tine."
+  ],
+  "err.generic": [
+    "Unknown error.",
+    "Eroare necunoscută."
+  ],
+  "err.in_use": [
+    "That email or username is already in use.",
+    "Acest email sau nume de utilizator este deja folosit."
+  ],
+  "err.login_fields": [
+    "Enter your username or email and your password.",
+    "Introdu numele de utilizator sau emailul și parola."
+  ],
+  "err.message_empty": [
+    "Write a message first.",
+    "Scrie mai întâi un mesaj."
+  ],
+  "err.message_self": [
+    "You cannot message yourself.",
+    "Nu îți poți trimite mesaje."
+  ],
+  "err.network": [
+    "Network error. Check your internet connection.",
+    "Eroare de rețea. Verifică conexiunea la internet."
+  ],
+  "err.pass_match": [
+    "Passwords do not match.",
+    "Parolele nu coincid."
+  ],
+  "err.pass_short": [
+    "Password must have at least 6 characters.",
+    "Parola trebuie să aibă cel puțin 6 caractere."
+  ],
+  "err.post_empty": [
+    "Write something first.",
+    "Scrie mai întâi ceva."
+  ],
+  "err.profile_not_found": [
+    "Profile not found.",
+    "Profilul nu a fost găsit."
+  ],
+  "err.rate_limit": [
+    "Too many attempts. Try again in a few minutes.",
+    "Prea multe încercări. Încearcă din nou peste câteva minute."
+  ],
+  "err.recipient_required": [
+    "Enter the username of the person you want to write to.",
+    "Introdu numele de utilizator al persoanei căreia îi scrii."
+  ],
+  "err.server": [
+    "Server error (%s).",
+    "Eroare de server (%s)."
+  ],
+  "err.session": [
+    "The server did not return a session.",
+    "Serverul nu a trimis o sesiune."
+  ],
+  "err.signin": [
+    "Sign in to continue.",
+    "Autentifică-te pentru a continua."
+  ],
+  "err.unexpected": [
+    "The server returned an unexpected response.",
+    "Serverul a trimis un răspuns neașteptat."
+  ],
+  "err.username_rule": [
+    "Use 3–20 letters, numbers or underscores for the username.",
+    "Folosește 3–20 de litere, cifre sau linii de subliniere pentru numele de utilizator."
+  ],
+  "err.username_taken": [
+    "That username is already taken.",
+    "Acest nume de utilizator este deja luat."
+  ],
+  "faq.title": [
+    "Frequently asked questions",
+    "Întrebări frecvente"
+  ],
+  "groups.empty": [
+    "No communities yet.",
+    "Încă nu există comunități."
+  ],
+  "groups.sub": [
+    "Groups on TRILORA",
+    "Grupuri pe TRILORA"
+  ],
+  "groups.title": [
+    "Communities",
+    "Comunități"
+  ],
+  "home.about_text": [
+    "TRILORA is a classic social network for videos, music, images and friends.",
+    "TRILORA este o rețea socială clasică pentru videoclipuri, muzică, imagini și prieteni."
+  ],
+  "home.composer": [
+    "Share something with the community",
+    "Împărtășește ceva cu comunitatea"
+  ],
+  "home.composer_ph": [
+    "What's on your mind?",
+    "La ce te gândești?"
+  ],
+  "home.empty": [
+    "No posts yet. Write the first one!",
+    "Încă nu există postări. Scrie prima!"
+  ],
+  "home.feed": [
+    "Latest posts",
+    "Ultimele postări"
+  ],
+  "home.guest_post": [
+    "Sign in to post, like and comment.",
+    "Autentifică-te pentru a publica, aprecia și comenta."
+  ],
+  "home.stat_media": [
+    "Media items",
+    "Elemente media"
+  ],
+  "home.stat_members": [
+    "Members",
+    "Membri"
+  ],
+  "home.stat_posts": [
+    "Posts",
+    "Postări"
+  ],
+  "home.sub": [
+    "Welcome to TRILORA, the classic social network.",
+    "Bine ai venit pe TRILORA, rețeaua socială clasică."
+  ],
+  "home.title": [
+    "Home",
+    "Acasă"
+  ],
+  "home.welcome_guest": [
+    "Welcome to TRILORA",
+    "Bine ai venit pe TRILORA"
+  ],
+  "home.welcome_guest_text": [
+    "Join the community to post, comment, follow members and send messages.",
+    "Alătură-te comunității pentru a publica, comenta, urmări membri și trimite mesaje."
+  ],
+  "home.welcome_title": [
+    "Welcome, %s!",
+    "Bine ai venit, %s!"
+  ],
+  "images.empty": [
+    "No images yet.",
+    "Încă nu există imagini."
+  ],
+  "images.sub": [
+    "Images shared by the TRILORA community",
+    "Imagini împărtășite de comunitatea TRILORA"
+  ],
+  "images.title": [
+    "Images",
+    "Imagini"
+  ],
+  "media.category": [
+    "Category",
+    "Categorie"
+  ],
+  "media.comment_ph": [
+    "Write a comment…",
+    "Scrie un comentariu…"
+  ],
+  "media.comments": [
+    "Comments",
+    "Comentarii"
+  ],
+  "media.description": [
+    "Description",
+    "Descriere"
+  ],
+  "media.guest_comment": [
+    "Sign in to comment.",
+    "Autentifică-te pentru a comenta."
+  ],
+  "media.no_comments": [
+    "No comments yet.",
+    "Încă nu există comentarii."
+  ],
+  "media.no_file": [
+    "This item has no file link.",
+    "Acest element nu are un link de fișier."
+  ],
+  "media.title": [
+    "Media",
+    "Media"
+  ],
+  "media.type.image": [
+    "IMAGE",
+    "IMAGINE"
+  ],
+  "media.type.music": [
+    "MUSIC",
+    "MUZICĂ"
+  ],
+  "media.type.video": [
+    "VIDEO",
+    "VIDEO"
+  ],
+  "members.empty": [
+    "No members found.",
+    "Nu s-a găsit niciun membru."
+  ],
+  "members.sub": [
+    "People on TRILORA",
+    "Oameni pe TRILORA"
+  ],
+  "members.title": [
+    "Members",
+    "Membri"
+  ],
+  "members.view": [
+    "View profile",
+    "Vezi profilul"
+  ],
+  "menu.about": [
+    "About TRILORA",
+    "Despre TRILORA"
+  ],
+  "menu.back": [
+    "Back",
+    "Înapoi"
+  ],
+  "menu.bookmarks": [
+    "Bookmarks",
+    "Favorite"
+  ],
+  "menu.closetab": [
+    "Close Tab",
+    "Închide fila"
+  ],
+  "menu.copyaddr": [
+    "Copy Address",
+    "Copiază adresa"
+  ],
+  "menu.edit": [
+    "Edit",
+    "Editare"
+  ],
+  "menu.exit": [
+    "Exit",
+    "Ieșire"
+  ],
+  "menu.file": [
+    "File",
+    "Fișier"
+  ],
+  "menu.focussearch": [
+    "Search…",
+    "Căutare…"
+  ],
+  "menu.forward": [
+    "Forward",
+    "Înainte"
+  ],
+  "menu.help": [
+    "Help",
+    "Ajutor"
+  ],
+  "menu.history": [
+    "History",
+    "Istoric"
+  ],
+  "menu.home": [
+    "Home",
+    "Acasă"
+  ],
+  "menu.lang": [
+    "Language",
+    "Limbă"
+  ],
+  "menu.lang.en": [
+    "English",
+    "English"
+  ],
+  "menu.lang.ro": [
+    "Română",
+    "Română"
+  ],
+  "menu.newtab": [
+    "New Tab",
+    "Filă nouă"
+  ],
+  "menu.reload": [
+    "Reload",
+    "Reîncarcă"
+  ],
+  "menu.settings": [
+    "Open TRILORA Folder",
+    "Deschide dosarul TRILORA"
+  ],
+  "menu.signin": [
+    "Sign In…",
+    "Autentificare…"
+  ],
+  "menu.signout": [
+    "Sign Out",
+    "Deconectare"
+  ],
+  "menu.site": [
+    "Open TRILORA Website",
+    "Deschide site-ul TRILORA"
+  ],
+  "menu.theme": [
+    "Theme",
+    "Temă"
+  ],
+  "menu.theme.dark": [
+    "Dark",
+    "Întunecat"
+  ],
+  "menu.theme.light": [
+    "Light",
+    "Luminos"
+  ],
+  "menu.theme.system": [
+    "System",
+    "Sistem"
+  ],
+  "menu.tools": [
+    "Tools",
+    "Unelte"
+  ],
+  "menu.view": [
+    "View",
+    "Afișare"
+  ],
+  "messages.conversations": [
+    "Conversations",
+    "Conversații"
+  ],
+  "messages.empty": [
+    "No conversations yet.",
+    "Încă nu există conversații."
+  ],
+  "messages.guest": [
+    "Sign in to read and send messages.",
+    "Autentifică-te pentru a citi și trimite mesaje."
+  ],
+  "messages.message_ph": [
+    "Write a message…",
+    "Scrie un mesaj…"
+  ],
+  "messages.none_with": [
+    "No messages with this member yet.",
+    "Încă nu există mesaje cu acest membru."
+  ],
+  "messages.pick": [
+    "Pick a conversation or write to a member.",
+    "Alege o conversație sau scrie unui membru."
+  ],
+  "messages.recipient": [
+    "To (username)",
+    "Către (nume de utilizator)"
+  ],
+  "messages.recipient_ph": [
+    "Username",
+    "Nume de utilizator"
+  ],
+  "messages.sub": [
+    "Private conversations",
+    "Conversații private"
+  ],
+  "messages.title": [
+    "Messages",
+    "Mesaje"
+  ],
+  "messages.unread": [
+    "unread",
+    "necitite"
+  ],
+  "messages.with": [
+    "Conversation with %s",
+    "Conversație cu %s"
+  ],
+  "messages.you": [
+    "You",
+    "Tu"
+  ],
+  "music.empty": [
+    "No music yet.",
+    "Încă nu există muzică."
+  ],
+  "music.sub": [
+    "Music shared by the TRILORA community",
+    "Muzică împărtășită de comunitatea TRILORA"
+  ],
+  "music.title": [
+    "Music",
+    "Muzică"
+  ],
+  "nav.account": [
+    "Account",
+    "Cont"
+  ],
+  "nav.downloads": [
+    "Downloads",
+    "Descărcări"
+  ],
+  "nav.faq": [
+    "FAQ",
+    "Întrebări"
+  ],
+  "nav.groups": [
+    "Communities",
+    "Comunități"
+  ],
+  "nav.home": [
+    "Home",
+    "Acasă"
+  ],
+  "nav.images": [
+    "Images",
+    "Imagini"
+  ],
+  "nav.members": [
+    "Members",
+    "Membri"
+  ],
+  "nav.messages": [
+    "Messages",
+    "Mesaje"
+  ],
+  "nav.music": [
+    "Music",
+    "Muzică"
+  ],
+  "nav.notifications": [
+    "Notifications",
+    "Notificări"
+  ],
+  "nav.profile": [
+    "Profile",
+    "Profil"
+  ],
+  "nav.rules": [
+    "Rules",
+    "Reguli"
+  ],
+  "nav.search": [
+    "Search",
+    "Căutare"
+  ],
+  "nav.video": [
+    "Video",
+    "Video"
+  ],
+  "notifications.empty": [
+    "No notifications yet.",
+    "Încă nu există notificări."
+  ],
+  "notifications.guest": [
+    "Sign in to see notifications.",
+    "Autentifică-te pentru a vedea notificările."
+  ],
+  "notifications.title": [
+    "Notifications",
+    "Notificări"
+  ],
+  "page.not_found": [
+    "Page not found",
+    "Pagina nu a fost găsită"
+  ],
+  "page.not_found_text": [
+    "There is no TRILORA page at this address:",
+    "Nu există nicio pagină TRILORA la această adresă:"
+  ],
+  "ph.address": [
+    "Address",
+    "Adresă"
+  ],
+  "ph.search": [
+    "Search TRILORA",
+    "Caută pe TRILORA"
+  ],
+  "profile.bio": [
+    "No bio yet.",
+    "Încă nu există o descriere."
+  ],
+  "profile.member_since": [
+    "Member since",
+    "Membru din"
+  ],
+  "profile.no_posts": [
+    "No posts yet.",
+    "Încă nu există postări."
+  ],
+  "profile.not_found": [
+    "Profile not found.",
+    "Profilul nu a fost găsit."
+  ],
+  "profile.self": [
+    "This is you.",
+    "Acesta ești tu."
+  ],
+  "profile.send_message": [
+    "Send message",
+    "Trimite mesaj"
+  ],
+  "rules.title": [
+    "Community rules",
+    "Reguli ale comunității"
+  ],
+  "search.empty": [
+    "No results.",
+    "Niciun rezultat."
+  ],
+  "search.hint": [
+    "Type a word in the search box and press Enter or click Search.",
+    "Scrie un cuvânt în caseta de căutare și apasă Enter sau Caută."
+  ],
+  "search.media": [
+    "Media",
+    "Media"
+  ],
+  "search.people": [
+    "People",
+    "Persoane"
+  ],
+  "search.posts": [
+    "Posts",
+    "Postări"
+  ],
+  "search.results": [
+    "Results for “%s”",
+    "Rezultate pentru „%s”"
+  ],
+  "search.title": [
+    "Search",
+    "Căutare"
+  ],
+  "status.account_created": [
+    "Account created.",
+    "Contul a fost creat."
+  ],
+  "status.commented": [
+    "Comment posted.",
+    "Comentariul a fost trimis."
+  ],
+  "status.followed": [
+    "You follow @%s",
+    "Urmărești @%s"
+  ],
+  "status.guest": [
+    "Not signed in",
+    "Neconectat"
+  ],
+  "status.joined": [
+    "Joined community.",
+    "Te-ai alăturat comunității."
+  ],
+  "status.lang": [
+    "Language changed.",
+    "Limba a fost schimbată."
+  ],
+  "status.left": [
+    "Left community.",
+    "Ai părăsit comunitatea."
+  ],
+  "status.loaded": [
+    "Data updated.",
+    "Date actualizate."
+  ],
+  "status.loading": [
+    "Loading…",
+    "Se încarcă…"
+  ],
+  "status.marked": [
+    "Marked as read.",
+    "Marcat ca citit."
+  ],
+  "status.message_sent": [
+    "Message sent.",
+    "Mesajul a fost trimis."
+  ],
+  "status.posted": [
+    "Post published.",
+    "Postarea a fost publicată."
+  ],
+  "status.ready": [
+    "Done",
+    "Gata"
+  ],
+  "status.signed": [
+    "Signed in as @%s",
+    "Conectat ca @%s"
+  ],
+  "status.signed_in": [
+    "Welcome, %s!",
+    "Bine ai venit, %s!"
+  ],
+  "status.signed_out": [
+    "Signed out.",
+    "Te-ai deconectat."
+  ],
+  "status.theme": [
+    "Theme changed.",
+    "Tema a fost schimbată."
+  ],
+  "status.unfollowed": [
+    "You no longer follow @%s",
+    "Nu mai urmărești @%s"
+  ],
+  "theme.dark": [
+    "Dark",
+    "Întunecat"
+  ],
+  "theme.light": [
+    "Light",
+    "Luminos"
+  ],
+  "theme.system": [
+    "System",
+    "Sistem"
+  ],
+  "toolbar.back": [
+    "Back",
+    "Înapoi"
+  ],
+  "toolbar.fwd": [
+    "Forward",
+    "Înainte"
+  ],
+  "toolbar.go": [
+    "Go",
+    "Mergi"
+  ],
+  "toolbar.home": [
+    "Home",
+    "Acasă"
+  ],
+  "toolbar.reload": [
+    "Reload",
+    "Reîncarcă"
+  ],
+  "toolbar.search": [
+    "Search",
+    "Caută"
+  ],
+  "video.empty": [
+    "No videos yet.",
+    "Încă nu există videoclipuri."
+  ],
+  "video.sub": [
+    "Videos shared by the TRILORA community",
+    "Videoclipuri împărtășite de comunitatea TRILORA"
+  ],
+  "video.title": [
+    "Video",
+    "Video"
+  ]
+}

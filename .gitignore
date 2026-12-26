@@ -4,9 +4,11 @@ node_modules/
 # Website and app build output (not needed in git; see dist/android for the built APK, added explicitly below)
 dist/*
 !dist/android/
+!dist/windows/
 dist/android/*.idsig
 apps/android/build/
 apps/ios/build/
+apps/windows/win10/target/
 
 # TypeScript and logs
 *.tsbuildinfo
@@ -44,3 +46,9 @@ Thumbs.db
 .env
 .env.local
 .env.*.local
+
+# TRILORA Desktop build output and local site upload bundle
+desktop/modern-rust/target/
+desktop/legacy-go/*.exe
+desktop/installers/*.exe
+site/

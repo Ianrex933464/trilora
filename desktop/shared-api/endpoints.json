@@ -1,0 +1,57 @@
+{
+  "version": "2.0.0",
+  "backend": {
+    "baseUrl": "https://gsgtjmlaaegvapowklgz.supabase.co",
+    "apikeyHeader": "apikey",
+    "publishableKeyEnv": "VITE_SUPABASE_PUBLISHABLE_KEY",
+    "minTls": "1.2"
+  },
+  "auth": {
+    "resolveLoginEmail": { "method": "POST", "path": "/rest/v1/rpc/resolve_login_email", "body": { "p_identifier": "string" } },
+    "signIn": { "method": "POST", "path": "/auth/v1/token?grant_type=password", "body": { "email": "string", "password": "string" } },
+    "register": { "method": "POST", "path": "/auth/v1/signup", "body": { "email": "string", "password": "string", "data": { "username": "string", "name": "string" } } },
+    "signOut": { "method": "POST", "path": "/auth/v1/logout", "auth": true }
+  },
+  "state": { "method": "POST", "path": "/rest/v1/rpc/app_state", "body": {}, "auth": "optional" },
+  "rpc": {
+    "trilora_add_post": { "args": ["p_text"], "result": "uuid", "auth": true },
+    "trilora_toggle_post_like": { "args": ["p_post_id"], "result": "void", "auth": true },
+    "trilora_toggle_media_like": { "args": ["p_media_id"], "result": "void", "auth": true },
+    "trilora_add_comment": { "args": ["p_media_id", "p_text"], "result": "uuid", "auth": true },
+    "trilora_toggle_follow": { "args": ["p_username"], "result": "void", "auth": true },
+    "trilora_send_message": { "args": ["p_recipient_username", "p_text"], "result": "uuid", "auth": true },
+    "trilora_mark_conversation_read": { "args": ["p_other_username"], "result": "void", "auth": true },
+    "trilora_mark_notifications_read": { "args": ["p_id"], "result": "void", "auth": true },
+    "trilora_toggle_community": { "args": ["p_community_id"], "result": "void", "auth": true }
+  },
+  "stateModel": {
+    "users": ["id", "username", "name", "bio", "color", "location", "joined", "verified", "role", "vip", "avatar_url", "banner_url", "tagline", "following", "followers"],
+    "media": ["id", "type", "title", "description", "userId", "category", "thumb", "fileUrl", "mimeType", "duration", "views", "tags", "featured", "createdAt", "likes"],
+    "posts": ["id", "userId", "text", "createdAt", "likes"],
+    "comments": ["id", "mediaId", "userId", "text", "createdAt"],
+    "messages": ["id", "from", "to", "text", "read", "createdAt"],
+    "groups": ["id", "name", "description", "thumb", "category", "members", "memberCount"],
+    "notifications": ["id", "icon", "text", "href", "read", "createdAt"],
+    "currentUserId": "string|null",
+    "version": 1
+  },
+  "errorKeys": ["bad_credentials", "in_use", "username_taken", "rate_limit", "signin", "profile_not_found", "follow_self", "message_self", "post_empty", "comment_empty", "message_empty", "fields", "username_rule", "email_rule", "pass_short", "pass_match", "login_fields", "session", "unexpected", "confirm_email", "network", "server", "generic"],
+  "routes": ["#/", "#/video", "#/music", "#/images", "#/media/<id>", "#/members", "#/profile/<username>", "#/messages", "#/messages?to=<username>", "#/communities", "#/notifications", "#/search", "#/faq", "#/downloads", "#/rules", "#/about", "#/account", "#/account?register=1"],
+  "downloads": {
+    "baseUrl": "https://ianrex933464.github.io/trilora-social/downloads/windows/",
+    "backupUrl": "https://gsgtjmlaaegvapowklgz.supabase.co/storage/v1/object/public/trilora-downloads/windows/",
+    "files": [
+      "TRILORA-Setup.exe",
+      "TRILORA-Windows7-x86.exe",
+      "TRILORA-Windows7-x64.exe",
+      "TRILORA-Windows10-11-x64.exe",
+      "TRILORA-Desktop-2.0.0.zip",
+      "SHA256SUMS.txt"
+    ]
+  },
+  "settings": {
+    "path": "%APPDATA%\\TRILORA\\settings.ini",
+    "keys": { "lang": ["en", "ro"], "theme": ["light", "dark", "system"] }
+  },
+  "strings": "desktop/shared-api/ui-strings.json"
+}

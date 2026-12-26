@@ -211,22 +211,36 @@ const FAQ: FaqSection[] = [
       {
         q: { en: 'How do I install TRILORA on Android?', ro: 'Cum instalez TRILORA pe Android?' },
         a: {
-          en: 'Open the DOWNLOADS tab and download the official TRILORA APK when the button is shown. On the phone, open the downloaded file and allow installation from this source if Android asks. The app runs on Android 4.0 (API 14) and newer. In the app Settings you can keep the default API address or enter your own TRILORA server URL.',
-          ro: 'Deschide tabul DESCĂRCĂRI și descarcă APK-ul oficial TRILORA când butonul este afișat. Pe telefon, deschide fișierul descărcat și permite instalarea din această sursă dacă Android întreabă. Aplicația rulează pe Android 4.0 (API 14) și mai nou. În Setările aplicației poți păstra adresa API implicită sau poți introduce adresa serverului tău TRILORA.',
+          en: 'Open the DOWNLOADS tab and download the official TRILORA APK when the button is shown. On the phone, open the downloaded file and allow installation from this source if Android asks. The app runs on Android 4.0 (API 14) and newer. It always connects to the official TRILORA server, and the server cannot be changed in the app.',
+          ro: 'Deschide tabul DESCĂRCĂRI și descarcă APK-ul oficial TRILORA când butonul este afișat. Pe telefon, deschide fișierul descărcat și permite instalarea din această sursă dacă Android întreabă. Aplicația rulează pe Android 4.0 (API 14) și mai nou. Se conectează mereu la serverul oficial TRILORA, iar serverul nu poate fi schimbat din aplicație.',
+        },
+      },
+      {
+        q: { en: 'How do I install TRILORA on Windows?', ro: 'Cum instalez TRILORA pe Windows?' },
+        a: {
+          en: 'Open the DOWNLOADS tab and download TRILORA-Setup.exe. TRILORA Setup detects your Windows version and architecture: Windows 10/11 (64-bit) gets the Rust build (TRILORA-Windows10-11-x64.exe), Windows 7 SP1, 8 and 8.1 get the Go build (TRILORA-Windows7-x86.exe or TRILORA-Windows7-x64.exe). Keep the internet connection on if the chosen build is not next to setup; setup downloads it from the official TRILORA server and checks its SHA-256. You can also download a single EXE or the ZIP bundle from the same page. The desktop apps are native Win32 programs with a classic 2009 browser-style interface; they were compiled, but they have not yet been run on a real Windows machine in the build environment.',
+          ro: 'Deschide tabul DESCĂRCĂRI și descarcă TRILORA-Setup.exe. TRILORA Setup detectează versiunea și arhitectura Windows: Windows 10/11 (64-bit) primește versiunea Rust (TRILORA-Windows10-11-x64.exe), iar Windows 7 SP1, 8 și 8.1 primesc versiunea Go (TRILORA-Windows7-x86.exe sau TRILORA-Windows7-x64.exe). Păstrează conexiunea la internet pornită dacă versiunea potrivită nu este lângă setup; setup o descarcă de pe serverul oficial TRILORA și verifică SHA-256. Poți descărca și un singur EXE sau arhiva ZIP de pe aceeași pagină. Aplicațiile desktop sunt programe Win32 native cu o interfață clasică de browser din 2009; au fost compilate, dar nu au fost încă rulate pe un Windows real în mediul de compilare.',
+        },
+      },
+      {
+        q: { en: 'How do I install TRILORA on a Samsung Smart TV from 2013?', ro: 'Cum instalez TRILORA pe un Samsung Smart TV din 2013?' },
+        a: {
+          en: 'Open the DOWNLOADS tab and download TRILORA_USB.zip. Format a USB flash drive as FAT32 and extract the ZIP to the USB root; the TRILORA folder must be at the root. On the TV, open Smart Hub → Apps → More Apps, insert the USB stick and select TRILORA. The USB stick is only for the app; the TV connects to the TRILORA server for videos, music and images. USB loading is not an official Samsung install path, so some firmware versions may not show the app. Only 2013 F-series (Orsay) TVs are supported.',
+          ro: 'Deschide tabul DESCĂRCĂRI și descarcă TRILORA_USB.zip. Formatează un stick USB ca FAT32 și extrage arhiva ZIP în rădăcina stickului; folderul TRILORA trebuie să fie în rădăcină. Pe televizor, deschide Smart Hub → Apps → More Apps, introdu stickul USB și alege TRILORA. Stickul USB este doar pentru aplicație; televizorul se conectează la serverul TRILORA pentru videoclipuri, muzică și imagini. Încărcarea de pe USB nu este o metodă oficială Samsung, deci unele versiuni de firmware pot să nu afișeze aplicația. Sunt acceptate doar televizoarele F-series Orsay din 2013.',
         },
       },
       {
         q: { en: 'Is there an iPhone or iPad app?', ro: 'Există o aplicație pentru iPhone sau iPad?' },
         a: {
-          en: 'The iOS 5+ Objective-C source is included in the project, but no signed IPA is offered for download right now. An IPA needs macOS with Xcode and an Apple signing certificate or provisioning profile. The DOWNLOADS page shows the current state and the build steps. There is no original IPA reference for this project.',
-          ro: 'Sursa Objective-C pentru iOS 5+ este inclusă în proiect, dar momentan nu este oferit niciun IPA semnat la descărcare. Un IPA are nevoie de macOS cu Xcode și de un certificat Apple sau profil de provisioning. Pagina DESCĂRCĂRI arată starea actuală și pașii de compilare. Nu există o referință IPA originală pentru acest proiect.',
+          en: 'No signed IPA is offered right now, because an IPA needs macOS with Xcode and an Apple signing certificate. On a jailbroken iPhone, iPad or iPod touch with iOS 5 or newer, use Cydia: add the source https://ianrex933464.github.io/trilora-social/repo/ and install the TRILORA package. It adds a Home Screen icon that opens TRILORA in full screen. On a normal device, open the website in Safari and choose Add to Home Screen.',
+          ro: 'Momentan nu este oferit niciun IPA semnat, deoarece un IPA are nevoie de macOS cu Xcode și de un certificat Apple. Pe un iPhone, iPad sau iPod touch cu jailbreak și iOS 5 sau mai nou, folosește Cydia: adaugă sursa https://ianrex933464.github.io/trilora-social/repo/ și instalează pachetul TRILORA. Adaugă o pictogramă pe ecranul principal care deschide TRILORA pe tot ecranul. Pe un dispozitiv normal, deschide site-ul în Safari și alege Add to Home Screen.',
         },
       },
       {
         q: { en: 'Why does the app say “Cannot reach the TRILORA server”?', ro: 'De ce spune aplicația „Serverul TRILORA nu răspunde”?' },
         a: {
-          en: 'The app cannot connect to the API URL in Settings. Check that the phone has internet, that the URL starts with https:// (or http:// for a local test server) and that the server is running. Android 4.0 devices need TLS support for HTTPS; if an old device cannot finish a secure connection, use a server with TLS 1.2 support or update the device.',
-          ro: 'Aplicația nu se poate conecta la adresa API din Setări. Verifică dacă telefonul are internet, dacă adresa începe cu https:// (sau http:// pentru un server local de test) și dacă serverul rulează. Dispozitivele Android 4.0 au nevoie de suport TLS pentru HTTPS; dacă un dispozitiv vechi nu poate termina conexiunea securizată, folosește un server cu suport TLS 1.2 sau actualizează dispozitivul.',
+          en: 'The app cannot connect to the official TRILORA server. Check that the phone has internet and try again. Android 4.0 devices need TLS support for HTTPS; if an old device cannot finish a secure connection, use a server with TLS 1.2 support or update the device.',
+          ro: 'Aplicația nu se poate conecta la serverul oficial TRILORA. Verifică dacă telefonul are internet și încearcă din nou. Dispozitivele Android 4.0 au nevoie de suport TLS pentru HTTPS; dacă un dispozitiv vechi nu poate termina conexiunea securizată, folosește un server cu suport TLS 1.2 sau actualizează dispozitivul.',
         },
       },
     ],
@@ -525,8 +539,8 @@ function PlatformCard({
                 : 'APK-ul este afișat doar când fișierul testat există pe acest server. Vezi instrucțiunile de compilare din docs/BUILD_ANDROID.md.'
               : pick(
                   {
-                    en: entry.reason || 'No signed IPA is available yet.',
-                    ro: 'Nu există încă un IPA semnat. Compilarea și semnarea unei aplicații iOS necesită macOS cu Xcode și un certificat Apple sau profil de provisioning. Sursa Objective-C pentru iOS 5+ este inclusă în proiect.',
+                    en: entry.reason || 'No signed IPA is available yet. A jailbroken iOS 5+ device can install the TRILORA Home Screen package from Cydia instead.',
+                    ro: 'Nu există încă un IPA semnat. Un dispozitiv iOS 5+ cu jailbreak poate instala pachetul TRILORA pentru ecranul principal din Cydia.',
                   },
                   locale,
                 )}
@@ -563,6 +577,26 @@ function PlatformCard({
       )}
 
       {!isAndroid && (
+        <div className="cydia-install">
+          <h3>{locale === 'en' ? 'Jailbroken iPhone or iPad (iOS 5+): TRILORA repo for Cydia, Sileo and Zebra' : 'iPhone sau iPad cu jailbreak (iOS 5+): depozitul TRILORA pentru Cydia, Sileo și Zebra'}</h3>
+          <p>
+            {locale === 'en'
+              ? 'Add the TRILORA repo in Cydia, Sileo or Zebra and install the TRILORA tweak package. The tweak downloads the TRILORA app to the device and adds a Home Screen icon. The icon opens the app in full screen. Requires iOS 5.0 or newer. Without jailbreak, open the website in Safari and choose Add to Home Screen.'
+              : 'Adaugă depozitul TRILORA în Cydia, Sileo sau Zebra și instalează pachetul TRILORA. Pachetul descarcă aplicația TRILORA pe dispozitiv și adaugă o pictogramă pe ecranul principal. Pictograma deschide aplicația pe tot ecranul. Cere iOS 5.0 sau mai nou. Fără jailbreak, deschide site-ul în Safari și alege Add to Home Screen.'}
+          </p>
+          <code className="cydia-repo-url">https://ianrex933464.github.io/trilora-social/repo/</code>
+          <div className="cydia-links">
+            <a className="btn btn-small btn-primary" href="https://ianrex933464.github.io/trilora-social/repo/" target="_blank" rel="noreferrer">
+              <Icon name="globe" size={12} /> {locale === 'en' ? 'Open TRILORA repo page' : 'Deschide pagina depozitului TRILORA'}
+            </a>
+            <a className="btn btn-small btn-ghost" href="https://ianrex933464.github.io/trilora-social/repo/debs/com.trilora.webclip_1.0.0_iphoneos-arm.deb" target="_blank" rel="noreferrer">
+              <Icon name="upload" size={12} /> {locale === 'en' ? 'Direct .deb download' : 'Descărcare directă .deb'}
+            </a>
+          </div>
+        </div>
+      )}
+
+      {!isAndroid && (
         <div className="signing-note">
           <h3>{locale === 'en' ? 'Signing and installation requirements' : 'Cerințe de semnare și instalare'}</h3>
           <ul>
@@ -584,6 +618,190 @@ function PlatformCard({
           </ul>
         </div>
       )}
+    </section>
+  );
+}
+
+function windowsDownloadTitle(name: string, locale: Locale): string {
+  if (name === 'TRILORA-Windows10-11-x64.exe') return locale === 'en' ? 'Windows 10/11 (64-bit) - Rust build' : 'Windows 10/11 (64 biți) - versiunea Rust';
+  if (name === 'TRILORA-Windows7-x64.exe') return locale === 'en' ? 'Windows 7/8/8.1 (64-bit) - Go build' : 'Windows 7/8/8.1 (64 biți) - versiunea Go';
+  if (name === 'TRILORA-Windows7-x86.exe') return locale === 'en' ? 'Windows 7/8/8.1 (32-bit) - Go build' : 'Windows 7/8/8.1 (32 biți) - versiunea Go';
+  if (name.toLowerCase().endsWith('.zip')) return locale === 'en' ? 'ZIP bundle - setup and all builds' : 'Arhiva ZIP - setup și toate versiunile';
+  return name;
+}
+
+function WindowsCard({ entry, locale }: { entry: ReleaseEntry | null; locale: Locale }) {
+  const canDownload = Boolean(entry && entry.available && (entry.downloadUrl || entry.url));
+  if (!entry) {
+    return (
+      <section className="info-card download-card download-windows">
+        <div className="info-card-head">
+          <span className="info-card-icon"><Icon name="globe" size={18} /></span>
+          <h2>TRILORA for Windows</h2>
+        </div>
+        <p>{locale === 'en' ? 'Windows release information is not available yet.' : 'Informațiile despre versiunea pentru Windows nu sunt disponibile încă.'}</p>
+      </section>
+    );
+  }
+  const downloads = entry.extraDownloads ?? [];
+  const downloadHref = entry.downloadUrl || entry.url || '#';
+  return (
+    <section className="info-card download-card download-windows">
+      <div className="download-card-head">
+        <div className="info-card-head">
+          <span className="info-card-icon"><Icon name="globe" size={18} /></span>
+          <div>
+            <h2>{locale === 'en' ? 'TRILORA for Windows' : 'TRILORA pentru Windows'}</h2>
+            <span className={`release-state ${canDownload ? 'is-ready' : 'is-pending'}`}>
+              {canDownload
+                ? locale === 'en' ? 'Official build available' : 'Versiune oficială disponibilă'
+                : locale === 'en' ? 'No downloadable build yet' : 'Încă nu există o versiune de descărcat'}
+            </span>
+          </div>
+        </div>
+        <span className="release-version">v{entry.version}</span>
+      </div>
+
+      <p className="download-lead">
+        {locale === 'en'
+          ? 'Native Win32 desktop apps with a classic 2009 browser-style interface (menus, toolbar, address bar, tabs, bookmarks, status bar) and the real TRILORA feed, media, comments, likes, follows, messages, communities and notifications. Windows 7 SP1, 8 and 8.1 get the Go build (32-bit or 64-bit); Windows 10/11 (64-bit) get the Rust build. TRILORA Setup detects the Windows version and installs the right one. No WebView2 or browser engine is used. Compiled for 2.0.0; runtime on Windows has not yet been verified in the build environment.'
+          : 'Aplicații desktop Win32 native cu o interfață clasică de browser din 2009 (meniuri, bară de instrumente, bară de adrese, file, favorite, bară de stare) și feedul, media, comentariile, aprecierile, urmăririle, mesajele, comunitățile și notificările reale TRILORA. Windows 7 SP1, 8 și 8.1 primesc versiunea Go (32 sau 64 biți); Windows 10/11 (64 biți) primesc versiunea Rust. TRILORA Setup detectează versiunea de Windows și o instalează pe cea potrivită. Nu se folosește WebView2 sau un motor de browser. Compilate pentru 2.0.0; rularea pe Windows nu a fost încă verificată în mediul de compilare.'}
+      </p>
+
+      {canDownload ? (
+        <>
+          <div className="download-cta">
+            <a className="btn btn-pink btn-big download-button" href={downloadHref} download>
+              <Icon name="upload" size={15} />
+              {locale === 'en' ? 'Download TRILORA Setup' : 'Descarcă TRILORA Setup'}
+            </a>
+            <span>{entry.fileName} · {formatBytes(entry.sizeBytes, locale)} · {locale === 'en' ? 'chooses the correct build automatically' : 'alege automat versiunea potrivită'}</span>
+          </div>
+          {downloads.length > 0 && (
+            <div className="windows-extra-downloads">
+              {downloads.map((item) => (
+                <a key={item.url} href={item.url} target="_blank" rel="noreferrer">
+                  <strong><Icon name="upload" size={12} /> {windowsDownloadTitle(item.name, locale)}</strong>
+                  <span>{item.name} · {formatBytes(item.sizeBytes, locale)}</span>
+                </a>
+              ))}
+            </div>
+          )}
+        </>
+      ) : (
+        <div className="download-unavailable" role="status">
+          <strong>{locale === 'en' ? 'Download button hidden' : 'Butonul de descărcare este ascuns'}</strong>
+          <p>{locale === 'en' ? 'The Windows setup and builds are not published yet.' : 'Setup-ul și versiunile pentru Windows nu sunt încă publicate.'}</p>
+        </div>
+      )}
+
+      <dl className="release-facts">
+        <ReleaseRow label={locale === 'en' ? 'Application version' : 'Versiunea aplicației'}>{entry.version}</ReleaseRow>
+        <ReleaseRow label={locale === 'en' ? 'Setup file' : 'Fișier setup'}>{entry.fileName || (locale === 'en' ? 'Not built yet' : 'Încă necompilat')}</ReleaseRow>
+        <ReleaseRow label={locale === 'en' ? 'Setup size' : 'Mărimea setup-ului'}>{formatBytes(entry.sizeBytes, locale)}</ReleaseRow>
+        <ReleaseRow label={locale === 'en' ? 'Release date' : 'Data lansării'}>{formatReleaseDate(entry.releasedAt, locale)}</ReleaseRow>
+        <ReleaseRow label={locale === 'en' ? 'Supported systems' : 'Sisteme acceptate'}>{entry.minOs || (locale === 'en' ? 'Windows 7 SP1, 8, 8.1, 10 and 11' : 'Windows 7 SP1, 8, 8.1, 10 și 11')}</ReleaseRow>
+        <ReleaseRow label={locale === 'en' ? 'Builds' : 'Versiuni'}>{locale === 'en' ? 'Rust (Windows 10/11 x64) and Go 1.20 (Windows 7 SP1/8/8.1 x86 + x64)' : 'Rust (Windows 10/11 x64) și Go 1.20 (Windows 7 SP1/8/8.1 x86 + x64)'}</ReleaseRow>
+        <ReleaseRow label={locale === 'en' ? 'Verification status' : 'Stare verificare'}>{locale === 'en' ? 'Compiled and logic-tested; not yet run on a real Windows installation' : 'Compilate și testate logic; încă nerulate pe un Windows real'}</ReleaseRow>
+        {entry.sha256 && (
+          <ReleaseRow label="SHA-256 (setup)"><code className="release-hash">{entry.sha256}</code></ReleaseRow>
+        )}
+      </dl>
+
+      {Array.isArray(entry.instructions) && entry.instructions.length > 0 && (
+        <div className="download-instructions">
+          <h3>{locale === 'en' ? 'Installation instructions' : 'Instrucțiuni de instalare'}</h3>
+          <ol>
+            {entry.instructions.map((step, index) => (
+              <li key={index}>{step}</li>
+            ))}
+          </ol>
+        </div>
+      )}
+
+      {Array.isArray(entry.notes) && entry.notes.length > 0 && (
+        <div className="download-instructions">
+          <h3>{locale === 'en' ? 'Release notes' : 'Note de versiune'}</h3>
+          <ul>
+            {entry.notes.map((note, index) => (
+              <li key={index}>{note}</li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </section>
+  );
+}
+
+export // Samsung Smart TV 2013 (Orsay) USB package. Keep this in sync with
+// smart-tv/samsung-2013/config.xml, dist/TRILORA_USB.zip and
+// public/downloads/TRILORA_USB.zip.
+const SMART_TV_PACKAGE = {
+  version: '1.1.0',
+  fileName: 'TRILORA_USB.zip',
+  sizeBytes: 261204,
+  sha256: '657c4853b164750b381018df32663ea4251e9fc2f4da0f010481b57d5f084499',
+  releasedAt: '2026-12-26',
+  href: 'downloads/TRILORA_USB.zip',
+  guide: 'https://github.com/Ianrex933464/trilora-social/blob/main/smart-tv/samsung-2013/docs/TUTORIAL.md',
+};
+
+function SmartTvCard({ locale }: { locale: Locale }) {
+  return (
+    <section className="info-card download-card download-smarttv">
+      <div className="download-card-head">
+        <div className="info-card-head">
+          <span className="info-card-icon"><Icon name="video" size={18} /></span>
+          <div>
+            <h2>{locale === 'en' ? 'TRILORA for Samsung Smart TV (2013)' : 'TRILORA pentru Samsung Smart TV (2013)'}</h2>
+            <span className="release-state is-ready">
+              {locale === 'en' ? 'USB package available' : 'Pachet USB disponibil'}
+            </span>
+          </div>
+        </div>
+        <span className="release-version">v{SMART_TV_PACKAGE.version}</span>
+      </div>
+
+      <p className="download-lead">
+        {locale === 'en'
+          ? 'For 2013 Samsung Smart TV F-series models (Orsay platform). Copy the package to a FAT32 USB stick, insert it in the TV and open TRILORA from Smart Hub. The USB stick is only for the app; videos, music and images come from the TRILORA server.'
+          : 'Pentru televizoarele Samsung Smart TV F-series din 2013 (platforma Orsay). Copiază pachetul pe un stick USB FAT32, introdu-l în televizor și deschide TRILORA din Smart Hub. Stickul USB este doar pentru aplicație; videoclipurile, muzica și imaginile vin de pe serverul TRILORA.'}
+      </p>
+
+      <div className="download-cta">
+        <a className="btn btn-pink btn-big download-button" href={SMART_TV_PACKAGE.href} download>
+          <Icon name="upload" size={15} />
+          {locale === 'en' ? 'Download USB package (ZIP)' : 'Descarcă pachetul USB (ZIP)'}
+        </a>
+        <span>{SMART_TV_PACKAGE.fileName} · {formatBytes(SMART_TV_PACKAGE.sizeBytes, locale)}</span>
+      </div>
+
+      <dl className="release-facts">
+        <ReleaseRow label={locale === 'en' ? 'Application version' : 'Versiunea aplicației'}>{SMART_TV_PACKAGE.version}</ReleaseRow>
+        <ReleaseRow label={locale === 'en' ? 'File' : 'Fișier'}>{SMART_TV_PACKAGE.fileName}</ReleaseRow>
+        <ReleaseRow label={locale === 'en' ? 'File size' : 'Mărimea fișierului'}>{formatBytes(SMART_TV_PACKAGE.sizeBytes, locale)}</ReleaseRow>
+        <ReleaseRow label={locale === 'en' ? 'Release date' : 'Data lansării'}>{formatReleaseDate(SMART_TV_PACKAGE.releasedAt, locale)}</ReleaseRow>
+        <ReleaseRow label={locale === 'en' ? 'Supported systems' : 'Sisteme acceptate'}>{locale === 'en' ? 'Samsung Smart TV 2013 F-series (Orsay), USB flash drive (FAT32)' : 'Samsung Smart TV 2013 F-series (Orsay), stick USB (FAT32)'}</ReleaseRow>
+        <ReleaseRow label="SHA-256"><code className="release-hash">{SMART_TV_PACKAGE.sha256}</code></ReleaseRow>
+      </dl>
+
+      <div className="download-instructions">
+        <h3>{locale === 'en' ? 'Installation' : 'Instalare'}</h3>
+        <ol>
+          <li>{locale === 'en' ? 'Format a USB flash drive as FAT32.' : 'Formatează un stick USB ca FAT32.'}</li>
+          <li>{locale === 'en' ? 'Extract the ZIP to the USB root. The folder TRILORA must be at the root.' : 'Extrage arhiva ZIP în rădăcina stickului. Folderul TRILORA trebuie să fie în rădăcină.'}</li>
+          <li>{locale === 'en' ? 'On the TV: Smart Hub → Apps → More Apps. Insert the USB stick and open TRILORA.' : 'Pe televizor: Smart Hub → Apps → More Apps. Introdu stickul USB și deschide TRILORA.'}</li>
+        </ol>
+      </div>
+
+      <div className="signing-note">
+        <h3>{locale === 'en' ? 'Good to know' : 'De știut'}</h3>
+        <ul>
+          <li>{locale === 'en' ? 'Only 2013 F-series Orsay TVs are supported. Tizen TVs (2015 and newer) use other apps.' : 'Sunt acceptate doar televizoarele F-series Orsay din 2013. Televizoarele Tizen (2015 și mai noi) folosesc alte aplicații.'}</li>
+          <li>{locale === 'en' ? 'USB loading is not an official Samsung install path. Some firmware versions may not load the app. No root or firmware change is used.' : 'Încărcarea de pe USB nu este o metodă oficială Samsung. Unele versiuni de firmware pot să nu încarce aplicația. Nu se folosește root sau modificarea firmware-ului.'}</li>
+          <li><a href={SMART_TV_PACKAGE.guide} target="_blank" rel="noreferrer">{locale === 'en' ? 'Open the USB tutorial (pictures)' : 'Deschide tutorialul USB (cu poze)'}</a></li>
+        </ul>
+      </div>
     </section>
   );
 }
@@ -620,7 +838,7 @@ export function DownloadsPage() {
       <InfoHero
         title={locale === 'en' ? 'Download TRILORA' : 'Descarcă TRILORA'}
         kicker={<><a href="#/">{t('nav.home')}</a><span aria-hidden="true">/</span><span>{t('topnav.downloads')}</span></>}
-        subtitle={locale === 'en' ? 'Official applications for Android and iOS. A download button appears only when a valid, tested build is published on this server.' : 'Aplicațiile oficiale pentru Android și iOS. Un buton de descărcare apare doar când pe acest server este publicată o versiune validă și testată.'}
+        subtitle={locale === 'en' ? 'Official applications for Android, iOS, Windows and 2013 Samsung Smart TV (USB). A download button appears only when a valid build is published on this server.' : 'Aplicațiile oficiale pentru Android, iOS, Windows și Samsung Smart TV 2013 (USB). Un buton de descărcare apare doar când pe acest server este publicată o versiune validă.'}
         icon="globe"
         variant="green"
       />
@@ -631,8 +849,8 @@ export function DownloadsPage() {
           <strong>{locale === 'en' ? 'One TRILORA account on every device' : 'Un cont TRILORA pe orice dispozitiv'}</strong>
           <p>
             {locale === 'en'
-              ? 'The website and both mobile apps talk directly to the same TRILORA Supabase project (https://gsgtjmlaaegvapowklgz.supabase.co). The project URL is configurable in the app Server settings. Only the public publishable key is used in client code; the secret key stays private. The old Trilulilu servers are never used.'
-              : 'Site-ul și ambele aplicații mobile comunică direct cu același proiect Supabase TRILORA (https://gsgtjmlaaegvapowklgz.supabase.co). Adresa proiectului se poate schimba din Setările aplicației. În codul clientului se folosește doar cheia publică publishable; cheia secretă rămâne privată. Servere vechi Trilulilu nu sunt folosite niciodată.'}
+              ? 'The website, Android app and Windows apps talk directly to the same TRILORA Supabase project (https://gsgtjmlaaegvapowklgz.supabase.co). The apps are locked to this server and cannot be changed. Only the public publishable key is used in client code; the secret key stays private. The old Trilulilu servers are never used.'
+              : 'Site-ul, aplicația Android și aplicațiile Windows comunică direct cu același proiect Supabase TRILORA (https://gsgtjmlaaegvapowklgz.supabase.co). Aplicațiile sunt blocate pe acest server și nu se pot schimba. În codul clientului se folosește doar cheia publică publishable; cheia secretă rămâne privată. Servere vechi Trilulilu nu sunt folosite niciodată.'}
           </p>
         </div>
       </div>
@@ -655,8 +873,10 @@ export function DownloadsPage() {
       {!loading && !error && data && (
         <>
           <div className="download-grid">
+            <WindowsCard entry={data.windows} locale={locale} />
             <PlatformCard entry={data.android} kind="android" locale={locale} />
             <PlatformCard entry={data.ios} kind="ios" locale={locale} />
+            <SmartTvCard locale={locale} />
           </div>
 
           <section className="info-card release-history">
