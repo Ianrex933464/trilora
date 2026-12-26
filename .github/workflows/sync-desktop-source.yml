@@ -2,6 +2,8 @@ name: Sync TRILORA Desktop source and docs
 
 # Manual workflow: pulls the Desktop 2.0.0 source archive published to Supabase
 # storage and commits it to main (the same publish pattern as deploy-pages.yml).
+# Workflow files are not taken from the archive because GITHUB_TOKEN cannot push
+# changes under .github/workflows; they are added through the repository API.
 on:
   workflow_dispatch:
 
@@ -32,7 +34,7 @@ jobs:
             echo "No checksum file found. Using the downloaded source archive."
           fi
           rm -rf desktop docs/windows-compatibility
-          unzip -q -o /tmp/desktop-source.zip -d .
+          unzip -q -o /tmp/desktop-source.zip -d . -x ".github/*"
           test -f desktop/README.md
           test -f docs/windows-compatibility/TEST-REPORT.md
 
